@@ -12,7 +12,7 @@ All changes that should be merged into master should be submitted and reviewed v
     * two or more reviewers for everything that is not a minor change
 3. You need approval for your pull request from one (minor changes) or two (more than minor changes) reviewers before you can merge your pull request.
 4. Commits pushed to the pull request should only contain fixes and changes related to reviewer comments.
-5.Merging pull requests:
+5. Merging pull requests:
     * Authors of a pull request are expected to perform the merge if they have write access to the repository (reviewers should not merge pull requests of developers that have privileges to do that themselves).
     * Creating merge commits for pull requests is discouraged (we prefer a linear history) and therefore disabled via the GitHub interface.
     * Squash commits are preferred over rebase commits.
