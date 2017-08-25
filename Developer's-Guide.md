@@ -1,0 +1,28 @@
+# Contributing to CVC4 #
+
+Contributors to CVC4 are expected to create their own fork of the CVC4 repository.
+All changes that should be merged into master should be submitted and reviewed via pull requests. The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
+
+## Pull Requests ##
+
+1. All changes to be merged should reside on a branch of your fork.
+    * If you made major changes, break down your changes into small chunks and submit a pull request for each chunk in order to make reviewing less painful.
+2. Create a pull request via GitHub and select at least one reviewer.
+    * one reviewer for minor changes
+    * two or more reviewers for everything that is not a minor change
+3. You need approval for your pull request from one (minor changes) or two (more than minor changes) reviewers before you can merge your pull request.
+4. Commits pushed to the pull request should only contain fixes and changes related to reviewer comments.
+5.Merging pull requests:
+    * Authors of a pull request are expected to perform the merge if they have write access to the repository (reviewers should not merge pull requests of developers that have privileges to do that themselves).
+    * Creating merge commits for pull requests is discouraged (we prefer a linear history) and therefore disabled via the GitHub interface.
+    * Squash commits are preferred over rebase commits.
+        - if the intermediate commits are not of general interest, do a squash commit
+
+
+## Coding Style Guidelines ##
+
+TODO
+
+
+
+
