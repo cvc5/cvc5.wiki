@@ -7,6 +7,7 @@ All changes that should be merged into master should be submitted and reviewed v
 
 1. All changes to be merged should reside on a branch of your fork.
     * If you made major changes, break down your changes into small chunks and submit a pull request for each chunk in order to make reviewing less painful.
+    * It is recommended to not commit work in progress. You should always create pull requests for self-contained finished chunks. New features that are too big for one pull request should be split into smaller (self-contained) pull requests.
 2. Create a pull request via GitHub and select at least one reviewer.
     * one reviewer for minor changes
     * two or more reviewers for everything that is not a minor change
