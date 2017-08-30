@@ -38,3 +38,4 @@ By default CVC4 is built as a non-static binary. As a result the executable buil
 
 `libtool --mode=execute gdb builds/bin/cvc4`
 
+This also applies to the executables generated for the unit tests.
