@@ -31,3 +31,10 @@ TODO: add more
 
 
 
+## Debugging CVC4 ##
+
+### Libtool Wrapper Script ###
+By default CVC4 is built as a non-static binary. As a result the executable builds/bin/cvc4 is a wrapper script created by libtool instead of an actual binary. If you want to use gdb with the wrapper script you can use
+
+`libtool --mode=execute gdb builds/bin/cvc4`
+
