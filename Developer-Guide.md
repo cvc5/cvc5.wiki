@@ -21,10 +21,12 @@ All changes that should be merged into master should be submitted and reviewed v
         - if the intermediate commits are not of general interest, do a squash commit
     * In most cases, Github should automatically add the pull request number (`#<number>`) to the title of the commit. Do not remove the number and add it if it is missing (useful for debugging/documentation purposes).
 
-
 ## Coding Style Guidelines ##
 
-TODO
+- Each `TODO`/`FIXME` *must* link to a GitHub issue.
+- Traversing expressions *must not* be done recursively if the data structure can be deeply nested. Recursion *should* be justified by a comment in the code and avoided if possible.
+
+TODO: add more
 
 
 
