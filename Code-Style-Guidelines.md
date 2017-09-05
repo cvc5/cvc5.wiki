@@ -1,6 +1,6 @@
-# Code Style Guidelines #
+# Code Style Guidelines
 
-## Header Files ##
+## Header Files
 
 In general, every .cc file should have an associated .h file. There are some common exceptions, such as unittests and small .cc files containing just a main() function.
 
@@ -8,7 +8,7 @@ Correct use of header files can make a huge difference to the readability, size 
 
 The following rules will guide you through the various pitfalls of using header files.
 
-### Self-Contained Headers ###
+### Self-Contained Headers
 
 Header files should be self-contained (compile on their own) and end in .h. Non-header files that are meant for inclusion should end in .inc and be used sparingly.
 
@@ -20,7 +20,7 @@ As an exception, a template that is explicitly instantiated for all relevant set
 
 There are rare cases where a file designed to be included is not self-contained. These are typically intended to be included at unusual locations, such as the middle of another file. They might not use [header guards](https://google.github.io/styleguide/cppguide.html#The__define_Guard) and might not include their prerequisites. Name such files with the .inc extension. Use sparingly, and prefer self-contained headers when possible.
 
-### The #define Guard ###
+### The #define Guard
 
 All header files should have #define guards to prevent multiple inclusion. The format of the symbol name should be <PROJECT>_<PATH>_<FILE>_H_.
 
@@ -35,7 +35,7 @@ To guarantee uniqueness, they should be based on the full path in a project's so
 #endif  // FOO_BAR_BAZ_H_
 ```
 
-### Forward Declarations ###
+### Forward Declarations
 
 Avoid using forward declarations where possible. Just #include the headers you need.
 
@@ -84,9 +84,9 @@ A "forward declaration" is a declaration of a class, function, or template witho
 
 * When using a class template, prefer to #include its header file.
 
-Please see [[Names and Order of Includes]] for rules about when to #include a header.
+Please see [Names and Order of Includes](#names-and-order-of-includes) for rules about when to #include a header.
 
-### Inline Functions￼ ###
+### Inline Functions
 
 Define functions inline only when they are small, say, 10 lines or fewer.
 
@@ -110,7 +110,7 @@ Another useful rule of thumb: it's typically not cost effective to inline functi
 
 It is important to know that functions are not always inlined even if they are declared as such; for example, virtual and recursive functions are not normally inlined. Usually recursive functions should not be inline. The main reason for making a virtual function inline is to place its definition in the class, either for convenience or to document its behavior, e.g., for accessors and mutators.
 
-### Names and Order of Includes￼ ###
+### Names and Order of Includes
 
 Use standard order for readability and to avoid hidden dependencies: Related header, C library, C++ library, other libraries' .h, your project's .h.
 
@@ -164,11 +164,11 @@ Sometimes, system-specific code needs conditional includes. Such code can put co
 #endif  // LANG_CXX11
 ```
 
-## Scoping ##
+## Scoping
 
-### Namespaces ###
+### Namespaces
 
-With few exceptions, place code in a namespace. Namespaces should have unique names based on the project name, and possibly its path. Do not use using-directives (e.g. using namespace foo). Do not use inline namespaces. For unnamed namespaces, see [[Unnamed Namespaces and Static Variables]].
+With few exceptions, place code in a namespace. Namespaces should have unique names based on the project name, and possibly its path. Do not use using-directives (e.g. using namespace foo). Do not use inline namespaces. For unnamed namespaces, see [Unnamed Namespaces and Static Variables](#unnamed-namespaces-and-static-variables).
 
 **Definition:**
 
@@ -284,7 +284,7 @@ Namespaces should be used as follows:
 
 * Do not use inline namespaces.
 
-### Unnamed Namespaces and Static Variables￼###
+### Unnamed Namespaces and Static Variables
 
 When definitions in a .cc file do not need to be referenced outside that file, place them in an unnamed namespace or declare them static. Do not use either of these constructs in .h files.
 
@@ -304,7 +304,7 @@ namespace {
 }  // namespace
 ```
 
-### Nonmember, Static Member, and Global Functions￼###
+### Nonmember, Static Member, and Global Functions
 
 Prefer placing nonmember functions in a namespace; use completely global functions rarely. Prefer grouping functions with a namespace instead of using a class as if it were a namespace. Static methods of a class should generally be closely related to instances of the class or the class's static data.
 
@@ -341,7 +341,7 @@ class FooBar {
 If you define a nonmember function and it is only needed in its .cc file, use internal linkage to limit its scope.
 
 
-### Local Variables￼###
+### Local Variables
 
 Place a function's variables in the narrowest scope possible, and initialize variables in the declaration.
 
@@ -391,7 +391,7 @@ for (int i = 0; i < 1000000; ++i) {
 }
 ```
 
-### Static and Global Variables￼###
+### Static and Global Variables
 
 Variables of class type with [static storage](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) duration are forbidden: they cause hard-to-find bugs due to indeterminate order of construction and destruction. However, such variables are allowed if they are constexpr: they have no dynamic initialization or destruction.
 
@@ -407,7 +407,7 @@ As a result we only allow static variables to contain POD data. This rule comple
 
 If you need a static or global variable of a class type, consider initializing a pointer (which will never be freed), from either your main() function or from pthread_once(). Note that this must be a raw pointer, not a "smart" pointer, since the smart pointer's destructor will have the order-of-destructor issue that we are trying to avoid.
 
-## Classes ##
+## Classes
 
 Classes are the fundamental unit of code in C++. Naturally, we use them
 extensively. This section lists the main dos and don'ts you should follow when
@@ -901,14 +901,14 @@ Do not put large method definitions inline in the class definition. Usually,
 only trivial or performance-critical, and very short, methods may be defined
 inline. See [Inline Functions](#inline-functions) for more details.
 
-## Functions ##
+## Functions
 Mathias
 
-## Google-Specific Magic ##
+## Google-Specific Magic
 
 There are various tricks and utilities that we use to make C++ code more robust, and various ways we use C++ that may differ from what you see elsewhere.
 
-### Ownership and Smart Pointers￼###
+### Ownership and Smart Pointers
 
 Prefer to have single, fixed owners for dynamically allocated objects. Prefer to transfer ownership with smart pointers.
 
@@ -964,7 +964,7 @@ Do not design your code to use shared ownership without a very good reason. One 
 
 Never use std::auto_ptr. Instead, use std::unique_ptr.
 
-### cpplint￼###
+### cpplint
 
 Use cpplint.py to detect style errors.
 
@@ -974,44 +974,44 @@ Some projects have instructions on how to run cpplint.py from their project tool
 
 
 
-## Other C++ Features ##
+## Other C++ Features
 Andres
 
-## Naming ##
+## Naming
 Mathias
 
-## Comments ##
+## Comments
 
 Though a pain to write, comments are absolutely vital to keeping our code readable. The following rules describe what you should comment and where. But remember: while comments are very important, the best code is self-documenting. Giving sensible names to types and variables is much better than using obscure names that you must then explain through comments.
 
 When writing your comments, write for your audience: the next contributor who will need to understand your code. Be generous — the next one may be you!
 
-### Comment Style￼###
+### Comment Style
 
 Use either the // or /* */ syntax, as long as you are consistent.
 
 You can use either the // or the /* */ syntax; however, // is much more common. Be consistent with how you comment and what style you use where.
 
-### File Comments￼###
+### File Comments
 
 Start each file with license boilerplate.
 
 File comments describe the contents of a file. If a file declares, implements, or tests exactly one abstraction that is documented by a comment at the point of declaration, file comments are not required. All other files must have file comments.
 
-#### Legal Notice and Author Line ####
+#### Legal Notice and Author Line
 
 Every file should contain license boilerplate. Choose the appropriate boilerplate for the license used by the project (for example, Apache 2.0, BSD, LGPL, GPL).
 
 If you make significant changes to a file with an author line, consider deleting the author line.
 
-#### File Contents #####
+#### File Contents
 
 If a .h declares multiple abstractions, the file-level comment should broadly describe the contents of the file, and how the abstractions are related. A 1 or 2 sentence file-level comment may be sufficient. The detailed documentation about individual abstractions belongs with those abstractions, not at the file level.
 
 Do not duplicate comments in both the .h and the .cc. Duplicated comments diverge.
 
 
-### Class Comments￼###
+### Class Comments
 
 Every non-obvious class declaration should have an accompanying comment that describes what it is for and how it should be used.
 
@@ -1034,11 +1034,11 @@ The class comment is often a good place for a small example code snippet demonst
 
 When sufficiently separated (e.g. .h and .cc files), comments describing the use of the class should go together with its interface definition; comments about the class operation and implementation should accompany the implementation of the class's methods.
 
-### Function Comments￼###
+### Function Comments
 
 Declaration comments describe use of the function (when it is non-obvious); comments at the definition of a function describe operation.
 
-#### Function Declarations ####
+#### Function Declarations
 
 Almost every function declaration should have comments immediately preceding it that describe what the function does and how to use it. These comments may be omitted only if the function is simple and obvious (e.g. simple accessors for obvious properties of the class). These comments should be descriptive ("Opens the file") rather than imperative ("Open the file"); the comment describes the function, it does not tell the function what to do. In general, these comments do not describe how the function performs its task. Instead, that should be left to comments in the function definition.
 
@@ -1082,17 +1082,17 @@ When documenting function overrides, focus on the specifics of the override itse
 
 When commenting constructors and destructors, remember that the person reading your code knows what constructors and destructors are for, so comments that just say something like "destroys this object" are not useful. Document what constructors do with their arguments (for example, if they take ownership of pointers), and what cleanup the destructor does. If this is trivial, just skip the comment. It is quite common for destructors not to have a header comment.
 
-#### Function Definitions ####
+#### Function Definitions
 
 If there is anything tricky about how a function does its job, the function definition should have an explanatory comment. For example, in the definition comment you might describe any coding tricks you use, give an overview of the steps you go through, or explain why you chose to implement the function in the way you did rather than using a viable alternative. For instance, you might mention why it must acquire a lock for the first half of the function but why it is not needed for the second half.
 
 Note you should not just repeat the comments given with the function declaration, in the .h file or wherever. It's okay to recapitulate briefly what the function does, but the focus of the comments should be on how it does it.
 
-### Variable Comments￼###
+### Variable Comments
 
 In general the actual name of the variable should be descriptive enough to give a good idea of what the variable is used for. In certain cases, more comments are required.
 
-#### Class Data Members ####
+#### Class Data Members
 
 The purpose of each class data member (also called an instance variable or member variable) must be clear. If there are any invariants (special values, relationships between members, lifetime requirements) not clearly expressed by the type and name, they must be commented. However, if the type and name suffice (int num_events_;), no comment is needed.
 
@@ -1105,7 +1105,7 @@ private:
  int num_total_entries_;
  ```
 
-#### Global Variables ####
+#### Global Variables
 
 All global variables should have a comment describing what they are, what they are used for, and (if unclear) why it needs to be global. For example:
 
@@ -1114,11 +1114,11 @@ All global variables should have a comment describing what they are, what they a
 const int kNumTestCases = 6;
 ```
 
-### Implementation Comments￼###
+### Implementation Comments
 
 In your implementation you should have comments in tricky, non-obvious, interesting, or important parts of your code.
 
-#### Explanatory Comments ####
+#### Explanatory Comments
 
 Tricky or complicated code blocks should have comments before them. Example:
 
@@ -1132,7 +1132,7 @@ for (int i = 0; i < result->size(); i++) {
 }
 ```
 
-#### Line Comments ####
+#### Line Comments
 
 Also, lines that are non-obvious should get a comment at the end of the line. These end-of-line comments should be separated from the code by 2 spaces. Example:
 
@@ -1162,7 +1162,7 @@ std::vector<string> list{
 DoSomething(); /* For trailing block comments, one space is fine. */
 ```
 
-#### Function Argument Comments ####
+#### Function Argument Comments
 
 When the meaning of a function argument is nonobvious, consider one of the following remedies:
 
@@ -1189,7 +1189,7 @@ const DecimalNumber product =
     CalculateProduct(values, options, /*completion_callback=*/nullptr);
 ```
 
-### Don'ts ###
+### Don'ts
 
 Do not state the obvious. In particular, don't literally describe what code does, unless the behavior is nonobvious to a reader who understands C++ well. Instead, provide higher level comments that describe why the code does what it does, or make the code self describing.
 
@@ -1221,7 +1221,7 @@ if (!IsAlreadyProcessed(element)) {
 }
 ```
 
-### Punctuation, Spelling and Grammar￼###
+### Punctuation, Spelling and Grammar
 
 Pay attention to punctuation, spelling, and grammar; it is easier to read well-written comments than badly written ones.
 
@@ -1229,7 +1229,7 @@ Comments should be as readable as narrative text, with proper capitalization and
 
 Although it can be frustrating to have a code reviewer point out that you are using a comma when you should be using a semicolon, it is very important that source code maintain a high level of clarity and readability. Proper punctuation, spelling, and grammar help with that goal.
 
-### TODO Comments￼###
+### TODO Comments
 
 Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect.
 
@@ -1243,7 +1243,7 @@ TODOs should include the string TODO in all caps, followed by the name, e-mail a
 
 If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code when all clients can handle XML responses.").
 
-### Deprecation Comments￼###
+### Deprecation Comments
 
 Mark deprecated interface points with DEPRECATED comments.
 
@@ -1258,8 +1258,8 @@ Marking an interface point DEPRECATED will not magically cause any callsites to 
 New code should not contain calls to deprecated interface points. Use the new interface point instead. If you cannot understand the directions, find the person who created the deprecation and ask them for help using the new interface point.
 
 
-## Formatting ##
+## Formatting
 Andres
 
-## Exception to the Rules ##
+## Exception to the Rules
 Mathias
