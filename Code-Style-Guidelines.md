@@ -45,19 +45,25 @@ A "forward declaration" is a declaration of a class, function, or template witho
 
 **Pros:**
 
-* Forward declarations can save compile time, as #includes force the compiler to open more files and process more input.
-
-* Forward declarations can save on unnecessary recompilation. #includes can force your code to be recompiled more often, due to unrelated changes in the header.
+- Forward declarations can save compile time, as #includes force the compiler
+  to open more files and process more input.
+- Forward declarations can save on unnecessary recompilation. #includes can
+  force your code to be recompiled more often, due to unrelated changes in the
+  header.
 
 **Cons:**
 
-* Forward declarations can hide a dependency, allowing user code to skip necessary recompilation when headers change.
-
-* A forward declaration may be broken by subsequent changes to the library. Forward declarations of functions and templates can prevent the header owners from making otherwise-compatible changes to their APIs, such as widening a parameter type, adding a template parameter with a default value, or migrating to a new namespace.
-
-* Forward declaring symbols from namespace std:: yields undefined behavior.
-
-* It can be difficult to determine whether a forward declaration or a full #include is needed. Replacing an #include with a forward declaration can silently change the meaning of code:
+- Forward declarations can hide a dependency, allowing user code to skip
+  necessary recompilation when headers change.
+- A forward declaration may be broken by subsequent changes to the library.
+  Forward declarations of functions and templates can prevent the header owners
+  from making otherwise-compatible changes to their APIs, such as widening a
+  parameter type, adding a template parameter with a default value, or migrating
+  to a new namespace.
+- Forward declaring symbols from namespace std:: yields undefined behavior.
+- It can be difficult to determine whether a forward declaration or a full
+  #include is needed. Replacing an #include with a forward declaration can
+  silently change the meaning of code:
 
     ```
     // b.h:
@@ -72,19 +78,21 @@ A "forward declaration" is a declaration of a class, function, or template witho
     ```
     If the #include was replaced with forward decls for B and D, test() would call f(void*).
 
-* Forward declaring multiple symbols from a header can be more verbose than simply #includeing the header.
-
-* Structuring code to enable forward declarations (e.g. using pointer members instead of object members) can make the code slower and more complex.
+- Forward declaring multiple symbols from a header can be more verbose than
+  simply #includeing the header.
+- Structuring code to enable forward declarations (e.g. using pointer members
+  instead of object members) can make the code slower and more complex.
 
 **Decision:**
 
-* Try to avoid forward declarations of entities defined in another project.
+- Try to avoid forward declarations of entities defined in another project.
 
-* When using a function declared in a header file, always #include that header.
+- When using a function declared in a header file, always #include that header.
 
-* When using a class template, prefer to #include its header file.
+- When using a class template, prefer to #include its header file.
 
-Please see [Names and Order of Includes](#names-and-order-of-includes) for rules about when to #include a header.
+Please see [Names and Order of Includes](#names-and-order-of-includes) for
+rules about when to #include a header.
 
 ### Inline Functions
 
@@ -203,11 +211,11 @@ In some contexts, it's necessary to repeatedly refer to symbols by their fully-q
 
 Namespaces should be used as follows:
 
-* Follow the rules on Namespace Names.
-
-* Terminate namespaces with comments as shown in the given examples.
-
-* Namespaces wrap the entire source file after includes, gflags definitions/declarations and forward declarations of classes from other namespaces.
+- Follow the rules on Namespace Names.
+- Terminate namespaces with comments as shown in the given examples.
+- Namespaces wrap the entire source file after includes, gflags
+  definitions/declarations and forward declarations of classes from other
+  namespaces.
 
     ```
     // In the .h file
@@ -252,16 +260,22 @@ Namespaces should be used as follows:
     }  // namespace a
     ```
 
-* Do not declare anything in namespace std, including forward declarations of standard library classes. Declaring entities in namespace std is undefined behavior, i.e., not portable. To declare entities from the standard library, include the appropriate header file.
-
-* You may not use a using-directive to make all names from a namespace available.
+- Do not declare anything in namespace std, including forward declarations of
+  standard library classes. Declaring entities in namespace std is undefined
+  behavior, i.e., not portable. To declare entities from the standard library,
+  include the appropriate header file.
+- You may not use a using-directive to make all names from a namespace
+  available.
 
     ```
     // Forbidden -- This pollutes the namespace.
     using namespace foo;
     ```
 
-* Do not use Namespace aliases at namespace scope in header files except in explicitly marked internal-only namespaces, because anything imported into a namespace in a header file becomes part of the public API exported by that file.
+- Do not use Namespace aliases at namespace scope in header files except in
+  explicitly marked internal-only namespaces, because anything imported into a
+  namespace in a header file becomes part of the public API exported by that
+  file.
 
     ```
     // Shorten access to some commonly used names in .cc files.
@@ -282,7 +296,7 @@ Namespaces should be used as follows:
     }  // namespace librarian
     ```
 
-* Do not use inline namespaces.
+- Do not use inline namespaces.
 
 ### Unnamed Namespaces and Static Variables
 
@@ -953,11 +967,13 @@ declare a reference parameter: `int foo(int &val)`.
 
 **Pros:**
 
-* Defining a parameter as reference avoids ugly code like (*pval)++. Necessary for some applications like copy constructors. Makes it clear, unlike with pointers, that a null pointer is not a possible value.
+- Defining a parameter as reference avoids ugly code like (*pval)++. Necessary
+  for some applications like copy constructors. Makes it clear, unlike with
+  pointers, that a null pointer is not a possible value.
 
 **Cons:**
 
-* References can be confusing, as they have value syntax but pointer semantics.
+- References can be confusing, as they have value syntax but pointer semantics.
 
 **Decision:**
 
@@ -975,8 +991,8 @@ parameters except when required by convention, e.g., `swap()`.
 However, there are some instances where using const T* is preferable to const
 T& for input parameters. For example:
 
-* You want to pass in a null pointer.
-* The function saves a pointer or reference to the input.
+- You want to pass in a null pointer.
+- The function saves a pointer or reference to the input.
 
 Remember that most of the time input parameters are going to be specified as
 const T&. Using const T* instead communicates to the reader that the input is
@@ -1006,11 +1022,16 @@ class MyClass {
 
 **Pros:**
 
-* Overloading can make code more intuitive by allowing an identically-named function to take different arguments. It may be necessary for templatized code, and it can be convenient for Visitors.
+- Overloading can make code more intuitive by allowing an identically-named
+  function to take different arguments. It may be necessary for templatized code,
+  and it can be convenient for Visitors.
 
 **Cons:**
 
-* If a function is overloaded by the argument types alone, a reader may have to understand C++'s complex matching rules in order to tell what's going on. Also many people are confused by the semantics of inheritance if a derived class overrides only some of the variants of a function.
+- If a function is overloaded by the argument types alone, a reader may have to
+  understand C++'s complex matching rules in order to tell what's going on. Also
+  many people are confused by the semantics of inheritance if a derived class
+  overrides only some of the variants of a function.
 
 
 **Decision:**
@@ -1031,17 +1052,26 @@ below.
 
 **Pros:**
 
-* Often you have a function that uses default values, but occasionally you want to override the defaults. Default parameters allow an easy way to do this without having to define many functions for the rare exceptions. Compared to overloading the function, default arguments have a cleaner syntax, with less boilerplate and a clearer distinction between 'required' and 'optional' arguments.
+- Often you have a function that uses default values, but occasionally you want
+  to override the defaults. Default parameters allow an easy way to do this
+  without having to define many functions for the rare exceptions. Compared to
+  overloading the function, default arguments have a cleaner syntax, with less
+  boilerplate and a clearer distinction between 'required' and 'optional'
+  arguments.
 
 **Cons:**
 
-* Defaulted arguments are another way to achieve the semantics of overloaded functions, so all the [reasons not to overload functions apply](#function-overloading).
-
-* The defaults for arguments in a virtual function call are determined by the static type of the target object, and there's no guarantee that all overrides of a given function declare the same defaults.
-
-* Default parameters are re-evaluated at each call site, which can bloat the generated code. Readers may also expect the default's value to be fixed at the declaration instead of varying at each call.
-
-* Function pointers are confusing in the presence of default arguments, since the function signature often doesn't match the call signature. Adding function overloads avoids these problems.
+- Defaulted arguments are another way to achieve the semantics of overloaded
+  functions, so all the [reasons not to overload functions apply](#function-overloading).
+- The defaults for arguments in a virtual function call are determined by the
+  static type of the target object, and there's no guarantee that all overrides
+  of a given function declare the same defaults.
+- Default parameters are re-evaluated at each call site, which can bloat the
+  generated code. Readers may also expect the default's value to be fixed at
+  the declaration instead of varying at each call.
+- Function pointers are confusing in the presence of default arguments, since
+  the function signature often doesn't match the call signature. Adding
+  function overloads avoids these problems.
 
 **Decision:**
 
@@ -1086,9 +1116,14 @@ function parameters.
 
 **Pros:**
 
-* Trailing return types are the only way to explicitly specify the return type of a [lambda expression](#lambda-expressions). In some cases the compiler is able to deduce a lambda's return type, but not in all cases. Even when the compiler can deduce it automatically, sometimes specifying it explicitly would be clearer for readers.
-
-* Sometimes it's easier and more readable to specify a return type after the function's parameter list has already appeared. This is particularly true when the return type depends on template parameters. For example:
+- Trailing return types are the only way to explicitly specify the return type
+  of a [lambda expression](#lambda-expressions). In some cases the compiler is
+  able to deduce a lambda's return type, but not in all cases. Even when the
+  compiler can deduce it automatically, sometimes specifying it explicitly would
+  be clearer for readers.
+- Sometimes it's easier and more readable to specify a return type after the
+  function's parameter list has already appeared. This is particularly true when
+  the return type depends on template parameters. For example:
   ```
   template <class T, class U> auto add(T t, U u) -> decltype(t + u);
   ```
@@ -1099,9 +1134,12 @@ function parameters.
 
 **Const:**
 
-* Trailing return type syntax is relatively new and it has no analogue in C++-like languages like C and Java, so some readers may find it unfamiliar.
-
-* Existing code bases have an enormous number of function declarations that aren't going to get changed to use the new syntax, so the realistic choices are using the old syntax only or using a mixture of the two. Using a single version is better for uniformity of style.
+- Trailing return type syntax is relatively new and it has no analogue in
+  C++-like languages like C and Java, so some readers may find it unfamiliar.
+- Existing code bases have an enormous number of function declarations that
+  aren't going to get changed to use the new syntax, so the realistic choices are
+  using the old syntax only or using a mixture of the two. Using a single version
+  is better for uniformity of style.
 
 **Decision:**
 
@@ -1129,37 +1167,42 @@ Prefer to have single, fixed owners for dynamically allocated objects. Prefer to
 
 **Pros:**
 
-* It's virtually impossible to manage dynamically allocated memory without some sort of ownership logic.
-
-* Transferring ownership of an object can be cheaper than copying it (if copying it is even possible).
-
-* Transferring ownership can be simpler than 'borrowing' a pointer or reference, because it reduces the need to coordinate the lifetime of the object between the two users.
-
-* Smart pointers can improve readability by making ownership logic explicit, self-documenting, and unambiguous.
-
-* Smart pointers can eliminate manual ownership bookkeeping, simplifying the code and ruling out large classes of errors.
-
-* For const objects, shared ownership can be a simple and efficient alternative to deep copying.
+- It's virtually impossible to manage dynamically allocated memory without some
+  sort of ownership logic.
+- Transferring ownership of an object can be cheaper than copying it (if
+  copying it is even possible).
+- Transferring ownership can be simpler than 'borrowing' a pointer or
+  reference, because it reduces the need to coordinate the lifetime of the object
+  between the two users.
+- Smart pointers can improve readability by making ownership logic explicit,
+  self-documenting, and unambiguous.
+- Smart pointers can eliminate manual ownership bookkeeping, simplifying the
+  code and ruling out large classes of errors.
+- For const objects, shared ownership can be a simple and efficient alternative
+  to deep copying.
 
 **Cons:**
 
-* Ownership must be represented and transferred via pointers (whether smart or plain). Pointer semantics are more complicated than value semantics, especially in APIs: you have to worry not just about ownership, but also aliasing, lifetime, and mutability, among other issues.
-
-* The performance costs of value semantics are often overestimated, so the performance benefits of ownership transfer might not justify the readability and complexity costs.
-
-* APIs that transfer ownership force their clients into a single memory management model.
-
-* Code using smart pointers is less explicit about where the resource releases take place.
-
-* std::unique_ptr expresses ownership transfer using C++11's move semantics, which are relatively new and may confuse some programmers.
-
-* Shared ownership can be a tempting alternative to careful ownership design, obfuscating the design of a system.
-
-* Shared ownership requires explicit bookkeeping at run-time, which can be costly.
-
-* In some cases (e.g. cyclic references), objects with shared ownership may never be deleted.
-
-* Smart pointers are not perfect substitutes for plain pointers.
+- Ownership must be represented and transferred via pointers (whether smart or
+  plain). Pointer semantics are more complicated than value semantics,
+  especially in APIs: you have to worry not just about ownership, but also
+  aliasing, lifetime, and mutability, among other issues.
+- The performance costs of value semantics are often overestimated, so the
+  performance benefits of ownership transfer might not justify the readability
+  and complexity costs.
+- APIs that transfer ownership force their clients into a single memory
+  management model.
+- Code using smart pointers is less explicit about where the resource releases
+  take place.
+- `std::unique_ptr` expresses ownership transfer using C++11's move semantics,
+  which are relatively new and may confuse some programmers.
+- Shared ownership can be a tempting alternative to careful ownership design,
+  obfuscating the design of a system.
+- Shared ownership requires explicit bookkeeping at run-time, which can be
+  costly.
+- In some cases (e.g. cyclic references), objects with shared ownership may
+  never be deleted.
+- Smart pointers are not perfect substitutes for plain pointers.
 
 **Decision:**
 
@@ -1238,10 +1281,10 @@ local pattern to follow, prefer "_".
 
 Examples of acceptable file names:
 
-* my_useful_class.cc
-* my-useful-class.cc
-* myusefulclass.cc
-* myusefulclass_test.cc // _unittest and _regtest are deprecated.
+- my_useful_class.cc
+- my-useful-class.cc
+- myusefulclass.cc
+- myusefulclass_test.cc // _unittest and _regtest are deprecated.
 
 C++ files should end in .cc and header files should end in .h. Files that rely
 on being textually included at specific points should end in .inc (see also the
@@ -1446,11 +1489,11 @@ be named with all capitals and underscores.
 If you are naming something that is analogous to an existing C or C++ entity
 then you can follow the existing naming convention scheme.
 
-* bigopen(): function name, follows form of open()
-* uint: typedef
-* bigpos: struct or class, follows form of pos
-* sparse_hash_map: STL-like entity; follows STL naming conventions
-* LONGLONG_MAX: a constant, as in INT_MAX
+- bigopen(): function name, follows form of open()
+- uint: typedef
+- bigpos: struct or class, follows form of pos
+- sparse_hash_map: STL-like entity; follows STL naming conventions
+- LONGLONG_MAX: a constant, as in INT_MAX
 
 
 ## Comments
