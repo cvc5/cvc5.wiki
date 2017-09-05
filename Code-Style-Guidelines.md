@@ -152,3 +152,30 @@ Sometimes, system-specific code needs conditional includes. Such code can put co
 #include <initializer_list>
 #endif  // LANG_CXX11
 ```
+
+## Scoping ##
+Aina
+
+## Classes ##
+Andres
+
+## Functions ##
+Mathias
+
+## Google-Specific Magic ##
+Aina
+
+## Other C++ Features ##
+Andres
+
+## Naming ##
+Mathias
+
+## Comments ##
+Aina
+
+## Formatting ##
+Andres
+
+## Exception to the Rules ##
+Mathias
