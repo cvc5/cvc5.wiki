@@ -12,13 +12,13 @@ The following rules will guide you through the various pitfalls of using header 
 
 Header files should be self-contained (compile on their own) and end in .h. Non-header files that are meant for inclusion should end in .inc and be used sparingly.
 
-All header files should be self-contained. Users and refactoring tools should not have to adhere to special conditions to include the header. Specifically, a header should have [header guards](https://google.github.io/styleguide/cppguide.html#The__define_Guard) and include all other headers it needs.
+All header files should be self-contained. Users and refactoring tools should not have to adhere to special conditions to include the header. Specifically, a header should have [header guards](#the-define-guard) and include all other headers it needs.
 
 Prefer placing the definitions for template and inline functions in the same file as their declarations. The definitions of these constructs must be included into every .cc file that uses them, or the program may fail to link in some build configurations. If declarations and definitions are in different files, including the former should transitively include the latter. Do not move these definitions to separately included header files (-inl.h); this practice was common in the past, but is no longer allowed.
 
 As an exception, a template that is explicitly instantiated for all relevant sets of template arguments, or that is a private implementation detail of a class, is allowed to be defined in the one and only .cc file that instantiates the template.
 
-There are rare cases where a file designed to be included is not self-contained. These are typically intended to be included at unusual locations, such as the middle of another file. They might not use [header guards](https://google.github.io/styleguide/cppguide.html#The__define_Guard) and might not include their prerequisites. Name such files with the .inc extension. Use sparingly, and prefer self-contained headers when possible.
+There are rare cases where a file designed to be included is not self-contained. These are typically intended to be included at unusual locations, such as the middle of another file. They might not use [header guards](#the-define-guard) and might not include their prerequisites. Name such files with the .inc extension. Use sparingly, and prefer self-contained headers when possible.
 
 ### The #define Guard
 
@@ -1763,7 +1763,7 @@ Proponents of change argue that a wider line can make code more readable. The 80
  
 * An #include statement with a long path may exceed 80 columns.
  
-* You needn't be concerned about [header guards](#the-#define-guard) that exceed the maximum length.
+* You needn't be concerned about [header guards](#the-define-guard) that exceed the maximum length.
 
 ### Non-ASCII Characters￼
 
