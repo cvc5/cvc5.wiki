@@ -1290,7 +1290,7 @@ structs) additionally have trailing underscores. For instance:
 `a_local_variable`, `a_struct_data_member`, `a_class_data_member_`.
 
 
-** Common Variable Names **
+**Common Variable Names**
 
 For example:
 
@@ -1302,7 +1302,7 @@ string tableName;   // Bad - mixed case.
 
 ```
 
-** Class Data Members **
+**Class Data Members**
 
 Data members of classes, both static and non-static, are named like ordinary
 nonmember variables, but with a trailing underscore.
@@ -1317,7 +1317,7 @@ class TableInfo {
 };
 ```
 
-** Struct Data Members **
+**Struct Data Members**
 
 Data members of structs, both static and non-static, are named like ordinary
 nonmember variables. They do not have the trailing underscores that data
@@ -1336,7 +1336,7 @@ See [Structs vs. Classes](#structs-vs-classes) for a discussion of when to use
 a struct versus a class.
 
 
-** Constant Names **
+**Constant Names**
 
 Variables declared constexpr or const, and whose value is fixed for the
 duration of the program, are named with a leading "k" followed by mixed case.
@@ -1353,7 +1353,7 @@ This convention is optional for variables of other storage classes, e.g.
 automatic variables, otherwise the usual variable naming rules apply.
 
 
-** Function Names **
+**Function Names**
 
 Regular functions have mixed case; accessors and mutators may be named like
 variables.
@@ -1365,7 +1365,7 @@ Such names should not have underscores. Prefer to capitalize acronyms as single
 words (i.e. StartRpc(), not StartRPC()).
 
 
-** Namespace Names **
+**Namespace Names**
 
 Namespace names are all lower-case. Top-level namespace names are based on the
 project name . Avoid collisions between nested namespaces and well-known
@@ -1394,7 +1394,7 @@ make a unique internal name is helpful (`websearch::index::frobber_internal`
 for use in `frobber.h`)
 
 
-** Enumerator Names **
+**Enumerator Names**
 
 Enumerators (for both scoped and unscoped enums) should be named either like
 [constants](#constant-names) or like [macros](#macro-names):
@@ -1426,7 +1426,7 @@ is no reason to change old code to use constant-style names, unless the old
 names are actually causing a compile-time problem.
 
 
-** [Macro Names](#macro-names) **
+**Macro Names**
 
 You're not really going to [define a macro](#preprocessor-macros),
 are you? If you do, they're like this: `MY_MACRO_THAT_SCARES_SMALL_CHILDREN`.
@@ -1441,7 +1441,7 @@ be named with all capitals and underscores.
 ```
 
 
-** Exceptions to Naming Rules **
+**Exceptions to Naming Rules**
 
 If you are naming something that is analogous to an existing C or C++ entity
 then you can follow the existing naming convention scheme.
