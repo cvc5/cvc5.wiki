@@ -1883,7 +1883,7 @@ For by-reference captures, do not leave a space between the ampersand (&) and th
 ```
 int x = 0;
 auto x_plus_n = [&x](int n) -> int { return x + n; }
-``
+```
 
 Short lambdas may be written inline as function arguments.
 
