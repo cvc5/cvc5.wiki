@@ -902,7 +902,217 @@ only trivial or performance-critical, and very short, methods may be defined
 inline. See [Inline Functions](#inline-functions) for more details.
 
 ## Functions
-Mathias
+
+### Parameter Ordering
+
+When defining a function, parameter order is: inputs, then outputs.
+
+Parameters to C/C++ functions are either input to the function, output from the
+function, or both. Input parameters are usually values or const references,
+while output and input/output parameters will be pointers to non-const. When
+ordering function parameters, put all input-only parameters before any output
+parameters. In particular, do not add new parameters to the end of the
+function just because they are new; place new input-only parameters before
+the output parameters.
+
+This is not a hard-and-fast rule. Parameters that are both input and output
+(often classes/structs) muddy the waters, and, as always, consistency with
+related functions may require you to bend the rule.
+
+
+### Write Short Functions
+
+Prefer small and focused functions.
+
+We recognize that long functions are sometimes appropriate, so no hard limit is
+placed on functions length. If a function exceeds about 40 lines, think about
+whether it can be broken up without harming the structure of the program.
+
+Even if your long function works perfectly now, someone modifying it in a few
+months may add new behavior. This could result in bugs that are hard to find.
+Keeping your functions short and simple makes it easier for other people to
+read and modify your code.
+
+You could find long and complicated functions when working with some code. Do
+not be intimidated by modifying existing code: if working with such a function
+proves to be difficult, you find that errors are hard to debug, or you want to
+use a piece of it in several different contexts, consider breaking up the
+function into smaller and more manageable pieces.
+
+
+## Reference Arguments
+
+All parameters passed by reference must be labeled `const`.
+
+**Definition:**
+
+In C, if a function needs to modify a variable, the parameter must use a
+pointer, e.g., `int foo(int *pval)`. In C++, the function can alternatively
+declare a reference parameter: `int foo(int &val)`.
+
+
+**Pros:**
+
+* Defining a parameter as reference avoids ugly code like (*pval)++. Necessary for some applications like copy constructors. Makes it clear, unlike with pointers, that a null pointer is not a possible value.
+
+**Cons:**
+
+* References can be confusing, as they have value syntax but pointer semantics.
+
+**Decision:**
+
+Within function parameter lists all references must be `const`:
+
+```
+void Foo(const string &in, string *out);
+```
+
+In fact it is a very strong convention in Google code that input arguments are
+values or const references while output arguments are pointers. Input
+parameters may be const pointers, but we never allow non-const reference
+parameters except when required by convention, e.g., `swap()`.
+
+However, there are some instances where using const T* is preferable to const
+T& for input parameters. For example:
+
+* You want to pass in a null pointer.
+* The function saves a pointer or reference to the input.
+
+Remember that most of the time input parameters are going to be specified as
+const T&. Using const T* instead communicates to the reader that the input is
+somehow treated differently. So if you choose const T* rather than const T&, do
+so for a concrete reason; otherwise it will likely confuse readers by making
+them look for an explanation that doesn't exist.
+
+
+## Function Overloading
+
+Use overloaded functions (including constructors) only if a reader looking at a
+call site can get a good idea of what is happening without having to first
+figure out exactly which overload is being called.
+
+**Definition:**
+
+You may write a function that takes a `const string&` and overload it with
+another that takes `const char*`.
+
+```
+class MyClass {
+ public:
+  void Analyze(const string &text);
+  void Analyze(const char *text, size_t textlen);
+};
+```
+
+**Pros:**
+
+* Overloading can make code more intuitive by allowing an identically-named function to take different arguments. It may be necessary for templatized code, and it can be convenient for Visitors.
+
+**Cons:**
+
+* If a function is overloaded by the argument types alone, a reader may have to understand C++'s complex matching rules in order to tell what's going on. Also many people are confused by the semantics of inheritance if a derived class overrides only some of the variants of a function.
+
+
+**Decision:**
+If you want to overload a function, consider qualifying the name with some
+information about the arguments, e.g., `AppendString()`, `AppendInt()` rather
+than just `Append()`. If you are overloading a function to support variable
+number of arguments of the same type, consider making it take a `std::vector`
+so that the user can use an initializer list to specify the arguments.
+
+
+## Default Arguments
+
+Default arguments are allowed on non-virtual functions when the default is
+guaranteed to always have the same value. Follow the same restrictions as for
+[function overloading](#function-overloading), and prefer overloaded functions
+if the readability gained with default arguments doesn't outweigh the downsides
+below.
+
+**Pros:**
+
+* Often you have a function that uses default values, but occasionally you want to override the defaults. Default parameters allow an easy way to do this without having to define many functions for the rare exceptions. Compared to overloading the function, default arguments have a cleaner syntax, with less boilerplate and a clearer distinction between 'required' and 'optional' arguments.
+
+**Cons:**
+
+* Defaulted arguments are another way to achieve the semantics of overloaded functions, so all the [reasons not to overload functions apply](#function-overloading).
+
+* The defaults for arguments in a virtual function call are determined by the static type of the target object, and there's no guarantee that all overrides of a given function declare the same defaults.
+
+* Default parameters are re-evaluated at each call site, which can bloat the generated code. Readers may also expect the default's value to be fixed at the declaration instead of varying at each call.
+
+* Function pointers are confusing in the presence of default arguments, since the function signature often doesn't match the call signature. Adding function overloads avoids these problems.
+
+**Decision:**
+
+Default arguments are banned on virtual functions, where they don't work
+properly, and in cases where the specified default might not evaluate to the
+same value depending on when it was evaluated. (For example, don't write
+`void f(int n = counter++);`.)
+
+In some other cases, default arguments can improve the readability of their
+function declarations enough to overcome the downsides above, so they are
+allowed. When in doubt, use overloads.
+
+
+## Trailing Return Type Syntax
+
+Use trailing return types only where using the ordinary syntax (leading return
+types) is impractical or much less readable.
+
+
+**Definition:**
+
+C++ allows two different forms of function declarations. In the older form, the
+return type appears before the function name. For example:
+
+```
+int foo(int x);
+```
+
+The new form, introduced in C++11, uses the auto keyword before the function
+name and a trailing return type after the argument list. For example, the
+declaration above could equivalently be written:
+
+
+```
+auto foo(int x) -> int;
+```
+
+The trailing return type is in the function's scope. This doesn't make a
+difference for a simple case like int but it matters for more complicated
+cases, like types declared in class scope or types written in terms of the
+function parameters.
+
+**Pros:**
+
+* Trailing return types are the only way to explicitly specify the return type of a [lambda expression](#lambda-expressions). In some cases the compiler is able to deduce a lambda's return type, but not in all cases. Even when the compiler can deduce it automatically, sometimes specifying it explicitly would be clearer for readers.
+
+* Sometimes it's easier and more readable to specify a return type after the function's parameter list has already appeared. This is particularly true when the return type depends on template parameters. For example:
+  ```
+  template <class T, class U> auto add(T t, U u) -> decltype(t + u);
+  ```
+  versus
+  ```
+  template <class T, class U> decltype(declval<T&>() + declval<U&>()) add(T t, U u);
+  ```
+
+**Const:**
+
+* Trailing return type syntax is relatively new and it has no analogue in C++-like languages like C and Java, so some readers may find it unfamiliar.
+
+* Existing code bases have an enormous number of function declarations that aren't going to get changed to use the new syntax, so the realistic choices are using the old syntax only or using a mixture of the two. Using a single version is better for uniformity of style.
+
+**Decision:**
+
+In most cases, continue to use the older style of function declaration where
+the return type goes before the function name. Use the new trailing-return-type
+form only in cases where it's required (such as lambdas) or where, by putting
+the type after the function's parameter list, it allows you to write the type
+in a much more readable way. The latter case should be rare; it's mostly an
+issue in fairly complicated template code, which is
+[discouraged in most cases](#template-metaprogramming).
+
 
 ## Google-Specific Magic
 
@@ -978,7 +1188,270 @@ Some projects have instructions on how to run cpplint.py from their project tool
 Andres
 
 ## Naming
-Mathias
+
+The most important consistency rules are those that govern naming. The style of
+a name immediately informs us what sort of thing the named entity is: a type, a
+variable, a function, a constant, a macro, etc., without requiring us to search
+for the declaration of that entity. The pattern-matching engine in our brains
+relies a great deal on these naming rules.
+
+Naming rules are pretty arbitrary, but we feel that consistency is more
+important than individual preferences in this area, so regardless of whether
+you find them sensible or not, the rules are the rules.
+
+### General Naming Rules
+
+Names should be descriptive; avoid abbreviation.
+
+Give as descriptive a name as possible, within reason. Do not worry about
+saving horizontal space as it is far more important to make your code
+immediately understandable by a new reader. Do not use abbreviations that are
+ambiguous or unfamiliar to readers outside your project, and do not abbreviate
+by deleting letters within a word.
+
+```
+int price_count_reader;    // No abbreviation.
+int num_errors;            // "num" is a widespread convention.
+int num_dns_connections;   // Most people know what "DNS" stands for.
+
+int n;                     // Meaningless.
+int nerr;                  // Ambiguous abbreviation.
+int n_comp_conns;          // Ambiguous abbreviation.
+int wgc_connections;       // Only your group knows what this stands for.
+int pc_reader;             // Lots of things can be abbreviated "pc".
+int cstmr_id;              // Deletes internal letters.
+```
+
+Note that certain universally-known abbreviations are OK, such as `i` for an
+iteration variable and `T` for a template parameter.
+
+Template parameters should follow the naming style for their category: type
+template parameters should follow the rules for [type names][#type-names], and
+non-type template parameters should follow the rules for
+[variable names](#variable-names).
+
+### File Names
+
+Filenames should be all lowercase and can include underscores (_) or dashes
+(-). Follow the convention that your project uses. If there is no consistent
+local pattern to follow, prefer "_".
+
+Examples of acceptable file names:
+
+* my_useful_class.cc
+* my-useful-class.cc
+* myusefulclass.cc
+* myusefulclass_test.cc // _unittest and _regtest are deprecated.
+
+C++ files should end in .cc and header files should end in .h. Files that rely
+on being textually included at specific points should end in .inc (see also the
+section on self-contained headers).
+
+Do not use filenames that already exist in /usr/include, such as db.h.
+
+In general, make your filenames very specific. For example, use
+http_server_logs.h rather than logs.h. A very common case is to have a pair of
+files called, e.g., foo_bar.h and foo_bar.cc, defining a class called FooBar.
+
+Inline functions must be in a .h file. If your inline functions are very short,
+they should go directly into your .h file.
+
+### Type Names
+
+Type names start with a capital letter and have a capital letter for each new
+word, with no underscores: MyExcitingClass, MyExcitingEnum.
+
+The names of all types — classes, structs, type aliases, enums, and type
+template parameters — have the same naming convention. Type names should start
+with a capital letter and have a capital letter for each new word. No
+underscores. For example:
+
+```
+// classes and structs
+class UrlTable { ...
+class UrlTableTester { ...
+struct UrlTableProperties { ...
+
+// typedefs
+typedef hash_map<UrlTableProperties *, string> PropertiesMap;
+
+// using aliases
+using PropertiesMap = hash_map<UrlTableProperties *, string>;
+
+// enums
+enum UrlTableErrors { ...
+```
+
+### Variable Names
+
+The names of variables (including function parameters) and data members are all
+lowercase, with underscores between words. Data members of classes (but not
+structs) additionally have trailing underscores. For instance:
+`a_local_variable`, `a_struct_data_member`, `a_class_data_member_`.
+
+
+**Common Variable Names**
+
+For example:
+
+```
+string table_name;  // OK - uses underscore.
+string tablename;   // OK - all lowercase.
+
+string tableName;   // Bad - mixed case.
+
+```
+
+**Class Data Members**
+
+Data members of classes, both static and non-static, are named like ordinary
+nonmember variables, but with a trailing underscore.
+
+```
+class TableInfo {
+  ...
+ private:
+  string table_name_;  // OK - underscore at end.
+  string tablename_;   // OK.
+  static Pool<TableInfo>* pool_;  // OK.
+};
+```
+
+**Struct Data Members**
+
+Data members of structs, both static and non-static, are named like ordinary
+nonmember variables. They do not have the trailing underscores that data
+members in classes have.
+
+
+```
+struct UrlTableProperties {
+  string name;
+  int num_entries;
+  static Pool<UrlTableProperties>* pool;
+};
+```
+
+See [Structs vs. Classes](#structs-vs-classes) for a discussion of when to use
+a struct versus a class.
+
+
+**Constant Names**
+
+Variables declared constexpr or const, and whose value is fixed for the
+duration of the program, are named with a leading "k" followed by mixed case.
+For example:
+
+```
+const int kDaysInAWeek = 7;
+
+```
+
+All such variables with static storage duration (i.e. statics and globals, see
+[Storage Duration](#storage-duration) for details) should be named this way.
+This convention is optional for variables of other storage classes, e.g.
+automatic variables, otherwise the usual variable naming rules apply.
+
+
+**Function Names**
+
+Regular functions have mixed case; accessors and mutators may be named like
+variables.
+
+Ordinarily, functions should start with a capital letter and have a capital
+letter for each new word (a.k.a.
+"[Camel Case](https://en.wikipedia.org/wiki/Camel_case)" or "Pascal case").
+Such names should not have underscores. Prefer to capitalize acronyms as single
+words (i.e. StartRpc(), not StartRPC()).
+
+
+**Namespace Names**
+
+Namespace names are all lower-case. Top-level namespace names are based on the
+project name . Avoid collisions between nested namespaces and well-known
+top-level namespaces.
+The name of a top-level namespace should usually be the name of the project or
+team whose code is contained in that namespace. The code in that namespace
+should usually be in a directory whose basename matches the namespace name (or
+subdirectories thereof).
+
+Keep in mind that the
+[rule against abbreviated names applies](#general-naming-rules) to namespaces
+just as much as variable names. Code inside the namespace seldom needs to
+mention the namespace name, so there's usually no particular need for
+abbreviation anyway.
+
+Avoid nested namespaces that match well-known top-level namespaces. Collisions
+between namespace names can lead to surprising build breaks because of name
+lookup rules. In particular, do not create any nested std namespaces. Prefer
+unique project identifiers (`websearch::index`, `websearch::index_util`) over
+collision-prone names like `websearch::util`.
+
+For internal namespaces, be wary of other code being added to the same internal
+namespace causing a collision (internal helpers within a team tend to be
+related and may lead to collisions). In such a situation, using the filename to
+make a unique internal name is helpful (`websearch::index::frobber_internal`
+for use in `frobber.h`)
+
+
+**Enumerator Names**
+
+Enumerators (for both scoped and unscoped enums) should be named either like
+[constants](#constant-names) or like [macros](#macro-names):
+either `kEnumName` or `ENUM_NAME`.
+
+Preferably, the individual enumerators should be named likeu
+[constants](#constant-names). However, it is also acceptable to name them like
+[macros](#marco-names). The enumeration name, `UrlTableErrors` (and
+`AlternateUrlTableErrors`), is a type, and therefore mixed case.
+
+```
+enum UrlTableErrors {
+  kOK = 0,
+  kErrorOutOfMemory,
+  kErrorMalformedInput,
+};
+enum AlternateUrlTableErrors {
+  OK = 0,
+  OUT_OF_MEMORY = 1,
+  MALFORMED_INPUT = 2,
+};
+```
+
+Until January 2009, the style was to name enum values like
+[macros](#macro-names). This caused problems with name collisions between enum
+values and macros. Hence, the change to prefer constant-style naming was put in
+place. New code should prefer constant-style naming if possible. However, there
+is no reason to change old code to use constant-style names, unless the old
+names are actually causing a compile-time problem.
+
+
+**Macro Names**
+
+You're not really going to [define a macro](#preprocessor-macros),
+are you? If you do, they're like this: `MY_MACRO_THAT_SCARES_SMALL_CHILDREN`.
+
+Please see the [description of macros](#preprocessor-macros); in general macros
+should not be used.  However, if they are absolutely needed, then they should
+be named with all capitals and underscores.
+
+```
+#define ROUND(x) ...
+#define PI_ROUNDED 3.0
+```
+
+
+**Exceptions to Naming Rules**
+
+If you are naming something that is analogous to an existing C or C++ entity
+then you can follow the existing naming convention scheme.
+
+* bigopen(): function name, follows form of open()
+* uint: typedef
+* bigpos: struct or class, follows form of pos
+* sparse_hash_map: STL-like entity; follows STL naming conventions
+* LONGLONG_MAX: a constant, as in INT_MAX
+
 
 ## Comments
 
@@ -2003,4 +2476,37 @@ Some rules of thumb to help when blank lines may be useful:
 
 
 ## Exception to the Rules
-Mathias
+
+The coding conventions described above are mandatory. However, like all good
+rules, these sometimes have exceptions, which we discuss here.
+
+### Existing Non-conformant Code
+
+You may diverge from the rules when dealing with code that does not conform to
+this style guide.
+
+If you find yourself modifying code that was written to specifications other
+than those presented by this guide, you may have to diverge from these rules in
+order to stay consistent with the local conventions in that code. If you are in
+doubt about how to do this, ask the original author or the person currently
+responsible for the code. Remember that consistency includes local consistency,
+too.
+
+### Parting Words
+
+Use common sense and BE CONSISTENT.
+
+If you are editing code, take a few minutes to look at the code around you and
+determine its style. If they use spaces around their if clauses, you should,
+too. If their comments have little boxes of stars around them, make
+your comments have little boxes of stars around them too.
+
+The point of having style guidelines is to have a common vocabulary of coding
+so people can concentrate on what you are saying, rather than on how you are
+saying it. We present global style rules here so people know the vocabulary.
+But local style is also important. If code you add to a file looks drastically
+different from the existing code around it, the discontinuity throws readers
+out of their rhythm when they go to read it. Try to avoid this.
+
+OK, enough writing about writing code; the code itself is much more
+interesting. Have fun!
