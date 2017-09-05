@@ -1228,7 +1228,1364 @@ Some projects have instructions on how to run cpplint.py from their project tool
 
 
 ## Other C++ Features
-Andres
+
+### Rvalue References
+
+Use rvalue references only to define move constructors and move assignment
+operators, or for perfect forwarding.
+
+**Definition:**
+
+Rvalue references are a type of reference that can only bind to temporary
+objects. The syntax is similar to traditional reference syntax. For example,
+`void f(string&& s);` declares a function whose argument is an rvalue reference
+to a string.
+
+**Pros:**
+
+- Defining a move constructor (a constructor taking an rvalue reference to the
+  class type) makes it possible to move a value instead of copying it. If `v1`
+  is a `std::vector<string>`, for example, then `auto v2(std::move(v1))` will
+  probably just result in some simple pointer manipulation instead of copying a
+  large amount of data.  In some cases this can result in a major performance
+  improvement.
+- Rvalue references make it possible to write a generic function wrapper that
+  forwards its arguments to another function, and works whether or not its
+  arguments are temporary objects. (This is sometimes called "perfect
+  forwarding".)
+- Rvalue references make it possible to implement types that are movable but
+  not copyable, which can be useful for types that have no sensible definition
+  of copying but where you might still want to pass them as function arguments,
+  put them in containers, etc.
+- `std::move` is necessary to make effective use of some standard-library
+  types, such as `std::unique_ptr`.
+
+**Cons:**
+
+- Rvalue references are a relatively new feature (introduced as part of C++11),
+  and not yet widely understood. Rules like reference collapsing, and automatic
+  synthesis of move constructors, are complicated.
+
+**Decision:**
+
+Use rvalue references only to define move constructors and move assignment
+operators (as described in [Copyable and Movable
+Types](#copyable-movable-types)) and, in conjunction with
+[`std::forward`](http://en.cppreference.com/w/cpp/utility/forward), to support
+perfect forwarding.  You may use `std::move` to express moving a value from one
+object to another rather than copying it.
+
+### Friends
+
+We allow use of `friend` classes and functions, within reason.
+
+Friends should usually be defined in the same file so that the reader does not
+have to look in another file to find uses of the private members of a class. A
+common use of `friend` is to have a `FooBuilder` class be a friend of `Foo` so
+that it can construct the inner state of `Foo` correctly, without exposing this
+state to the world. In some cases it may be useful to make a unittest class a
+friend of the class it tests.
+
+Friends extend, but do not break, the encapsulation boundary of a class. In
+some cases this is better than making a member public when you want to give
+only one other class access to it. However, most classes should interact with
+other classes solely through their public members.
+
+### Exceptions
+
+We do not use C++ exceptions.
+
+**Pros:**
+
+- Exceptions allow higher levels of an application to decide how to handle
+  "can't happen" failures in deeply nested functions, without the obscuring and
+  error-prone bookkeeping of error codes.
+- Exceptions are used by most other modern languages. Using them in C++ would
+  make it more consistent with Python, Java, and the C++ that others are
+  familiar with.
+- Some third-party C++ libraries use exceptions, and turning them off
+  internally makes it harder to integrate with those libraries.
+- Exceptions are the only way for a constructor to fail. We can simulate this
+  with a factory function or an `Init()` method, but these require heap
+  allocation or a new "invalid" state, respectively.
+- Exceptions are really handy in testing frameworks.
+
+**Cons:**
+
+- When you add a `throw` statement to an existing function, you must examine
+  all of its transitive callers. Either they must make at least the basic
+  exception safety guarantee, or they must never catch the exception and be
+  happy with the program terminating as a result. For instance, if `f()` calls
+  `g()` calls `h()`, and `h` throws an exception that `f` catches, `g` has to
+  be careful or it may not clean up properly.
+- More generally, exceptions make the control flow of programs difficult to
+  evaluate by looking at code: functions may return in places you don't expect.
+  This causes maintainability and debugging difficulties. You can minimize this
+  cost via some rules on how and where exceptions can be used, but at the cost
+  of more that a developer needs to know and understand.
+- Exception safety requires both RAII and different coding practices. Lots of
+  supporting machinery is needed to make writing correct exception-safe code
+  easy. Further, to avoid requiring readers to understand the entire call
+  graph, exception-safe code must isolate logic that writes to persistent state
+  into a "commit" phase. This will have both benefits and costs (perhaps where
+  you're forced to obfuscate code to isolate the commit). Allowing exceptions
+  would force us to always pay those costs even when they're not worth it.
+- Turning on exceptions adds data to each binary produced, increasing compile
+  time (probably slightly) and possibly increasing address space pressure.
+- The availability of exceptions may encourage developers to throw them when
+  they are not appropriate or recover from them when it's not safe to do so.
+  For example, invalid user input should not cause exceptions to be thrown. We
+  would need to make the style guide even longer to document these
+  restrictions!
+
+**Decision:**
+
+On their face, the benefits of using exceptions outweigh the costs, especially
+in new projects. However, for existing code, the introduction of exceptions has
+implications on all dependent code. If exceptions can be propagated beyond a
+new project, it also becomes problematic to integrate the new project into
+existing exception-free code. Because most existing C++ code at Google is not
+prepared to deal with exceptions, it is comparatively difficult to adopt new
+code that generates exceptions.
+
+Given that Google's existing code is not exception-tolerant, the costs of using
+exceptions are somewhat greater than the costs in a new project. The conversion
+process would be slow and error-prone. We don't believe that the available
+alternatives to exceptions, such as error codes and assertions, introduce a
+significant burden.
+
+Our advice against using exceptions is not predicated on philosophical or moral
+grounds, but practical ones.  Because we'd like to use our open-source projects
+at Google and it's difficult to do so if those projects use exceptions, we need
+to advise against exceptions in Google open-source projects as well.  Things
+would probably be different if we had to do it all over again from scratch.
+
+This prohibition also applies to the exception-related features added in C++11,
+such as `noexcept`, `std::exception_ptr`, and `std::nested_exception`.
+
+There is an [exception](#windows-code) to this rule (no pun intended) for
+Windows code.
+
+### Run-Time Type Information (RTTI)
+
+Avoid using Run Time Type Information (RTTI).
+
+**Definition:**
+
+RTTI allows a programmer to query the C++ class of an object at run time. This
+is done by use of `typeid` or `dynamic_cast`.
+
+**Cons:**
+
+Querying the type of an object at run-time frequently means a design problem.
+Needing to know the type of an object at runtime is often an indication that
+the design of your class hierarchy is flawed.
+
+Undisciplined use of RTTI makes code hard to maintain.  It can lead to
+type-based decision trees or switch statements scattered throughout the code,
+all of which must be examined when making further changes.
+
+**Pros:**
+
+The standard alternatives to RTTI (described below) require modification or
+redesign of the class hierarchy in question. Sometimes such modifications are
+infeasible or undesirable, particularly in widely-used or mature code.
+
+RTTI can be useful in some unit tests. For example, it is useful in tests of
+factory classes where the test has to verify that a newly created object has
+the expected dynamic type. It is also useful in managing the relationship
+between objects and their mocks.
+
+RTTI is useful when considering multiple abstract objects. Consider
+
+```
+bool Base::Equal(Base* other) = 0;
+bool Derived::Equal(Base* other) {
+  Derived* that = dynamic_cast<Derived*>(other);
+  if (that == NULL)
+    return false;
+  ...
+}
+```
+
+**Decision:**
+
+RTTI has legitimate uses but is prone to abuse, so you must be careful when
+using it. You may use it freely in unittests, but avoid it when possible in
+other code. In particular, think twice before using RTTI in new code. If you
+find yourself needing to write code that behaves differently based on the class
+of an object, consider one of the following alternatives to querying the type:
+
+- Virtual methods are the preferred way of executing different code paths
+  depending on a specific subclass type. This puts the work within the object
+  itself.
+
+- If the work belongs outside the object and instead in some processing code,
+  consider a double-dispatch solution, such as the Visitor design pattern. This
+  allows a facility outside the object itself to determine the type of class
+  using the built-in type system.
+
+When the logic of a program guarantees that a given instance of a base class is
+in fact an instance of a particular derived class, then a `dynamic_cast` may be
+used freely on the object.  Usually one can use a `static_cast` as an
+alternative in such situations.
+
+Decision trees based on type are a strong indication that your code is on the
+wrong track.
+
+```
+if (typeid(*data) == typeid(D1)) {
+  ...
+} else if (typeid(*data) == typeid(D2)) {
+  ...
+} else if (typeid(*data) == typeid(D3)) {
+...
+```
+
+Code such as this usually breaks when additional subclasses are added to the
+class hierarchy. Moreover, when properties of a subclass change, it is
+difficult to find and modify all the affected code segments.
+
+Do not hand-implement an RTTI-like workaround. The arguments against RTTI apply
+just as much to workarounds like class hierarchies with type tags. Moreover,
+workarounds disguise your true intent.
+
+### Casting
+
+Use C++-style casts like `static_cast<float>(double_value)`, or brace
+initialization for conversion of arithmetic types like `int64 y = int64{1} <<
+42`. Do not use cast formats like `int y = (int)x` or `int y = int(x)` (but the
+latter is okay when invoking a constructor of a class type).
+
+**Definition:**
+
+C++ introduced a different cast system from C that distinguishes the types of
+cast operations.
+
+**Pros:**
+
+The problem with C casts is the ambiguity of the operation; sometimes you are
+doing a *conversion* (e.g., `(int)3.5`) and sometimes you are doing a
+*cast* (e.g., `(int)"hello"`). Brace initialization and C++ casts can
+often help avoid this ambiguity. Additionally, C++ casts are more visible when
+searching for them.
+
+**Cons:**
+
+The C++-style cast syntax is verbose and cumbersome.
+
+**Decision:**
+
+Do not use C-style casts. Instead, use these C++-style casts when explicit type
+conversion is necessary.
+
+- Use brace initialization to convert arithmetic types (e.g. `int64{x}`).  This
+  is the safest approach because code will not compile if conversion can result
+  in information loss.  The syntax is also concise.
+- Use `static_cast` as the equivalent of a C-style cast that does value
+  conversion, when you need to explicitly up-cast a pointer from a class to its
+  superclass, or when you need to explicitly cast a pointer from a superclass
+  to a subclass.  In this last case, you must be sure your object is actually
+  an instance of the subclass.
+- Use `const_cast` to remove the `const` qualifier (see
+  [const](#use-of-const)).
+- Use `reinterpret_cast` to do unsafe conversions of pointer types to and from
+  integer and other pointer types. Use this only if you know what you are doing
+  and you understand the aliasing issues.
+
+See the [RTTI section](#Run-Time_Type_Information__RTTI_) for guidance on the
+use of `dynamic_cast`.
+
+### Streams
+
+Use streams where appropriate, and stick to "simple" usages.
+
+**Definition:**
+
+Streams are the standard I/O abstraction in C++, as exemplified by the standard
+header `<iostream>`.  They are widely used in Google code, but only for debug
+logging and test diagnostics.
+
+**Pros:**
+
+The `<<` and `>>` stream operators provide an API for formatted I/O that is
+easily learned, portable, reusable, and extensible.  `printf`, by contrast,
+doesn't even support `string`, to say nothing of user-defined types, and is
+very difficult to use portably.  `printf` also obliges you to choose among the
+numerous slightly different versions of that function, and navigate the dozens
+of conversion specifiers.
+
+Streams provide first-class support for console I/O via `std::cin`,
+`std::cout`, `std::cerr`, and `std::clog`.  The C APIs do as well, but are
+hampered by the need to manually buffer the input. 
+
+**Cons:**
+
+- Stream formatting can be configured by mutating the state of the stream. Such
+  mutations are persistent, so the behavior of your code can be affected by the
+  entire previous history of the stream, unless you go out of your way to
+  restore it to a known state every time other code might have touched it. User
+  code can not only modify the built-in state, it can add new state variables
+  and behaviors through a registration system.
+
+- It is difficult to precisely control stream output, due to the above issues,
+  the way code and data are mixed in streaming code, and the use of operator
+  overloading (which may select a different overload than you expect).
+
+- The practice of building up output through chains of `<<` operators
+  interferes with internationalization, because it bakes word order into the
+  code, and streams' support for localization is
+  [flawed](http://www.boost.org/doc/libs/1_48_0/libs/locale/doc/html/rationale.html#rationale_why).
+
+- The streams API is subtle and complex, so programmers must develop experience
+  with it in order to use it effectively.  However, streams were historically
+  banned in Google code (except for logging and diagnostics), so Google
+  engineers tend not to have that experience. Consequently, streams-based code
+  is likely to be less readable and maintainable by Googlers than code based on
+  more familiar abstractions.
+
+- Resolving the many overloads of `<<` is extremely costly for the compiler.
+  When used pervasively in a large code base, it can consume as much as 20% of
+  the parsing and semantic analysis time.
+
+**Decision:**
+
+Use streams only when they are the best tool for the job.  This is typically
+the case when the I/O is ad-hoc, local, human-readable, and targeted at other
+developers rather than end-users. Be consistent with the code around you, and
+with the codebase as a whole; if there's an established tool for your problem,
+use that tool instead.
+
+Avoid using streams for I/O that faces external users or handles untrusted
+data. Instead, find and use the appropriate templating libraries to handle
+issues like internationalization, localization, and security hardening.
+
+If you do use streams, avoid the stateful parts of the streams API (other than
+error state), such as `imbue()`, `xalloc()`, and `register_callback()`.  Use
+explicit formatting functions  rather than stream manipulators or formatting
+flags to control formatting details such as number base, precision, or padding.
+
+Overload `<<` as a streaming operator for your type only if your type
+represents a value, and `<<` writes out a human-readable string representation
+of that value. Avoid exposing implementation details in the output of `<<`; if
+you need to print object internals for debugging, use named functions instead
+(a method named `DebugString()` is the most common convention).
+
+### Preincrement and Predecrement
+
+Use prefix form (`++i`) of the increment and decrement operators with iterators
+and other template objects.
+
+**Definition:**
+
+When a variable is incremented (`++i` or `i++`) or decremented (`--i` or `i--`)
+and the value of the expression is not used, one must decide whether to
+preincrement (decrement) or postincrement (decrement).
+
+**Pros:**
+
+When the return value is ignored, the "pre" form (`++i`) is never less
+efficient than the "post" form (`i++`), and is often more efficient. This is
+because post-increment (or decrement) requires a copy of `i` to be made, which
+is the value of the expression. If `i` is an iterator or other non-scalar type,
+copying `i` could be expensive. Since the two types of increment behave the
+same when the value is ignored, why not just always pre-increment?
+
+**Cons:**
+
+The tradition developed, in C, of using post-increment when the expression
+value is not used, especially in `for` loops. Some find post-increment easier
+to read, since the "subject" (`i`) precedes the "verb" (`++`), just like in
+English.
+
+**Decision:**
+
+For simple scalar (non-object) values there is no reason to prefer one form and
+we allow either. For iterators and other template types, use pre-increment.
+
+### Use of const
+
+Use `const` whenever it makes sense. With C++11, `constexpr` is a better choice
+for some uses of const.
+
+**Definition:**
+
+Declared variables and parameters can be preceded by the keyword `const` to
+indicate the variables are not changed (e.g., `const int foo`). Class functions
+can have the `const` qualifier to indicate the function does not change the
+state of the class member variables (e.g., `class Foo { int Bar(char c) const;
+};`).
+
+**Pros:**
+
+Easier for people to understand how variables are being used. Allows the
+compiler to do better type checking, and, conceivably, generate better code.
+Helps people convince themselves of program correctness because they know the
+functions they call are limited in how they can modify your variables. Helps
+people know what functions are safe to use without locks in multi-threaded
+programs.
+
+**Cons:**
+
+`const` is viral: if you pass a `const` variable to a function, that function
+must have `const` in its prototype (or the variable will need a `const_cast`).
+This can be a particular problem when calling library functions.
+
+**Decision:**
+
+`const` variables, data members, methods and arguments add a level of
+compile-time type checking; it is better to detect errors as soon as possible.
+Therefore we strongly recommend that you use `const` whenever it makes sense to
+do so:
+
+- If a function guarantees that it will not modify an argument passed by
+  reference or by pointer, the corresponding function parameter should be a
+  reference-to-const (`const T&`) or pointer-to-const (`const T*`),
+  respectively.
+- Declare methods to be `const` whenever possible. Accessors should almost
+  always be `const`. Other methods should be const if they do not modify any
+  data members, do not call any non-`const` methods, and do not return a
+  non-`const` pointer or non-`const` reference to a data member.
+- Consider making data members `const` whenever they do not need to be modified
+  after construction.
+
+The `mutable` keyword is allowed but is unsafe when used with threads, so
+thread safety should be carefully considered first.
+
+#### Where to put the const
+
+Some people favor the form `int const *foo` to `const int* foo`. They argue
+that this is more readable because it's more consistent: it keeps the rule that
+`const` always follows the object it's describing. However, this consistency
+argument doesn't apply in codebases with few deeply-nested pointer expressions
+since most `const` expressions have only one `const`, and it applies to the
+underlying value. In such cases, there's no consistency to maintain. Putting
+the `const` first is arguably more readable, since it follows English in
+putting the "adjective" (`const`) before the "noun" (`int`).
+
+That said, while we encourage putting `const` first, we do not require it. But
+be consistent with the code around you!
+
+### Use of constexpr
+
+In C++11, use `constexpr` to define true constants or to ensure constant
+initialization.
+
+**Definition:**
+
+Some variables can be declared `constexpr` to indicate the variables are true
+constants, i.e. fixed at compilation/link time. Some functions and constructors
+can be declared `constexpr` which enables them to be used in defining a
+`constexpr` variable.
+
+**Pros:**
+
+Use of `constexpr` enables definition of constants with floating-point
+expressions rather than just literals; definition of constants of user-defined
+types; and definition of constants with function calls.
+
+**Cons:**
+
+Prematurely marking something as constexpr may cause migration problems if
+later on it has to be downgraded.  Current restrictions on what is allowed in
+constexpr functions and constructors may invite obscure workarounds in these
+definitions.
+
+**Decision:**
+
+`constexpr` definitions enable a more robust specification of the constant
+parts of an interface. Use `constexpr` to specify true constants and the
+functions that support their definitions. Avoid complexifying function
+definitions to enable their use with `constexpr`. Do not use `constexpr` to
+force inlining.
+
+### Integer Types
+
+Of the built-in C++ integer types, the only one used is `int`. If a program
+needs a variable of a different size, use a precise-width integer type from
+`<stdint.h>`, such as `int16_t`. If your variable represents a value that could
+ever be greater than or equal to 2^31 (2GiB), use a 64-bit type such as
+`int64_t`.  Keep in mind that even if your value won't ever be too large for an
+`int`, it may be used in intermediate calculations which may require a larger
+type. When in doubt, choose a larger type.
+
+**Definition:**
+
+C++ does not specify the sizes of its integer types.  Typically people assume
+that `short` is 16 bits, `int` is 32 bits, `long` is 32 bits and `long long` is
+64 bits.
+
+**Pros:**
+
+Uniformity of declaration.
+
+**Cons:**
+
+The sizes of integral types in C++ can vary based on compiler and architecture.
+
+**Decision:**
+
+`<stdint.h>` defines types like `int16_t`, `uint32_t`, `int64_t`, etc. You
+should always use those in preference to `short`, `unsigned long long` and the
+like, when you need a guarantee on the size of an integer. Of the C integer
+types, only `int` should be used. When appropriate, you are welcome to use
+standard types like `size_t` and `ptrdiff_t`.
+
+We use `int` very often, for integers we know are not going to be too big,
+e.g., loop counters.  Use plain old `int` for such things. You should assume
+that an `int` is at least 32 bits, but don't assume that it has more than 32
+bits. If you need a 64-bit integer type, use `int64_t` or `uint64_t`.
+
+For integers we know can be "big", use `int64_t`.
+
+You should not use the unsigned integer types such as `uint32_t`, unless there
+is a valid reason such as representing a bit pattern rather than a number, or
+you need defined overflow modulo 2^N. In particular, do not use unsigned types
+to say a number will never be negative. Instead, use assertions for this.
+
+If your code is a container that returns a size, be sure to use a type that
+will accommodate any possible usage of your container. When in doubt, use a
+larger type rather than a smaller type.
+
+Use care when converting integer types. Integer conversions and promotions can
+cause non-intuitive behavior.
+
+#### On Unsigned Integers
+
+Some people, including some textbook authors, recommend using unsigned types to
+represent numbers that are never negative. This is intended as a form of
+self-documentation. However, in C, the advantages of such documentation are
+outweighed by the real bugs it can introduce. Consider:
+
+```
+for (unsigned int i = foo.Length()-1; i >= 0; --i) ...
+```
+
+This code will never terminate! Sometimes gcc will notice this bug and warn
+you, but often it will not.  Equally bad bugs can occur when comparing signed
+and unsigned variables. Basically, C's type-promotion scheme causes unsigned
+types to behave differently than one might expect.
+
+So, document that a variable is non-negative using assertions. Don't use an
+unsigned type.
+
+### 64-bit Portability
+
+Code should be 64-bit and 32-bit friendly. Bear in mind problems of printing,
+comparisons, and structure alignment.
+
+- `printf()` specifiers for some types are not cleanly portable between 32-bit
+  and 64-bit systems. C99 defines some portable format specifiers.
+  Unfortunately, MSVC 7.1 does not understand some of these specifiers and the
+  standard is missing a few, so we have to define our own ugly versions in some
+  cases (in the style of the standard include file `inttypes.h`):
+
+  ```
+  // printf macros for size_t, in the style of inttypes.h
+  #ifdef _LP64
+  #define __PRIS_PREFIX "z"
+  #else
+  #define __PRIS_PREFIX
+  #endif
+
+  // Use these macros after a % in a printf format string
+  // to get correct 32/64 bit behavior, like this:
+  // size_t size = records.size();
+  // printf("%" PRIuS "\n", size);
+
+  #define PRIdS __PRIS_PREFIX "d"
+  #define PRIxS __PRIS_PREFIX "x"
+  #define PRIuS __PRIS_PREFIX "u"
+  #define PRIXS __PRIS_PREFIX "X"
+  #define PRIoS __PRIS_PREFIX "o"
+  ```
+
+  | Type                      | DO NOT use            | DO use                       | Notes               |
+  | ---                       | ---                   | ---                          | ---                 |
+  | `void *` (or any pointer) | `%lx`                 | `%p`                         |                     |
+  | `int64_t`                 | `%qd`, `%lld`         | `%" PRId64 "`                |                     |
+  | `uint64_t`                | `%qu`, `%llu`, `%llx` | `%" PRIu64 "`, `%" PRIx64 "` |                     |
+  | `size_t`                  | `%u`                  | `%" PRIuS "`, `%" PRIxS "`   | C99 specifies `%zu` |
+  | `ptrdiff_t`               | `%d`                  | `%" PRIdS "`                 | C99 specifies `%td` |
+
+  Note that the `PRI*` macros expand to independent strings which are
+  concatenated by the compiler. Hence if you are using a non-constant format
+  string, you need to insert the value of the macro into the format, rather
+  than the name. Note also that spaces are required around the macro identifier
+  to separate it from the string literal. It is still possible, as usual, to
+  include length specifiers, etc., after the `%` when using the `PRI*` macros.
+  So, e.g.  `printf("x = %30" PRIuS "\n", x)` would expand on 32-bit Linux to
+  `printf("x = %30" "u" "\n", x)`, which the compiler will treat as `printf("x
+  = %30u\n", x)`.
+- Remember that `sizeof(void *)` != `sizeof(int)`. Use `intptr_t` if you want a
+  pointer-sized integer.
+- You may need to be careful with structure alignments, particularly for
+  structures being stored on disk. Any class/structure with a
+  `int64_t`/`uint64_t` member will by default end up being 8-byte aligned on a
+  64-bit system. If you have such structures being shared on disk between
+  32-bit and 64-bit code, you will need to ensure that they are packed the same
+  on both architectures.  Most compilers offer a way to alter structure
+  alignment. For gcc, you can use `__attribute__((packed))`. MSVC offers
+  `#pragma pack()` and `__declspec(align())`.
+- Use the `LL` or `ULL` suffixes as needed to create 64-bit constants. For
+  example:
+
+  ```
+  int64_t my_value = 0x123456789LL;
+  uint64_t my_mask = 3ULL << 48;
+  ```
+
+### Preprocessor Macros
+
+Avoid defining macros, especially in headers; prefer inline functions, enums,
+and `const` variables.  Name macros with a project-specific prefix. Do not use
+macros to define pieces of a C++ API.
+
+Macros mean that the code you see is not the same as the code the compiler
+sees. This can introduce unexpected behavior, especially since macros have
+global scope.
+
+The problems introduced by macros are especially severe when they are used to
+define pieces of a C++ API, and still more so for public APIs. Every error
+message from the compiler when developers incorrectly use that interface now
+must explain how the macros formed the interface.  Refactoring and analysis
+tools have a dramatically harder time updating the interface. As a consequence,
+we specifically disallow using macros in this way.  For example, avoid patterns
+like:
+
+```
+class WOMBAT_TYPE(Foo) {
+  // ...
+
+ public:
+  EXPAND_PUBLIC_WOMBAT_API(Foo)
+
+  EXPAND_WOMBAT_COMPARISONS(Foo, ==, <)
+};
+```
+
+Luckily, macros are not nearly as necessary in C++ as they are in C. Instead of
+using a macro to inline performance-critical code, use an inline function.
+Instead of using a macro to store a constant, use a `const` variable. Instead
+of using a macro to "abbreviate" a long variable name, use a reference.
+Instead of using a macro to conditionally compile code ... well, don't do that
+at all (except, of course, for the `#define` guards to prevent double inclusion
+of header files). It makes testing much more difficult.
+
+Macros can do things these other techniques cannot, and you do see them in the
+codebase, especially in the lower-level libraries. And some of their special
+features (like stringifying, concatenation, and so forth) are not available
+through the language proper. But before using a macro, consider carefully
+whether there's a non-macro way to achieve the same result. If you need to use
+a macro to define an interface, contact your project leads to request a waiver
+of this rule.
+
+The following usage pattern will avoid many problems with macros; if you use
+macros, follow it whenever possible:
+
+- Don't define macros in a `.h` file.
+- `#define` macros right before you use them, and `#undef` them right after.
+- Do not just `#undef` an existing macro before replacing it with your own;
+  instead, pick a name that's likely to be unique.
+- Try not to use macros that expand to unbalanced C++ constructs, or at least
+  document that behavior well.
+- Prefer not using `##` to generate function/class/variable names.
+
+Exporting macros from headers (i.e. defining them in a header without
+`#undef`ing them before the end of the header) is extremely strongly
+discouraged. If you do export a macro from a header, it must have a globally
+unique name. To achieve this, it must be named with a prefix consisting of your
+project's namespace name (but upper case).
+
+### 0 and nullptr/NULL
+
+Use `0` for integers, `0.0` for reals, `nullptr` (or `NULL`) for pointers, and
+`'\0'` for chars.
+
+Use `0` for integers and `0.0` for reals. This is not controversial.
+
+For pointers (address values), there is a choice between `0`, `NULL`, and
+`nullptr`. For projects that allow C++11 features, use `nullptr`. For C++03
+projects, we prefer `NULL` because it looks like a pointer. In fact, some C++
+compilers provide special definitions of `NULL` which enable them to give
+useful warnings, particularly in situations where `sizeof(NULL)` is not equal
+to `sizeof(0)`.
+
+Use `'\0'` for chars. This is the correct type and also makes code more
+readable.
+
+### sizeof
+
+Prefer `sizeof(<var>varname</var>)` to `sizeof(<var>type</var>)`.
+
+Use `sizeof(<var>varname</var>)` when you take the size of a particular
+variable.  `sizeof(<var>varname</var>)` will update appropriately if someone
+changes the variable type either now or later. You may use
+`sizeof(<var>type</var>)` for code unrelated to any particular variable, such
+as code that manages an external or internal data format where a variable of an
+appropriate C++ type is not convenient.
+
+```
+Struct data;
+memset(&data, 0, sizeof(data));
+memset(&data, 0, sizeof(Struct));
+if (raw_size < sizeof(int)) {
+  LOG(ERROR) << "compressed record not big enough for count: " << raw_size;
+  return false;
+}
+```
+
+### auto
+
+Use `auto` to avoid type names that are noisy, obvious, or unimportant - cases
+where the type doesn't aid in clarity for the reader. Continue to use manifest
+type declarations when it helps readability.
+
+**Pros:**
+
+- C++ type names can be long and cumbersome, especially when they involve
+  templates or namespaces.
+- When a C++ type name is repeated within a single declaration or a small code
+  region, the repetition may not be aiding readability.
+- It is sometimes safer to let the type be specified by the type of the
+  initialization expression, since that avoids the possibility of unintended
+  copies or type conversions.
+
+**Cons:**
+
+Sometimes code is clearer when types are manifest, especially when a variable's
+initialization depends on things that were declared far away. In expressions
+like:
+
+```
+auto foo = x.add_foo();
+auto i = y.Find(key);
+```
+
+it may not be obvious what the resulting types are if the type of `y` isn't
+very well known, or if `y` was declared many lines earlier.
+
+Programmers have to understand the difference between `auto` and `const auto&`
+or they'll get copies when they didn't mean to.
+
+If an `auto` variable is used as part of an interface, e.g. as a constant in a
+header, then a programmer might change its type while only intending to change
+its value, leading to a more radical API change than intended.
+
+**Decision:**
+
+`auto` is permitted when it increases readability, particularly as described
+below. Never initialize an `auto`-typed variable with a braced initializer
+list.
+
+Specific cases where `auto` is allowed or encouraged:
+
+- (Encouraged) For iterators and other long/cluttery type names, particularly
+  when the type is clear from context (calls to `find`, `begin`, or `end` for
+  instance).
+- (Allowed) When the type is clear from local context (in the same expression
+  or within a few lines).  Initialization of a pointer or smart pointer with
+  calls to `new` commonly falls into this category, as does use of `auto` in a
+  range-based loop over a container whose type is spelled out nearby.
+- (Allowed) When the type doesn't matter because it isn't being used for
+  anything other than equality comparison.
+- (Encouraged) When iterating over a map with a range-based loop (because it is
+  often assumed that the correct type is `std::pair<KeyType, ValueType>`
+  whereas it is actually `std::pair<const KeyType, ValueType>`). This is
+  particularly well paired with local `key` and `value` aliases for `.first`
+  and `.second` (often const-ref).
+  ```
+  for (const auto& item : some_map) {
+    const KeyType& key = item.first;
+    const ValType& value = item.second;
+    // The rest of the loop can now just refer to key and value,
+    // a reader can see the types in question, and we've avoided
+    // the too-common case of extra copies in this iteration.
+  }
+  ```
+
+### Braced Initializer List
+
+You may use braced initializer lists.
+
+In C++03, aggregate types (arrays and structs with no constructor) could be
+initialized with braced initializer lists.
+
+```
+struct Point { int x; int y; };
+Point p = {1, 2};
+```
+
+In C++11, this syntax was generalized, and any object type can now be created
+with a braced initializer list, known as a *braced-init-list* in the C++
+grammar. Here are a few examples of its use.
+
+```
+// Vector takes a braced-init-list of elements.
+std::vector<string> v{"foo", "bar"};
+
+// Basically the same, ignoring some small technicalities.
+// You may choose to use either form.
+std::vector<string> v = {"foo", "bar"};
+
+// Usable with 'new' expressions.
+auto p = new vector<string>{"foo", "bar"};
+
+// A map can take a list of pairs. Nested braced-init-lists work.
+std::map<int, string> m = {{1, "one"}, {2, "2"}};
+
+// A braced-init-list can be implicitly converted to a return type.
+std::vector<int> test_function() { return {1, 2, 3}; }
+
+// Iterate over a braced-init-list.
+for (int i : {-1, -2, -3}) {}
+
+// Call a function using a braced-init-list.
+void TestFunction2(std::vector<int> v) {}
+TestFunction2({1, 2, 3});
+```
+
+A user-defined type can also define a constructor and/or assignment operator
+that take `std::initializer_list<T>`, which is automatically
+created from *braced-init-list*:
+
+```
+class MyType {
+ public:
+  // std::initializer_list references the underlying init list.
+  // It should be passed by value.
+  MyType(std::initializer_list<int> init_list) {
+    for (int i : init_list) append(i);
+  }
+  MyType& operator=(std::initializer_list<int> init_list) {
+    clear();
+    for (int i : init_list) append(i);
+  }
+};
+MyType m{2, 3, 5, 7};
+```
+
+Finally, brace initialization can also call ordinary constructors of data
+types, even if they do not have `std::initializer_list<T>` constructors.
+
+```
+double d{1.23};
+// Calls ordinary constructor as long as MyOtherType has no
+// std::initializer_list constructor.
+class MyOtherType {
+ public:
+  explicit MyOtherType(string);
+  MyOtherType(int, string);
+};
+MyOtherType m = {1, "b"};
+// If the constructor is explicit, you can't use the "= {}" form.
+MyOtherType m{"b"};
+```
+
+Never assign a *braced-init-list* to an auto local variable. In the single
+element case, what this means can be confusing.
+
+```
+auto d = {1.23};        // d is a std::initializer_list<double>
+auto d = double{1.23};  // Good -- d is a double, not a std::initializer_list.
+```
+
+See [Braced Initializer List Format](#braced-initializer-list-format) for
+formatting.
+
+### Lambda expressions
+
+Use lambda expressions where appropriate. Prefer explicit captures
+when the lambda will escape the current scope.
+
+**Definition:**
+
+Lambda expressions are a concise way of creating anonymous function objects.
+They're often useful when passing functions as arguments. For example:
+
+```
+std::sort(v.begin(), v.end(), [](int x, int y) {
+  return Weight(x) < Weight(y);
+});
+```
+
+They further allow capturing variables from the enclosing scope either
+explicitly by name, or implicitly using a default capture. Explicit captures
+require each variable to be listed, as either a value or reference capture:
+
+```
+int weight = 3;
+int sum = 0;
+// Captures `weight` by value and `sum` by reference.
+std::for_each(v.begin(), v.end(), [weight, &sum](int x) {
+  sum += weight * x;
+});
+```
+
+Default captures implicitly capture any variable referenced in the lambda body,
+including `this` if any members are used:
+
+```
+const std::vector<int> lookup_table = ...;
+std::vector<int> indices = ...;
+// Captures `lookup_table` by reference, sorts `indices` by the value
+// of the associated element in `lookup_table`.
+std::sort(indices.begin(), indices.end(), [&](int a, int b) {
+  return lookup_table[a] < lookup_table[b];
+});
+```
+
+Lambdas were introduced in C++11 along with a set of utilities
+for working with function objects, such as the polymorphic
+wrapper `std::function`.
+
+**Pros:**
+
+- Lambdas are much more concise than other ways of defining function objects to
+  be passed to STL algorithms, which can be a readability improvement.
+- Appropriate use of default captures can remove redundancy and highlight
+  important exceptions from the default.
+- Lambdas, `std::function`, and `std::bind` can be used in combination as a
+  general purpose callback mechanism; they make it easy to write functions that
+  take bound functions as arguments.
+
+**Cons:**
+
+- Variable capture in lambdas can be a source of dangling-pointer bugs,
+  particularly if a lambda escapes the current scope.
+- Default captures by value can be misleading because they do not prevent
+  dangling-pointer bugs. Capturing a pointer by value doesn't cause a deep
+  copy, so it often has the same lifetime issues as capture by reference.  This
+  is especially confusing when capturing 'this' by value, since the use of
+  'this' is often implicit.
+- It's possible for use of lambdas to get out of hand; very long nested
+  anonymous functions can make code harder to understand.
+
+**Decision:**
+
+- Use lambda expressions where appropriate, with formatting as described
+  [below](#formatting-lambda-expressions).
+- Prefer explicit captures if the lambda may escape the current scope.  For
+  example, instead of:
+
+  ```
+  {
+    Foo foo;
+    ...
+    executor->Schedule([&] { Frobnicate(foo); })
+    ...
+  }
+  // BAD! The fact that the lambda makes use of a reference to `foo` and
+  // possibly `this` (if `Frobnicate` is a member function) may not be
+  // apparent on a cursory inspection. If the lambda is invoked after
+  // the function returns, that would be bad, because both `foo`
+  // and the enclosing object could have been destroyed.
+  ```
+
+  prefer to write:
+
+  ```
+  {
+    Foo foo;
+    ...
+    executor->Schedule([&foo] { Frobnicate(foo); })
+    ...
+  }
+  // BETTER - The compile will fail if `Frobnicate` is a member
+  // function, and it's clearer that `foo` is dangerously captured by
+  // reference.
+  ```
+
+- Use default capture by reference ([&]) only when the lifetime of the lambda
+  is obviously shorter than any potential captures.
+- Use default capture by value ([=]) only as a means of binding a few variables
+  for a short lambda, where the set of captured variables is obvious at a
+  glance. Prefer not to write long or complex lambdas with default capture by
+  value.
+- Keep unnamed lambdas short.  If a lambda body is more than maybe five lines
+  long, prefer to give the lambda a name, or to use a named function instead of
+  a lambda.
+- Specify the return type of the lambda explicitly if that will make it more
+  obvious to readers, as with [`auto`](#auto).
+
+### Template metaprogramming
+
+Avoid complicated template programming.
+
+**Definition:**
+
+Template metaprogramming refers to a family of techniques that exploit the fact
+that the C++ template instantiation mechanism is Turing complete and can be
+used to perform arbitrary compile-time computation in the type domain.
+
+**Pros:**
+
+Template metaprogramming allows extremely flexible interfaces that are type
+safe and high performance. Facilities like
+
+[Google Test](https://code.google.com/p/googletest/), `std::tuple`,
+`std::function`, and Boost.Spirit would be impossible without it.
+
+**Cons:**
+
+The techniques used in template metaprogramming are often obscure to anyone but
+language experts. Code that uses templates in complicated ways is often
+unreadable, and is hard to debug or maintain.
+
+Template metaprogramming often leads to extremely poor compiler time error
+messages: even if an interface is simple, the complicated implementation
+details become visible when the user does something wrong.
+
+Template metaprogramming interferes with large scale refactoring by making the
+job of refactoring tools harder. First, the template code is expanded in
+multiple contexts, and it's hard to verify that the transformation makes sense
+in all of them. Second, some refactoring tools work with an AST that only
+represents the structure of the code after template expansion. It can be
+difficult to automatically work back to the original source construct that
+needs to be rewritten.
+
+**Decision:**
+
+Template metaprogramming sometimes allows cleaner and easier-to-use interfaces
+than would be possible without it, but it's also often a temptation to be
+overly clever. It's best used in a small number of low level components where
+the extra maintenance burden is spread out over a large number of uses.
+
+Think twice before using template metaprogramming or other complicated template
+techniques; think about whether the average member of your team will be able to
+understand your code well enough to maintain it after you switch to another
+project, or whether a non-C++ programmer or someone casually browsing the code
+base will be able to understand the error messages or trace the flow of a
+function they want to call.  If you're using recursive template instantiations
+or type lists or metafunctions or expression templates, or relying on SFINAE or
+on the `sizeof` trick for detecting function overload resolution, then there's
+a good chance you've gone too far.
+
+If you use template metaprogramming, you should expect to put considerable
+effort into minimizing and isolating the complexity. You should hide
+metaprogramming as an implementation detail whenever possible, so that
+user-facing headers are readable, and you should make sure that tricky code is
+especially well commented. You should carefully document how the code is used,
+and you should say something about what the "generated" code looks like. Pay
+extra attention to the error messages that the compiler emits when users make
+mistakes.  The error messages are part of your user interface, and your code
+should be tweaked as necessary so that the error messages are understandable
+and actionable from a user point of view.
+
+### Boost
+
+Use only approved libraries from the Boost library collection.
+
+**Definition:**
+
+The [ Boost library collection](https://www.boost.org/) is a popular collection
+of peer-reviewed, free, open-source C++ libraries.
+
+**Pros:**
+
+Boost code is generally very high-quality, is widely portable, and fills many
+important gaps in the C++ standard library, such as type traits and better
+binders.
+
+**Cons:**
+
+Some Boost libraries encourage coding practices which can hamper readability,
+such as metaprogramming and other advanced template techniques, and an
+excessively "functional" style of programming. 
+
+**Decision:**
+
+In order to maintain a high level of readability for all contributors who might
+read and maintain code, we only allow an approved subset of Boost features.
+Currently, the following libraries are permitted:
+
+- [Call Traits](https://www.boost.org/libs/utility/call_traits.htm)
+  from `boost/call_traits.hpp`
+- [Compressed Pair](https://www.boost.org/libs/utility/compressed_pair.htm)
+  from  `boost/compressed_pair.hpp`
+- <a href="https://www.boost.org/libs/graph/"> The Boost Graph Library
+  (BGL)</a> from `boost/graph`, except serialization (`adj_list_serialize.hpp`)
+  and parallel/distributed algorithms and data structures
+  (`boost/graph/parallel/*` and `boost/graph/distributed/*`).
+- <a href="https://www.boost.org/libs/property_map/">
+  Property Map</a> from `boost/property_map`, except
+  parallel/distributed property maps (`boost/property_map/parallel/*`).
+- <a href="https://www.boost.org/libs/iterator/"> Iterator</a> from
+  `boost/iterator`
+- The part of <a href="https://www.boost.org/libs/polygon/"> Polygon</a> that
+  deals with Voronoi diagram construction and doesn't depend on the rest of
+  Polygon: `boost/polygon/voronoi_builder.hpp`,
+  `boost/polygon/voronoi_diagram.hpp`, and
+  `boost/polygon/voronoi_geometry_type.hpp`
+- <a href="https://www.boost.org/libs/bimap/"> Bimap</a> from `boost/bimap`
+- <a href="https://www.boost.org/libs/math/doc/html/dist.html"> Statistical
+  Distributions and Functions</a> from `boost/math/distributions`
+- <a href="https://www.boost.org/libs/math/doc/html/special.html"> Special
+  Functions</a> from `boost/math/special_functions`
+- <a href="https://www.boost.org/libs/multi_index/"> Multi-index</a> from
+  `boost/multi_index`
+- <a href="https://www.boost.org/libs/heap/"> Heap</a> from `boost/heap`
+- The flat containers from <a
+  href="https://www.boost.org/libs/container/">Container</a>:
+  `boost/container/flat_map`, and `boost/container/flat_set`
+- <a href="https://www.boost.org/libs/intrusive/">Intrusive</a> from
+  `boost/intrusive`.
+- <a href="https://www.boost.org/libs/sort/">The `boost/sort` library</a>.
+- <a href="https://www.boost.org/libs/preprocessor/">Preprocessor</a> from
+  `boost/preprocessor`.
+
+We are actively considering adding other Boost features to the list, so this
+list may be expanded in the future.
+
+The following libraries are permitted, but their use is discouraged because
+they've been superseded by standard libraries in C++11:
+
+- <a href="https://www.boost.org/libs/array/"> Array</a> from
+  `boost/array.hpp`: use <a
+  href="http://en.cppreference.com/w/cpp/container/array"> `std::array`</a>
+  instead.
+- <a href="https://www.boost.org/libs/ptr_container/"> Pointer Container</a>
+  from `boost/ptr_container`: use containers of <a
+  href="http://en.cppreference.com/w/cpp/memory/unique_ptr">
+  `std::unique_ptr`</a> instead.
+
+### std::hash
+
+Do not define specializations of `std::hash`.
+
+**Definition:**
+
+`std::hash<T>` is the function object that the C++11 hash containers use to
+hash keys of type `T`, unless the user explicitly specifies a different hash
+function. For example, `std::unordered_map<int, string>` is a hash map that
+uses `std::hash<int>` to hash its keys, whereas `std::unordered_map<int,
+string, MyIntHash>` uses `MyIntHash`.
+
+`std::hash` is defined for all integral, floating-point, pointer, and `enum`
+types, as well as some standard library types such as `string` and
+`unique_ptr`. Users can enable it to work for their own types by defining
+specializations of it for those types.
+
+**Pros:**
+
+`std::hash` is easy to use, and simplifies the code since you don't have to
+name it explicitly. Specializing `std::hash` is the standard way of specifying
+how to hash a type, so it's what outside resources will teach, and what new
+engineers will expect.
+
+**Cons:**
+
+`std::hash` is hard to specialize. It requires a lot of boilerplate code, and
+more importantly, it combines responsibility for identifying the hash inputs
+with responsibility for executing the hashing algorithm itself. The type author
+has to be responsible for the former, but the latter requires expertise that a
+type author usually doesn't have, and shouldn't need. The stakes here are high
+because low-quality hash functions can be security vulnerabilities, due to the
+emergence of [hash flooding
+attacks](https://emboss.github.io/blog/2012/12/14/breaking-murmur-hash-flooding-dos-reloaded/).
+
+Even for experts, `std::hash` specializations are inordinately difficult to
+implement correctly for compound types, because the implementation cannot
+recursively call `std::hash` on data members. High-quality hash algorithms
+maintain large amounts of internal state, and reducing that state to the
+`size_t` bytes that `std::hash` returns is usually the slowest part of the
+computation, so it should not be done more than once.
+
+Due to exactly that issue, `std::hash` does not work with `std::pair` or
+`std::tuple`, and the language does not allow us to extend it to support them.
+
+**Decision:**
+
+You can use `std::hash` with the types that it supports "out of the box", but
+do not specialize it to support additional types.  If you need a hash table
+with a key type that `std::hash` does not support, consider using legacy hash
+containers (e.g.  `hash_map`) for now; they use a different default hasher,
+which is unaffected by this prohibition.
+
+If you want to use the standard hash containers anyway, you will need to
+specify a custom hasher for the key type, e.g.
+
+```
+std::unordered_map<MyKeyType, Value, MyKeyTypeHasher> my_map;
+```
+
+Consult with the type's owners to see if there is an existing hasher that you
+can use; otherwise work with them to provide one, or roll your own.
+
+We are planning to provide a hash function that can work with any type, using a
+new customization mechanism that doesn't have the drawbacks of `std::hash`.
+
+### C++11
+
+Use libraries and language extensions from C++11 when appropriate.  Consider
+portability to other environments before using C++11 features in your project.
+
+**Definition:**
+
+C++11 contains [significant changes](https://en.wikipedia.org/wiki/C%2B%2B11)
+both to the language and libraries.
+
+**Pros:**
+
+C++11 was the official standard until august 2014, and is supported by most C++
+compilers. It standardizes some common C++ extensions that we use already,
+allows shorthands for some operations, and has some performance and safety
+improvements.
+
+**Cons:**
+
+The C++11 standard is substantially more complex than its predecessor (1,300
+pages versus 800 pages), and is unfamiliar to many developers. The long-term
+effects of some features on code readability and maintenance are unknown. We
+cannot predict when its various features will be implemented uniformly by tools
+that may be of interest, particularly in the case of projects that are forced
+to use older versions of tools.
+
+As with [Boost](#boost), some C++11 extensions encourage coding practices that
+hamper readability&#8212;for example by removing checked redundancy (such as
+type names) that may be helpful to readers, or by encouraging template
+metaprogramming. Other extensions duplicate functionality available through
+existing mechanisms, which may lead to confusion and conversion costs.
+
+**Decision:**
+
+C++11 features may be used unless specified otherwise.  In addition to what's
+described in the rest of the style guide, the following C++11 features may not
+be used:
+
+- Compile-time rational numbers (`<ratio>`), because of concerns that it's tied
+  to a more template-heavy interface style.
+- The `<cfenv>` and `<fenv.h>` headers, because many compilers do not support
+  those features reliably.
+- Ref-qualifiers on member functions, such as `void X::Foo() &` or `void
+  X::Foo() &&`, because of concerns that they're an overly obscure feature.
+
+### Nonstandard Extensions
+
+Nonstandard extensions to C++ may not be used unless otherwise specified.
+
+**Definition:**
+
+Compilers support various extensions that are not part of standard C++. Such
+extensions include GCC's `__attribute__`, intrinsic functions such as
+`__builtin_prefetch`, designated initializers (e.g.  `Foo f = {.field = 3}`),
+inline assembly, `__COUNTER__`, `__PRETTY_FUNCTION__`, compound statement
+expressions (e.g.  `foo = ({ int x; Bar(&x); x })`, variable-length arrays and
+`alloca()`, and the `a?:b` syntax.
+
+**Pros:**
+
+- Nonstandard extensions may provide useful features that do not exist in
+  standard C++. For example, some people think that designated initializers are
+  more readable than standard C++ features like constructors.
+- Important performance guidance to the compiler can only be specified using
+  extensions.
+
+**Cons:**
+
+- Nonstandard extensions do not work in all compilers. Use of nonstandard
+  extensions reduces portability of code.
+- Even if they are supported in all targeted compilers, the extensions are
+  often not well-specified, and there may be subtle behavior differences
+  between compilers.
+- Nonstandard extensions add to the language features that a reader must know
+  to understand the code.
+
+**Decision:**
+
+Do not use nonstandard extensions. You may use portability wrappers that are
+implemented using nonstandard extensions, so long as those wrappers are
+provided by a designated project-wide portability header.
+
+### Aliases
+
+Public aliases are for the benefit of an API's user, and should be clearly
+documented.
+
+**Definition:**
+
+There are several ways to create names that are aliases of other entities:
+
+```
+typedef Foo Bar;
+using Bar = Foo;
+using other_namespace::Foo;
+```
+
+Like other declarations, aliases declared in a header file are part of that
+header's public API unless they're in a function definition, in the private
+portion of a class, or in an explicitly-marked internal namespace. Aliases in
+such areas or in .cc files are implementation details (because client code
+can't refer to them), and are not restricted by this rule.
+
+**Pros:**
+
+- Aliases can improve readability by simplifying a long or complicated name.
+- Aliases can reduce duplication by naming in one place a type used repeatedly
+  in an API, which *might* make it easier to change the type later.
+
+**Cons:**
+
+- When placed in a header where client code can refer to them, aliases increase
+  the number of entities in that header's API, increasing its complexity.
+- Clients can easily rely on unintended details of public aliases, making
+  changes difficult.
+- It can be tempting to create a public alias that is only intended for use in
+  the implementation, without considering its impact on the API, or on
+  maintainability.
+- Aliases can create risk of name collisions
+- Aliases can reduce readability by giving a familiar construct an unfamiliar
+  name
+- Type aliases can create an unclear API contract: it is unclear whether the
+  alias is guaranteed to be identical to the type it aliases, to have the same
+  API, or only to be usable in specified narrow ways
+
+**Decision:**
+
+Don't put an alias in your public API just to save typing in the
+implementation; do so only if you intend it to be used by your clients.  When
+defining a public alias, document the intent of the new name, including whether
+it is guaranteed to always be the same as the type it's currently aliased to,
+or whether a more limited compatibility is intended. This lets the user know
+whether they can treat the types as substitutable or whether more specific
+rules must be followed, and can help the implementation retain some degree of
+freedom to change the alias.  Don't put namespace aliases in your public API.
+(See also [Namespaces](#namespaces)).
+
+For example, these aliases document how they are intended to be used in client
+code:
+
+```
+namespace a {
+// Used to store field measurements. DataPoint may change from Bar* to some internal type.
+// Client code should treat it as an opaque pointer.
+using DataPoint = foo::bar::Bar*;
+
+// A set of measurements. Just an alias for user convenience.
+using TimeSeries = std::unordered_set<DataPoint, std::hash<DataPoint>, DataPointComparator>;
+}  // namespace a
+```
+
+These aliases don't document intended use, and half of them aren't meant for
+client use:
+
+```
+namespace a {
+// Bad: none of these say how they should be used.
+using DataPoint = foo::bar::Bar*;
+using std::unordered_set;  // Bad: just for local convenience
+using std::hash;           // Bad: just for local convenience
+typedef unordered_set<DataPoint, hash<DataPoint>, DataPointComparator> TimeSeries;
+}  // namespace a
+```
+
+However, local convenience aliases are fine in function definitions, private
+sections of classes, explicitly marked internal namespaces, and in .cc files:
+
+```
+// In a .cc file
+using std::unordered_set;
+```
 
 ## Naming
 
