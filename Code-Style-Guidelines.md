@@ -1,6 +1,7 @@
 # Code Style Guidelines
 
-This STy
+This Style Guide is based on the [Google C++ Style
+Guide](https://google.github.io/styleguide/cppguide.html).
 
 ## Header Files
 
@@ -221,9 +222,9 @@ Namespaces should be used as follows:
   file.
 
     ```
-    // Shorten .cppess to some commonly used names in .cpp files.
+    // Shorten access to some commonly used names in .cpp files.
     namespace baz = ::foo::bar::baz;
-    // Shorten .cppess to some commonly used names (in a .h file).
+    // Shorten access to some commonly used names (in a .h file).
     namespace librarian {
     namespace impl {  // Internal, not part of the API.
     namespace sidetable = ::pipeline_diagnostics::sidetable;
@@ -247,7 +248,7 @@ When definitions in a .cpp file do not need to be referenced outside that file, 
 
 **Definition:**
 
-All declarations can be given internal linkage by placing them in unnamed namespaces, and functions and variables can be given internal linkage by declaring them static. This means that anything you're declaring can't be .cppessed from another file. If a different file declares something with the same name, then the two entities are completely independent.
+All declarations can be given internal linkage by placing them in unnamed namespaces, and functions and variables can be given internal linkage by declaring them static. This means that anything you're declaring can't be accessed from another file. If a different file declares something with the same name, then the two entities are completely independent.
 
 **Decision:**
 
@@ -269,7 +270,7 @@ Prefer placing nonmember functions in a namespace; use completely global functio
 Nonmember and static member functions can be useful in some situations. Putting nonmember functions in a namespace avoids polluting the global namespace.
 
 **Cons:**
-Nonmember and static member functions may make more sense as members of a new class, especially if they .cppess external resources or have significant dependencies.
+Nonmember and static member functions may make more sense as members of a new class, especially if they access external resources or have significant dependencies.
 
 **Decision:**
 Sometimes it is useful to define a function not bound to a class instance. Such a function can be either a static member or a nonmember function. Nonmember functions should not depend on external variables, and should nearly always exist in a namespace. Rather than creating classes only to group static member functions which do not share static data, use namespaces instead. For a header myproject/foo_bar.h, for example, write
@@ -354,9 +355,9 @@ Variables of class type with [static storage](http://en.cppreference.com/w/cpp/l
 
 Objects with static storage duration, including global variables, static variables, static class member variables, and function static variables, must be Plain Old Data (POD): only ints, chars, floats, or pointers, or arrays/structs of POD.
 
-The order in which class constructors and initializers for static variables are called is only partially specified in C++ and can even change from build to build, which can cause bugs that are difficult to find. Therefore in addition to banning globals of class type, we do not allow non-local static variables to be initialized with the result of a function, unless that function (such as getenv(), or getpid()) does not itself depend on any other globals. However, a static POD variable within function scope may be initialized with the result of a function, since its initialization order is well-defined and does not .cppur until control passes through its declaration.
+The order in which class constructors and initializers for static variables are called is only partially specified in C++ and can even change from build to build, which can cause bugs that are difficult to find. Therefore in addition to banning globals of class type, we do not allow non-local static variables to be initialized with the result of a function, unless that function (such as getenv(), or getpid()) does not itself depend on any other globals. However, a static POD variable within function scope may be initialized with the result of a function, since its initialization order is well-defined and does not occur until control passes through its declaration.
 
-Likewise, global and static variables are destroyed when the program terminates, regardless of whether the termination is by returning from main() or by calling exit(). The order in which destructors are called is defined to be the reverse of the order in which the constructors were called. Since constructor order is indeterminate, so is destructor order. For example, at program-end time a static variable might have been destroyed, but code still running — perhaps in another thread — tries to .cppess it and fails. Or the destructor for a static string variable might be run prior to the destructor for another variable that contains a reference to that string.
+Likewise, global and static variables are destroyed when the program terminates, regardless of whether the termination is by returning from main() or by calling exit(). The order in which destructors are called is defined to be the reverse of the order in which the constructors were called. Since constructor order is indeterminate, so is destructor order. For example, at program-end time a static variable might have been destroyed, but code still running — perhaps in another thread — tries to access it and fails. Or the destructor for a static string variable might be run prior to the destructor for another variable that contains a reference to that string.
 
 One way to alleviate the destructor problem is to terminate the program by calling quick_exit() instead of exit(). The difference is that quick_exit() does not invoke destructors and does not invoke any handlers that were registered by calling atexit(). If you have a handler that needs to run when a program terminates via quick_exit() (flushing logs, for example), you can register it using at_quick_exit(). (If you have a handler that needs to run at both exit() and quick_exit(), you need to register it in both places.)
 
@@ -455,7 +456,7 @@ treats it as one as far as `explicit` is concerned.
 - Implicit conversions can make code harder to read, particularly in the
   presence of overloading, by making it less obvious what code is actually
   getting called.
-- Constructors that take a single argument may .cppidentally be usable as
+- Constructors that take a single argument may accidentally be usable as
   implicit type conversions, even if they are not intended to do so.
 - When a single-argument constructor is not marked `explicit`, there's no
   reliable way to tell whether it's intended to define an implicit conversion,
@@ -593,8 +594,8 @@ own semantic meanings to each keyword, so you should use the appropriate
 keyword for the data-type you're defining.
 
 `structs` should be used for passive objects that carry data, and may have
-associated constants, but lack any functionality other than .cppess/setting the
-data members. The .cppessing/setting of fields is done by directly .cppessing the
+associated constants, but lack any functionality other than access/setting the
+data members. The accessing/setting of fields is done by directly accessing the
 fields rather than through method invocations. Methods should not provide
 behavior but should only be used to set up the data members, e.g., constructor,
 destructor, `Initialize()`, `Reset()`, `Validate()`.
@@ -652,8 +653,8 @@ Make your destructor `virtual` if necessary. If your class has virtual methods,
 its destructor  should be virtual.
 
 Limit the use of `protected` to those member functions that might need to be
-.cppessed from subclasses. Note that [data members should be
-private](#.cppess-control).
+accessed from subclasses. Note that [data members should be
+private](#access-control).
 
 Explicitly annotate overrides of virtual functions or virtual destructors with
 an `override` or (less frequently) `final` specifier.  Older (pre-C++11) code
@@ -833,7 +834,7 @@ with streams is covered in the section on [streams](#streams). See also the
 rules on [function overloading](#function-overloading), which apply to operator
 overloading as well.
 
-### .cppess Control
+### Access Control
 
 Make data members `private`, unless they are `static const` (and follow the
 [naming convention for constants](#constant-names)</a>). For technical reasons,
@@ -995,7 +996,7 @@ below.
 
 **Pros:**
 
-- Often you have a function that uses default values, but .cppasionally you want
+- Often you have a function that uses default values, but occasionally you want
   to override the defaults. Default parameters allow an easy way to do this
   without having to define many functions for the rare exceptions. Compared to
   overloading the function, default arguments have a cleaner syntax, with less
@@ -1149,7 +1150,7 @@ Prefer to have single, fixed owners for dynamically allocated objects. Prefer to
 
 **Decision:**
 
-If dynamic allocation is necessary, prefer to keep ownership with the code that allocated it. If other code needs .cppess to the object, consider passing it a copy, or passing a pointer or reference without transferring ownership. Prefer to use std::unique_ptr to make ownership transfer explicit. For example:
+If dynamic allocation is necessary, prefer to keep ownership with the code that allocated it. If other code needs access to the object, consider passing it a copy, or passing a pointer or reference without transferring ownership. Prefer to use std::unique_ptr to make ownership transfer explicit. For example:
 
 ```
 std::unique_ptr<Foo> FooFactory();
@@ -1231,7 +1232,7 @@ friend of the class it tests.
 
 Friends extend, but do not break, the encapsulation boundary of a class. In
 some cases this is better than making a member public when you want to give
-only one other class .cppess to it. However, most classes should interact with
+only one other class access to it. However, most classes should interact with
 other classes solely through their public members.
 
 ### Exceptions
@@ -1585,7 +1586,7 @@ do so:
   reference or by pointer, the corresponding function parameter should be a
   reference-to-const (`const T&`) or pointer-to-const (`const T*`),
   respectively.
-- Declare methods to be `const` whenever possible. .cppessors should almost
+- Declare methods to be `const` whenever possible. Accessors should almost
   always be `const`. Other methods should be const if they do not modify any
   data members, do not call any non-`const` methods, and do not return a
   non-`const` pointer or non-`const` reference to a data member.
@@ -1687,7 +1688,7 @@ you need defined overflow modulo 2^N. In particular, do not use unsigned types
 to say a number will never be negative. Instead, use assertions for this.
 
 If your code is a container that returns a size, be sure to use a type that
-will .cppommodate any possible usage of your container. When in doubt, use a
+will accommodate any possible usage of your container. When in doubt, use a
 larger type rather than a smaller type.
 
 Use care when converting integer types. Integer conversions and promotions can
@@ -1704,8 +1705,8 @@ outweighed by the real bugs it can introduce. Consider:
 for (unsigned int i = foo.Length()-1; i >= 0; --i) ...
 ```
 
-This code will never terminate! Sometimes .cpp will notice this bug and warn
-you, but often it will not.  Equally bad bugs can .cppur when comparing signed
+This code will never terminate! Sometimes gcc will notice this bug and warn
+you, but often it will not.  Equally bad bugs can occur when comparing signed
 and unsigned variables. Basically, C's type-promotion scheme causes unsigned
 types to behave differently than one might expect.
 
@@ -1768,7 +1769,7 @@ comparisons, and structure alignment.
   64-bit system. If you have such structures being shared on disk between
   32-bit and 64-bit code, you will need to ensure that they are packed the same
   on both architectures.  Most compilers offer a way to alter structure
-  alignment. For .cpp, you can use `__attribute__((packed))`. MSVC offers
+  alignment. For gcc, you can use `__attribute__((packed))`. MSVC offers
   `#pragma pack()` and `__declspec(align())`.
 - Use the `LL` or `ULL` suffixes as needed to create 64-bit constants. For
   example:
@@ -2579,7 +2580,7 @@ Filenames should be all lowercase and can include underscores (_) or dashes
 (-). Follow the convention that your project uses. If there is no consistent
 local pattern to follow, prefer "_".
 
-Examples of .cppeptable file names:
+Examples of acceptable file names:
 
 - my_useful_class.cpp
 - my-useful-class.cpp
@@ -2698,7 +2699,7 @@ automatic variables, otherwise the usual variable naming rules apply.
 
 **Function Names**
 
-Regular functions have mixed case; .cppessors and mutators may be named like
+Regular functions have mixed case; accessors and mutators may be named like
 variables.
 
 Ordinarily, functions should start with a capital letter and have a capital
@@ -2744,7 +2745,7 @@ Enumerators (for both scoped and unscoped enums) should be named either like
 either `kEnumName` or `ENUM_NAME`.
 
 Preferably, the individual enumerators should be named likeu
-[constants](#constant-names). However, it is also .cppeptable to name them like
+[constants](#constant-names). However, it is also acceptable to name them like
 [macros](#marco-names). The enumeration name, `UrlTableErrors` (and
 `AlternateUrlTableErrors`), is a type, and therefore mixed case.
 
@@ -2829,7 +2830,7 @@ Do not duplicate comments in both the .h and the .cpp. Duplicated comments diver
 
 ### Class Comments
 
-Every non-obvious class declaration should have an .cppompanying comment that describes what it is for and how it should be used.
+Every non-obvious class declaration should have an accompanying comment that describes what it is for and how it should be used.
 
 ```
 // Iterates over the contents of a GargantuanTable.
@@ -2844,11 +2845,11 @@ class GargantuanTableIterator {
 };
 ```
 
-The class comment should provide the reader with enough information to know how and when to use the class, as well as any additional considerations necessary to correctly use the class. Document the synchronization assumptions the class makes, if any. If an instance of the class can be .cppessed by multiple threads, take extra care to document the rules and invariants surrounding multithreaded use.
+The class comment should provide the reader with enough information to know how and when to use the class, as well as any additional considerations necessary to correctly use the class. Document the synchronization assumptions the class makes, if any. If an instance of the class can be accessed by multiple threads, take extra care to document the rules and invariants surrounding multithreaded use.
 
 The class comment is often a good place for a small example code snippet demonstrating a simple and focused usage of the class.
 
-When sufficiently separated (e.g. .h and .cpp files), comments describing the use of the class should go together with its interface definition; comments about the class operation and implementation should .cppompany the implementation of the class's methods.
+When sufficiently separated (e.g. .h and .cpp files), comments describing the use of the class should go together with its interface definition; comments about the class operation and implementation should accompany the implementation of the class's methods.
 
 ### Function Comments
 
@@ -2856,7 +2857,7 @@ Declaration comments describe use of the function (when it is non-obvious); comm
 
 #### Function Declarations
 
-Almost every function declaration should have comments immediately preceding it that describe what the function does and how to use it. These comments may be omitted only if the function is simple and obvious (e.g. simple .cppessors for obvious properties of the class). These comments should be descriptive ("Opens the file") rather than imperative ("Open the file"); the comment describes the function, it does not tell the function what to do. In general, these comments do not describe how the function performs its task. Instead, that should be left to comments in the function definition.
+Almost every function declaration should have comments immediately preceding it that describe what the function does and how to use it. These comments may be omitted only if the function is simple and obvious (e.g. simple accessors for obvious properties of the class). These comments should be descriptive ("Opens the file") rather than imperative ("Open the file"); the comment describes the function, it does not tell the function what to do. In general, these comments do not describe how the function performs its task. Instead, that should be left to comments in the function definition.
 
 Types of things to mention in comments at the function declaration:
 
@@ -2916,7 +2917,7 @@ In particular, add comments to describe the existence and meaning of sentinel va
 
 ```
 private:
- // Used to bounds-check table .cppesses. -1 means
+ // Used to bounds-check table accesses. -1 means
  // that we don't yet know how many entries the table has.
  int num_total_entries_;
  ```
@@ -2939,7 +2940,7 @@ In your implementation you should have comments in tricky, non-obvious, interest
 Tricky or complicated code blocks should have comments before them. Example:
 
 ```
-// Divide result by two, taking into .cppount that x
+// Divide result by two, taking into account that x
 // contains the carry from the add.
 for (int i = 0; i < result->size(); i++) {
   x = (x << 8) + (*result)[i];
@@ -3288,7 +3289,7 @@ bool result = DoSomething(scores[x] * y + bases[x],  // Score heuristic.
 
 If there is still a case where one argument is significantly more readable on its own line, then put it on its own line. The decision should be specific to the argument which is made more readable rather than a general policy.
 
-Sometimes arguments form a structure that is important for readability. In those cases, feel free to format the arguments .cppording to that structure:
+Sometimes arguments form a structure that is important for readability. In those cases, feel free to format the arguments according to that structure:
 
 ```
 // Transform the widget by a 3x3 matrix.
@@ -3335,7 +3336,7 @@ MyType m = {  // Here, you could also break before {.
 
 Prefer no spaces inside parentheses. The if and else keywords belong on separate lines.
 
-There are two .cppeptable formats for a basic conditional statement. One includes spaces between the parentheses and the condition, and one does not.
+There are two acceptable formats for a basic conditional statement. One includes spaces between the parentheses and the condition, and one does not.
 
 The most common form is without spaces. Either is fine, but be consistent. If you are modifying a file, use the format that is already present. If you are writing new code, use the format that the other files in that directory or project use. If in doubt and you have no personal preference, do not add the spaces.
 
@@ -3386,7 +3387,7 @@ if (x) DoThis();
 else DoThat();
 ```
 
-In general, curly braces are not required for single-line statements, but they are allowed if you like them; conditional or loop statements with complex conditions or statements may be more readable with curly braces. Some projects require that an if must always always have an .cppompanying brace.
+In general, curly braces are not required for single-line statements, but they are allowed if you like them; conditional or loop statements with complex conditions or statements may be more readable with curly braces. Some projects require that an if must always always have an accompanying brace.
 
 ```
 if (condition)
@@ -3488,7 +3489,7 @@ x = r->y;
 
 Note that:
 
-* There are no spaces around the period or arrow when .cppessing a member.
+* There are no spaces around the period or arrow when accessing a member.
 * Pointer operators have no space after the * or &.
 
 When declaring a pointer variable or argument, you may place the asterisk adjacent to either the type or to the variable name:
@@ -3651,7 +3652,7 @@ Things to note:
 
 Constructor initializer lists can be all on one line or with subsequent lines indented four spaces.
 
-The .cppeptable formats for initializer lists are:
+The acceptable formats for initializer lists are:
 
 ```
 // When everything fits on one line:
