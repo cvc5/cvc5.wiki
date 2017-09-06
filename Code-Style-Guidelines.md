@@ -1,5 +1,7 @@
 # Code Style Guidelines
 
+This STy
+
 ## Header Files
 
 ### Self-Contained Headers
@@ -18,101 +20,46 @@ Do not use the `using namespace` directive in header files.
 ### The #define Guard
 
 All header files should have #define guards to prevent multiple inclusion. The
-format of the symbol name should be <PROJECT>_<PATH>_<FILE>_H_.
+format of the symbol name should be
+`__CVC4__<NAMESPACE>__...__<NAMESPACE>__<FILE>_H` (two underscores between
+namespaces).
 
-To guarantee uniqueness, they should be based on the full path in a project's source tree. For example, the file foo/src/bar/baz.h in project foo should have the following guard:
+Example:
 
 ```
-#ifndef FOO_BAR_BAZ_H_
-#define FOO_BAR_BAZ_H_
+#ifndef __CVC4__THEORY__BV__THEORY_BV_H
+#define __CVC4__THEORY__BV__THEORY_BV_H
 
+namespace CVC4 {
+namespace theory {
+namespace bv {
 ...
+} /* CVC4::theory::bv namespace */
+} /* CVC4::theory namespace */
+} /* CVC4 namespace */
 
-#endif  // FOO_BAR_BAZ_H_
+#endif /* __CVC4__THEORY__BV__THEORY_BV_H */
 ```
 
 ### Forward Declarations
 
-Avoid using forward declarations where possible. Just #include the headers you need.
-
-**Definition:**
-
-A "forward declaration" is a declaration of a class, function, or template without an associated definition.
-
-**Pros:**
-
-- Forward declarations can save compile time, as #includes force the compiler
-  to open more files and process more input.
-- Forward declarations can save on unnecessary recompilation. #includes can
-  force your code to be recompiled more often, due to unrelated changes in the
-  header.
-
-**Cons:**
-
-- Forward declarations can hide a dependency, allowing user code to skip
-  necessary recompilation when headers change.
-- A forward declaration may be broken by subsequent changes to the library.
-  Forward declarations of functions and templates can prevent the header owners
-  from making otherwise-compatible changes to their APIs, such as widening a
-  parameter type, adding a template parameter with a default value, or migrating
-  to a new namespace.
-- Forward declaring symbols from namespace std:: yields undefined behavior.
-- It can be difficult to determine whether a forward declaration or a full
-  #include is needed. Replacing an #include with a forward declaration can
-  silently change the meaning of code:
-
-    ```
-    // b.h:
-    struct B {};
-    struct D : B {};
-
-    // good_user.cpp:
-    #include "b.h"
-    void f(B*);
-    void f(void*);
-    void test(D* x) { f(x); }  // calls f(B*)
-    ```
-    If the #include was replaced with forward decls for B and D, test() would call f(void*).
-
-- Forward declaring multiple symbols from a header can be more verbose than
-  simply #includeing the header.
-- Structuring code to enable forward declarations (e.g. using pointer members
-  instead of object members) can make the code slower and more complex.
-
-**Decision:**
-
-- Try to avoid forward declarations of entities defined in another project.
-
-- When using a function declared in a header file, always #include that header.
-
-- When using a class template, prefer to #include its header file.
-
-Please see [Names and Order of Includes](#names-and-order-of-includes) for
-rules about when to #include a header.
+Prefer forward-declaration of classes instead of #include'ing their header,
+wherever this is possible. Avoid using other forward declarations for functions
+and function templates. Prefer to include their header file instead.
 
 ### Inline Functions
 
-Define functions inline only when they are small, say, 10 lines or fewer.
+A decent rule of thumb is to not inline a function if it is more than 10 lines
+long. Beware of destructors, which are often longer than they appear because of
+implicit member- and base-destructor calls!
 
-**Definition:**
+Another useful rule of thumb: it's typically not cost effective to inline
+functions with loops or switch statements (unless, in the common case, the loop
+or switch statement is never executed).
 
-You can declare functions in a way that allows the compiler to expand them inline rather than calling them through the usual function call mechanism.
-
-**Pros:**
-
-Inlining a function can generate more efficient object code, as long as the inlined function is small. Feel free to inline .cppessors and mutators, and other short, performance-critical functions.
-
-**Cons:**
-
-Overuse of inlining can actually make programs slower. Depending on a function's size, inlining it can cause the code size to increase or decrease. Inlining a very small .cppessor function will usually decrease code size while inlining a very large function can dramatically increase code size. On modern processors smaller code usually runs faster due to better use of the instruction cache.
-
-**Decision:**
-
-A decent rule of thumb is to not inline a function if it is more than 10 lines long. Beware of destructors, which are often longer than they appear because of implicit member- and base-destructor calls!
-
-Another useful rule of thumb: it's typically not cost effective to inline functions with loops or switch statements (unless, in the common case, the loop or switch statement is never executed).
-
-It is important to know that functions are not always inlined even if they are declared as such; for example, virtual and recursive functions are not normally inlined. Usually recursive functions should not be inline. The main reason for making a virtual function inline is to place its definition in the class, either for convenience or to document its behavior, e.g., for .cppessors and mutators.
+It is important to know that functions are not always inlined even if they are
+declared as such; for example, virtual and recursive functions are not normally
+inlined. Usually recursive functions should not be inline.
 
 ### Names and Order of Includes
 
