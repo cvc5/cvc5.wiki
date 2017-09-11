@@ -44,11 +44,11 @@ namespace bv {
 
 ### Forward Declarations
 
-Prefer forward-declaration of classes instead of #include'ing their header,
+Prefer forward-declaration of classes instead of #include'ing their header
 wherever this is possible.
 
 Avoid using forward declarations for functions and function templates.
-Include their header file instead.
+Prefer #include'ing their header file instead.
 
 ### Inline Functions
 
