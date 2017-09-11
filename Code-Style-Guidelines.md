@@ -47,8 +47,8 @@ namespace bv {
 Prefer forward-declaration of classes instead of #include'ing their header,
 wherever this is possible.
 
-Avoid using forward declarations for functions
-and function templates. Prefer to include their header file instead.
+Avoid using forward declarations for functions and function templates.
+Include their header file instead.
 
 ### Inline Functions
 
