@@ -138,34 +138,11 @@ Terminate namespaces with comments as shown in the [header guards example](#the-
 
 When definitions in a .cpp file do not need to be referenced outside that file, place them in an unnamed namespace or declare them static. Do not use either of these constructs in .h files.
 
-**Definition:**
-
-All declarations can be given internal linkage by placing them in unnamed namespaces, and functions and variables can be given internal linkage by declaring them static. This means that anything you're declaring can't be accessed from another file. If a different file declares something with the same name, then the two entities are completely independent.
-
-**Decision:**
-
-Use of internal linkage in .cpp files is encouraged for all code that does not need to be referenced elsewhere. Do not use internal linkage in .h files.
-
-Format unnamed namespaces like named namespaces. In the terminating comment, leave the namespace name empty:
-
-```
-namespace {
-...
-}  // namespace
-```
-
 ### Nonmember, Static Member, and Global Functions
 
-Prefer placing nonmember functions in a namespace; use completely global functions rarely. Prefer grouping functions with a namespace instead of using a class as if it were a namespace. Static methods of a class should generally be closely related to instances of the class or the class's static data.
+Prefer grouping functions with a namespace instead of using a class as if it were a namespace. Static methods of a class should generally be closely related to instances of the class or the class's static data.
 
-**Pros:**
-Nonmember and static member functions can be useful in some situations. Putting nonmember functions in a namespace avoids polluting the global namespace.
-
-**Cons:**
-Nonmember and static member functions may make more sense as members of a new class, especially if they access external resources or have significant dependencies.
-
-**Decision:**
-Sometimes it is useful to define a function not bound to a class instance. Such a function can be either a static member or a nonmember function. Nonmember functions should not depend on external variables, and should nearly always exist in a namespace. Rather than creating classes only to group static member functions which do not share static data, use namespaces instead. For a header myproject/foo_bar.h, for example, write
+For a header myproject/foo_bar.h, for example, write
 
 ```
 namespace myproject {
@@ -190,12 +167,9 @@ class FooBar {
 
 If you define a nonmember function and it is only needed in its .cpp file, use internal linkage to limit its scope.
 
-
 ### Local Variables
 
-Place a function's variables in the narrowest scope possible, and initialize variables in the declaration.
-
-C++ allows you to declare variables anywhere in a function. We encourage you to declare them in as local a scope as possible, and as close to the first use as possible. This makes it easier for the reader to find the declaration and see what type the variable is and what it was initialized to. In particular, initialization should be used instead of declaration and assignment, e.g.:
+Place a function's variables in the narrowest scope possible, and initialize variables in the declaration. Declare variables as close to the first use as possible. Initialization should be used instead of declaration and assignment, e.g.:
 
 ```
 int i;
@@ -208,18 +182,12 @@ int j = g();  // Good -- declaration has initialization.
 
 ```
 std::vector<int> v;
-v.push_back(1);  // Prefer initializing using brace initialization.
+v.push_back(1);  // Bad -- Prefer initializing using brace initialization.
 v.push_back(2);
 ```
 
 ```
 std::vector<int> v = {1, 2};  // Good -- v starts initialized.
-```
-
-Variables needed for if, while and for statements should normally be declared within those statements, so that such variables are confined to those scopes. E.g.:
-
-```
-while (const char* p = strchr(str, '/')) str = p + 1;
 ```
 
 There is one caveat: if the variable is an object, its constructor is invoked every time it enters scope and is created, and its destructor is invoked every time it goes out of scope.
