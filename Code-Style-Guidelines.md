@@ -121,7 +121,16 @@ However, any includes present in the related header do not need to be included a
 
 ### Namespaces
 
-Everything is in the CVC4 namespace or a sub-namespace. Generally, the sub-namespace follows the module (and thus the source directory) structure. The name remains uncapitalized, and acronyms are all in lowercase letters (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`). However, certain base types go in CVC4 directly instead of a sub-namespace despite belonging to a module. These are user-visible (such as `CVC4::Exception`), core functionality classes, and utility classes from `src/util/`.
+
+Everything in CVC4 should reside in the CVC4 namespace or a sub-namespace.      
+Generally, the sub-namespace follows the module (and thus the source directory) structure.
+The name of a sub-namespace should contain lowercase letters only,
+even for acronyms (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`).
+                                                                                 
+Note that certain base types reside in namespace CVC4 directly instead of a
+sub-namespace despite belonging to a module.
+These base types are user-visible classes (such as `CVC4::Exception`),
+core functionality classes, and utility classes from `src/util/`.
 
 Terminate namespaces with comments as shown in the [header guards example](#the-define-guard).
 
