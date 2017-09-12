@@ -10,11 +10,13 @@ Guide](https://google.github.io/styleguide/cppguide.html).
 All header files should be self-contained. A header should have [header
 guards](#the-define-guard) and include all other headers it needs.
 
-Prefer placing the definitions for template and inline functions in the same
-file as their declarations.  As an exception, a template that is explicitly
-instantiated for all relevant sets of template arguments, or that is a private
-implementation detail of a class, is allowed to be defined in the one and only
-.cpp file that instantiates the template.
+In general, header files should contain declarations only.
+The only exception to that rule are template functions and
+[functions that can be inlined](#inline-functions).
+
+A template that is explicitly instantiated for all relevant sets of template
+arguments, or that is a private implementation detail of a class, is allowed to
+be defined in the one and only .cpp file that instantiates the template.
 
 Do not use the `using namespace` directive in header files.
 
@@ -52,17 +54,15 @@ Prefer #include'ing their header file instead.
 
 ### Inline Functions
 
-A decent rule of thumb is to not inline a function if it is more than 10 lines
-long. Beware of destructors, which are often longer than they appear because of
-implicit member- and base-destructor calls!
+All functions defined in a header file that are not template functions
+should be functions that are likely to
+be inlined by the compiler.
+Note that a function that is defined entirely inside a class, struct or union
+definition is [implicitly an inline function](http://en.cppreference.com/w/cpp/language/inline).
 
-Another useful rule of thumb: it's typically not cost effective to inline
-functions with loops or switch statements (unless, in the common case, the loop
-or switch statement is never executed).
-
-It is important to know that functions are not always inlined even if they are
-declared as such; for example, virtual and recursive functions are not normally
-inlined. Usually recursive functions should not be inline.
+As a basic rule, do not define functions in the header if they have more than
+5 lines or contain loop or switch statements.
+For every function that violates that rule, add a justification as a comment.
 
 ### Names and Order of Includes
 
