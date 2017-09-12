@@ -66,57 +66,56 @@ For every function that violates that rule, add a justification as a comment.
 
 ### Names and Order of Includes
 
-Use standard order for readability and to avoid hidden dependencies: Related header, C library, C++ library, other libraries' .h, your project's .h.
+Header files in CVC4 are to be declared as either private or public:
+```
+#include "cvc4_private.h"
+```
+or
+```
+#include "cvc4_public.h"
+```
 
-All of a project's header files should be listed as descendants of the project's source directory without use of UNIX directory shortcuts . (the current directory) or .. (the parent directory). For example, google-awesome-project/src/base/logging.h should be included as:
+All header files declared as public are part of the public API of CVC4
+and can not include private CVC4 header files.
+
+Use the following order for readability and to avoid hidden dependencies:
+1. cvc4_public.h or cvc4_private.h (before the [header guard](#the-define-guard)).
+2. related header
+3. C library headers
+4. C++ library headers
+5. other libraries' headers
+6. your project's headers
+
+For example, in src/context/context.h:
 
 ```
-#include "base/logging.h"
+#include "cvc4_private.h"
+
+#ifndef __CVC4__CONTEXT__CONTEXT_H
+#define __CVC4__CONTEXT__CONTEXT_H 
+
+#include <cstdlib>
+#include <cstring>
+
+#include <iostream>
+...
+#include <vector>
+
+#include "base/cvc4_assert.h"
+#include "base/output.h"
+#include "context_mm.h"
+
+namespace CVC4 {
+  ...
+
 ```
-
-In dir/foo.cpp or dir/foo_test.cpp, whose main purpose is to implement or test the stuff in dir2/foo2.h, order your includes as follows:
-
-1. dir2/foo2.h.
-2. C system files.
-3. C++ system files.
-4. Other libraries' .h files.
-5. Your project's .h files.
-
-With the preferred ordering, if dir2/foo2.h omits any necessary includes, the build of dir/foo.cpp or dir/foo_test.cpp will break. Thus, this rule ensures that build breaks show up first for the people working on these files, not for innocent people in other packages.
-
-dir/foo.cpp and dir2/foo2.h are usually in the same directory (e.g. base/basictypes_test.cpp and base/basictypes.h), but may sometimes be in different directories too.
 
 Within each section the includes should be ordered alphabetically. Note that older code might not conform to this rule and should be fixed when convenient.
 
-You should include all the headers that define the symbols you rely upon, except in the unusual case of forward declaration. If you rely on symbols from bar.h, don't count on the fact that you included foo.h which (currently) includes bar.h: include bar.h yourself, unless foo.h explicitly demonstrates its intent to provide you the symbols of bar.h. However, any includes present in the related header do not need to be included again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
+You should include all the headers that define the symbols you rely upon,
+except in the unusual case of forward declaration.
+However, any includes present in the related header do not need to be included again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
 
-For example, the includes in google-awesome-project/src/foo/internal/fooserver.cpp might look like this:
-
-```
-#include "foo/server/fooserver.h"
-
-#include <sys/types.h>
-#include <unistd.h>
-
-#include <hash_map>
-#include <vector>
-
-#include "base/basictypes.h"
-#include "base/commandlineflags.h"
-#include "foo/server/bar.h"
-```
-
-Sometimes, system-specific code needs conditional includes. Such code can put conditional includes after other includes. Of course, keep your system-specific code small and localized. Example:
-
-```
-#include "foo/public/fooserver.h"
-
-#include "base/port.h"  // For LANG_CXX11.
-
-#ifdef LANG_CXX11
-#include <initializer_list>
-#endif  // LANG_CXX11
-```
 
 ## Scoping
 
