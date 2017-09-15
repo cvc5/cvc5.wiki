@@ -44,6 +44,8 @@ namespace bv {
 #endif /* __CVC4__THEORY__BV__THEORY_BV_H */
 ```
 
+For test classes. Unit test classes (under `test/unit/`) are implemented as header files and do not need to be in a namespace, nor guarded by a preprocessor macro. The idea is to keep them as simple and clean as possible, so the tests can be easily read. They are special-purpose and compiled and linked individually, so they don't need these protections.
+
 ### Forward Declarations
 
 Prefer forward-declaration of classes instead of #include'ing their header
