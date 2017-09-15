@@ -273,49 +273,11 @@ Use a `struct` only for passive objects that carry data; everything else is a
 ### Inheritance
 
 Composition is often more appropriate than inheritance.  When using
-inheritance, make it `public`.
-
-**Definition:**
-
-When a sub-class inherits from a base class, it includes the definitions of all
-the data and operations that the parent base class defines. In practice,
-inheritance is used in two major ways in C++: implementation inheritance, in
-which actual code is inherited by the child, and [interface
-inheritance](#interfaces), in which only method names are inherited.
-
-**Pros:**
-
-Implementation inheritance reduces code size by re-using the base class code as
-it specializes an existing type.  Because inheritance is a compile-time
-declaration, you and the compiler can understand the operation and detect
-errors. Interface inheritance can be used to programmatically enforce that a
-class expose a particular API. Again, the compiler can detect errors, in this
-case, when a class does not define a necessary method of the API.
-
-**Cons:**
-
-For implementation inheritance, because the code implementing a sub-class is
-spread between the base and the sub-class, it can be more difficult to
-understand an implementation. The sub-class cannot override functions that are
-not virtual, so the sub-class cannot change implementation. The base class may
-also define some data members, so that specifies physical layout of the base
-class.
-
-**Decision:**
-
-All inheritance should be `public`. If you want to do private inheritance, you
+inheritance, make it `public`. If you want to do private inheritance, you
 should be including an instance of the base class as a member instead.
-
-Do not overuse implementation inheritance. Composition is often more
-appropriate. Try to restrict use of inheritance to the "is-a" case: `Bar`
-subclasses `Foo` if it can reasonably be said that `Bar` "is a kind of" `Foo`.
 
 Make your destructor `virtual` if necessary. If your class has virtual methods,
 its destructor  should be virtual.
-
-Limit the use of `protected` to those member functions that might need to be
-accessed from subclasses. Note that [data members should be
-private](#access-control).
 
 Explicitly annotate overrides of virtual functions or virtual destructors with
 an `override` or (less frequently) `final` specifier.  Older (pre-C++11) code
