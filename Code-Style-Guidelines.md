@@ -220,6 +220,24 @@ Likewise, global and static variables are destroyed when the program terminates,
 
 This section lists the main dos and don'ts you should follow when writing a class.
 
+### Naming
+
+Classes, and type names in general, are in CamelCase. There are exceptions to this rule, however, where lower case names with embedded underscores are acceptable:
+
+- STL type names are not CamelCase, and when implementing traits and STL-like typedefs (iterators for instance), you should 
+  match the STL style as closely as possible:
+  ```
+  class Foo {
+    class Item;
+    typedef Item*       iterator;
+    typedef const Item* const_iterator;
+  };
+  ```
+  for low-level exception types (similar to STL's `bad_alloc`). However, for derived classes of `CVC4::Exception`, the names should be CamelCase.
+- Low-level unions and structs may be in a similar lower case form, e.g., `low_level_struct`.
+
+Note that acronyms (SMT, CVC4) inside type names should generally be lowercase after the first letter, such as in `CVC4::SmtEngine`. This is preferred to SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
+
 ### Constructors
 
 Do not call virtual methods in constructors because these calls will not get dispatched to the subclass implementations.
