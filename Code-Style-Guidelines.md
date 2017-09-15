@@ -270,26 +270,6 @@ them ([Rule of Five](http://en.cppreference.com/w/cpp/language/rule_of_three)).
 Use a `struct` only for passive objects that carry data; everything else is a
 `class`.
 
-The `struct` and `class` keywords behave almost identically in C++. We add our
-own semantic meanings to each keyword, so you should use the appropriate
-keyword for the data-type you're defining.
-
-`structs` should be used for passive objects that carry data, and may have
-associated constants, but lack any functionality other than access/setting the
-data members. The accessing/setting of fields is done by directly accessing the
-fields rather than through method invocations. Methods should not provide
-behavior but should only be used to set up the data members, e.g., constructor,
-destructor, `Initialize()`, `Reset()`, `Validate()`.
-
-If more functionality is required, a `class` is more appropriate. If in doubt,
-make it a `class`.
-
-For consistency with STL, you can use `struct` instead of `class` for functors
-and traits.
-
-Note that member variables in structs and classes have [different naming
-rules](#variable-names).
-
 ### Inheritance
 
 Composition is often more appropriate than inheritance.  When using
