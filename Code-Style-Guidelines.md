@@ -218,118 +218,23 @@ Likewise, global and static variables are destroyed when the program terminates,
 
 ## Classes
 
-Classes are the fundamental unit of code in C++. Naturally, we use them
-extensively. This section lists the main dos and don'ts you should follow when
-writing a class.
+This section lists the main dos and don'ts you should follow when writing a class.
 
-### Doing Work in Constructors
+### Constructors
 
-Avoid virtual method calls in constructors, and avoid initialization that can
-fail if you can't signal an error.
+Do not call virtual methods in constructors because these calls will not get dispatched to the subclass implementations.
 
-**Definition:**
-
-It is possible to perform arbitrary initialization in the body of the
-constructor.
-
-**Pros:**
-
-- No need to worry about whether the class has been initialized or not.
-- Objects that are fully initialized by constructor call can be const and may
-  also be easier to use with standard containers or algorithms.
-
-**Cons:**
-
-- If the work calls virtual functions, these calls will not get dispatched to
-  the subclass implementations. Future modification to your class can quietly
-  introduce this problem even if your class is not currently subclassed,
-  causing much confusion.
-- There is no easy way for constructors to signal errors, short of crashing the
-  program (not always appropriate) or using exceptions (which are
-  [forbidden](#exceptions)).
-- If the work fails, we now have an object whose initialization code failed, so
-  it may be an unusual state requiring a `bool IsValid()` state checking
-  mechanism (or similar) which is easy to forget to call.
-- You cannot take the address of a constructor, so whatever work is done in the
-  constructor cannot easily be handed off to, for example, another thread.
+Avoid initialization that can fail if you can't signal an error.
 
 ### Implicit Conversions
-
-Do not define implicit conversions. Use the explicit keyword for conversion
-operators and single-argument constructors.
-
-**Definition:**
 
 Implicit conversions allow an object of one type (called the *source type*) to
 be used where a different type (called the *destination type*) is expected,
 such as when passing an `int` argument to a function that takes a `double`
 parameter.
 
-In addition to the implicit conversions defined by the language, users can
-define their own, by adding appropriate members to the class definition of the
-source or destination type. An implicit conversion in the source type is
-defined by a type conversion operator named after the destination type (e.g.
-`operator bool()`). An implicit conversion in the destination type is defined
-by a constructor that can take the source type as its only argument (or only
-argument with no default value).
-
-The `explicit` keyword can be applied to a constructor or (since C++11) a
-conversion operator, to ensure that it can only be used when the destination
-type is explicit at the point of use, e.g. with a cast. This applies not only
-to implicit conversions, but to C++11's list initialization syntax:
-
-```
-class Foo {
-  explicit Foo(int x, double y);
-  ...
-};
-
-void Func(Foo f);
-Func({42, 3.14});  // Error
-```
-
-This kind of code isn't technically an implicit conversion, but the language
-treats it as one as far as `explicit` is concerned.
-
-**Pros:**
-
-- Implicit conversions can make a type more usable and expressive by
-  eliminating the need to explicitly name a type when it's obvious.
-- Implicit conversions can be a simpler alternative to overloading.
-- List initialization syntax is a concise and expressive way of initializing
-  objects.
-
-**Cons:**
-
-- Implicit conversions can hide type-mismatch bugs, where the destination type
-  does not match the user's expectation, or the user is unaware that any
-  conversion will take place.
-- Implicit conversions can make code harder to read, particularly in the
-  presence of overloading, by making it less obvious what code is actually
-  getting called.
-- Constructors that take a single argument may accidentally be usable as
-  implicit type conversions, even if they are not intended to do so.
-- When a single-argument constructor is not marked `explicit`, there's no
-  reliable way to tell whether it's intended to define an implicit conversion,
-  or the author simply forgot to mark it.
-- It's not always clear which type should provide the conversion, and if they
-  both do, the code becomes ambiguous.
-- List initialization can suffer from the same problems if the destination type
-  is implicit, particularly if the list has only a single element.
-
-**Decision:**
-
-Type conversion operators, and constructors that are callable with a single
-argument, must be marked `explicit` in the class definition. As an exception,
-copy and move constructors should not be `explicit`, since they do not perform
-type conversion. Implicit conversions can sometimes be necessary and
-appropriate for types that are designed to transparently wrap other types. In
-that case, contact your project leads to request a waiver of this rule.
-
-Constructors that cannot be called with a single argument should usually omit
-`explicit`. Constructors that take a single `std::initializer_list` parameter
-should also omit `explicit`, in order to support copy-initialization (e.g.
-`MyType m = {1, 2};`).
+Use implicit conversion operators sparely and only in well justified cases.
+Prefer using the explicit keyword for conversion operators.
 
 ### Copyable and Movable Types
 
