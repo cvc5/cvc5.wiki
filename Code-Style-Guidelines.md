@@ -299,30 +299,18 @@ can cause the same code to have different meanings depending on whether the
 overload declaration is visible. Overloads of `&&`, `||`, and `,` (comma)
 cannot match the evaluation-order semantics of the built-in operators.
 
-### Access Control
-
-Make data members `private`, unless they are `static const` (and follow the
-[naming convention for constants](#constant-names)</a>). For technical reasons,
-we allow data members of a test fixture class to be `protected` when using
-[Google Test](https://github.com/google/googletest).
-
-
 ### Declaration Order
 
-Group similar declarations together, placing public parts earlier.
+Declarations of class members should be organized as follows.
+Members are declared in the following order:
 
-A class definition should usually start with a `public:` section, followed by
-`protected:`, then `private:`.  Omit sections that would be empty.
+1. Typedefs and friend declarations
+2. Static members
+3. Data members
+4. Constructors, destructors, copy and move constructors and operators
+5. Methods
 
-Within each section, generally prefer grouping similar kinds of declarations
-together, and generally prefer the following order: types (including `typedef`,
-`using`, and nested structs and classes), constants, factory functions,
-constructors, assignment operators, destructor, all other methods, data
-members.
-
-Do not put large method definitions inline in the class definition. Usually,
-only trivial or performance-critical, and very short, methods may be defined
-inline. See [Inline Functions](#inline-functions) for more details.
+`public`, `private`, and `protected` sections may come in any order. Alternation between sections should be minimized as much as possible.
 
 ## Functions
 
