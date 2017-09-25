@@ -88,31 +88,30 @@ Use the following order for readability and to avoid hidden dependencies:
 5. other libraries' headers
 6. your project's headers
 
-For example, in src/context/context.h:
+For example, in `src/smt/smt_engine_check_proof.cpp`:
 
 ```
-#include "cvc4_private.h"
-
-#ifndef __CVC4__CONTEXT__CONTEXT_H
-#define __CVC4__CONTEXT__CONTEXT_H 
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
+#include <string>
 
-#include <iostream>
+#include "base/configuration_private.h"
 ...
-#include <vector>
+#include "util/statistics_registry.h"
 
-#include "base/cvc4_assert.h"
-#include "base/output.h"
-#include "context_mm.h"
-
+...
 namespace CVC4 {
-  ...
-
+...
+} /* CVC4 namespace */
 ```
 
-Within each section the includes should be ordered alphabetically. Note that older code might not conform to this rule and should be fixed when convenient.
+Within each section the includes should be ordered *alphabetically*. Note that older code might not conform to this rule and should be fixed when convenient.
 
 You should include all the headers that define the symbols you rely upon,
 except in the unusual case of forward declaration.
