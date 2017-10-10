@@ -48,11 +48,10 @@ For test classes. Unit test classes (under `test/unit/`) are implemented as head
 
 ### Forward Declarations
 
-Prefer forward-declaration of classes instead of #include'ing their header
-wherever this is possible.
+Avoid using forward declarations where possible.
+Justify the use of forward declarations, e.g., significantly faster
+compile time, cyclic dependencies.
 
-Avoid using forward declarations for functions and function templates.
-Prefer #include'ing their header file instead.
 
 ### Inline Functions
 
