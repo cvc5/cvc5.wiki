@@ -18,7 +18,7 @@ CHECKSAT;
 %if result is sat, then
 COUNTERMODEL;
 ```
-Most examples follow this framework, with some slight variations that should be obvious to use. For more information on these commands, see [Commands](#Commands).
+Most examples follow this framework, with some slight variations that should be obvious to use. For more information on these commands, see [Commands](#commands).
 
 # Type System
 CVC4's type system includes a set of built-in types which can be expanded with additional user-defined types.
@@ -34,7 +34,7 @@ Function types are the only higher-order types. More precisely, they are just se
 CVC4's basic types are divided into the following types.
 
 ### The BOOLEAN Type
-The BOOLEAN type is interpreted as the two-element set of Boolean values TRUE; FALSE. The operations allowed on Boolean values are described in [Logical Symbols](#Logical-Symbols).
+The BOOLEAN type is interpreted as the two-element set of Boolean values TRUE; FALSE. The operations allowed on Boolean values are described in [Logical Symbols](#logical-symbols).
 
 **Note:** CVC4's treatment of this type differs from CVC3's where BOOLEAN is used only as the type of formulas, but not as value type. CVC3 follows the two-tiered structure of classical first-order logic which distinguishes between formulas and terms, and allows terms to occur in formulas but not vice versa (with the exception of the IF-THEN-ELSE construct). CVC4 drops the distinction between terms and formulas and defines the latter just as terms of type BOOLEAN. As such, formulas can occur as subterms of possibly non-Boolean terms.
 
@@ -52,7 +52,7 @@ The REAL type is interpreted as the set of real numbers.
 
 Note that these are the (infinite precision) mathematical reals, not the floating point numbers. Support for floating point types is planned for future versions.
 
-Arithmetic operators, defined in [Arithmetic](#Arithmetic), are allowed on the Real type.
+Arithmetic operators, defined in [Arithmetic](#arithmetic), are allowed on the Real type.
 
 Example:
 ```
@@ -97,7 +97,7 @@ The STRING type is interpreted as the set of strings. Literals of type STRING ar
 
 \xNN represents a single ASCII character, where NN consists of exactly two digits in the hexadecimal encoding of the character.
 
-The operators allowed on strings are described in [Strings](#Strings).
+The operators allowed on strings are described in [Strings](#strings).
 
 Example:
 ```
@@ -109,7 +109,7 @@ CHECKSAT s2 /= s1; %s2 = ""
 ### The BITVECTOR Types
 For every positive integer n, the type BITVECTOR(n) is interpreted as the set of all bit vectors of size n. A bitvector literal of type BITVECTOR(n) is represented as 0binX where X represents n binary bits of the bitvector. For example, 0bin0010 represents 2 in type BITVECTOR(n) where n = 4.
 
-The operations allowed on bitvectors are defined in [Bit Vectors](#Bit-Vectors).
+The operations allowed on bitvectors are defined in [Bit Vectors](#bit-vectors).
 
 Example:
 ```
@@ -352,7 +352,7 @@ For all the other types, CVC4 provides predefined names for the built-in operati
 Finite set types are created by the type constructors SET OF _ whose arguments can be instantiated by any value type. The empty set of type X is represented as {} :: SET OF X; the singleton set containing x of type X is represented as {x} : SET OF X; and, the finite set consisting of elements x1, ..., xn of type X is represented as {x1, ..., xn} : SET OF X.
 
 Two sets are of comparable types if they are of same type, or one's type is a sub-type of the other's.
-The operations allowed on set types are described in [Sets](#Sets).
+The operations allowed on set types are described in [Sets](#sets).
 
 Example:
 ```
@@ -365,7 +365,7 @@ CHECKSAT; %set2 = {FALSE}
 ### Relation Types
 Relation types are created by the mixfix type constructors SET OF [T1, ..., Tn] where n > 0, and T1, ..., Tn are CVC4 types. Literals of the relation type are represented as {(v11, ..., vn1), ..., (v1m, ..., vnm)} where all tuples have the same size (n1 = ... = nm) and m >= 0.
 
-The operations allowed on relation types are defined in [](#Relations).
+The operations allowed on relation types are defined in [](#relations).
 
 Example:
 ```
@@ -491,7 +491,7 @@ f: BOOLEAN = FORALL (x:INT): x <= 0 OR x > c ;
 ```
 A restriction on constants of type BOOLEAN is that their value can only be a closed formula, that is, a formula with no free variables.
 
-A term and its name can be used interchangeably in later expressions. Named terms are often useful for shared subterms (terms used several times in different places) since their use can make the input exponentially more concise. Named terms are processed very efficiently by CVC4. It is much more efficient to associate a complex term with a name directly rather than to declare a constant and later assert that it is equal to the same term. This point is explained in more detail later in section [Commands](#Commands).
+A term and its name can be used interchangeably in later expressions. Named terms are often useful for shared subterms (terms used several times in different places) since their use can make the input exponentially more concise. Named terms are processed very efficiently by CVC4. It is much more efficient to associate a complex term with a name directly rather than to declare a constant and later assert that it is equal to the same term. This point is explained in more detail later in section [Commands](#commands).
 
 More generally, in CVC4 one can associate a term to function symbols of any arity. For non-constant and non-proposition function symbols this is done with a declaration of the form:
 
@@ -621,7 +621,7 @@ ASSERT EXISTS (y: A):
            PATTERN (r(x, y), p(y)):
            r(x, y) => q(x) ;
 ```
-Patterns have no logical meaning: adding them to a formula does not change its semantics. Their purpose is purely operational, as explained in the [Instantiation Patterns](#Instantiation Patterns) section.
+Patterns have no logical meaning: adding them to a formula does not change its semantics. Their purpose is purely operational, as explained in the [Instantiation Patterns](#instantiation-patterns) section.
 
 In addition to these constructs, CVC4 also has a general mixfix conditional operator of the form
 
