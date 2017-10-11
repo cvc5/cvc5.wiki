@@ -629,7 +629,7 @@ In addition to these constructs, CVC4 also has a general mixfix conditional oper
 <img src="http://cvc4.cs.stanford.edu/w/images/math/1/d/6/1d68d452aabc942265c173e57f6096fa.png"/>
 </p>
 
-with ![](http://chart.apis.google.com/chart?cht=tx&chl=n \geq 0) where ![](http://chart.apis.google.com/chart?cht=tx&chl=b), ![](http://chart.apis.google.com/chart?cht=tx&chl=b_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=b_n) are terms of type BOOLEAN and ![](http://chart.apis.google.com/chart?cht=tx&chl=t), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_n), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_{n+1}) are terms of the same first-order type T:
+with ![](http://chart.apis.google.com/chart?cht=tx&chl=n\geq0) where ![](http://chart.apis.google.com/chart?cht=tx&chl=b), ![](http://chart.apis.google.com/chart?cht=tx&chl=b_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=b_n) are terms of type BOOLEAN and ![](http://chart.apis.google.com/chart?cht=tx&chl=t), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_n), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_{n+1}) are terms of the same first-order type T:
 
 ```
 % Conditional term
