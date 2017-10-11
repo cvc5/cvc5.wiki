@@ -213,12 +213,18 @@ Note that record types are non-recursive. For instance, it is not possible to de
 Inductive data types in CVC4 are similar to inductive data types of functional programming languages. They can be parametric or not.
 
 #### Non-Parametric Data Types
+
 Non-parametric data types are created by declarations of the form
-<center>
-![Parametric Datatype](http://cvc4.cs.stanford.edu/w/images/math/0/1/b/01b6e7206b20d1a2deb79b6b68869838.png)
-</center>
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/0/1/b/01b6e7206b20d1a2deb79b6b68869838.png" alt="Non-Parametric Datatype"/>
+</p>
+
 where each ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) is a type name and each ![](http://chart.apis.google.com/chart?cht=tx&chl=C_{i,j}) is either a constant symbol or an expression of the form
-<center> ![](http://cvc4.cs.stanford.edu/w/images/math/6/2/d/62ddac0c120fae7dd1cc5bdd63afcb18.png) </center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/6/2/d/62ddac0c120fae7dd1cc5bdd63afcb18.png"/>
+</p>
+
 where ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_k) are any first-order types, including any ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i). Such declarations define the data types ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=A_n). For each data type ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i), they introduce:
 * constructors symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=cons) of type (![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_k)) ![](http://chart.apis.google.com/chart?cht=tx&chl=\rightarrow) ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i), <br />
 * selector symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=sel_j) of type ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) ![](http://chart.apis.google.com/chart?cht=tx&chl=\rightarrow) ![](http://chart.apis.google.com/chart?cht=tx&chl=T_j), and <br />
@@ -276,9 +282,17 @@ An inductive data type is interpreted as a term algebra constructed by the const
 
 #### Parametric Data Types
 Parametric data types are infinite families of (non-parametric) data types with each family parametrized by one or more type variables. They are created by declarations of the form:
-<center>![](http://cvc4.cs.stanford.edu/w/images/math/9/c/6/9c68f4a5f51af78749ecfcaa2a084b37.png)</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/9/c/6/9c68f4a5f51af78749ecfcaa2a084b37.png" alt="Parametric Datatype"/>
+</p>
+
 where each ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) is a type parametrized by the type variables ![](http://chart.apis.google.com/chart?cht=tx&chl=X_{i,1}), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=X_{i,p_i}) and each ![](http://chart.apis.google.com/chart?cht=tx&chl=C_{i,j}) is either a constant symbol or an expression of the form:
-<center>![](http://cvc4.cs.stanford.edu/w/images/math/6/2/d/62ddac0c120fae7dd1cc5bdd63afcb18.png)</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/6/2/d/62ddac0c120fae7dd1cc5bdd63afcb18.png"/>
+</p>
+
 where ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_k) are any first-order types, possibly parametrized by ![](http://chart.apis.google.com/chart?cht=tx&chl=X_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=X_p), including any ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i).
 
 Example:
@@ -480,7 +494,10 @@ A restriction on constants of type BOOLEAN is that their value can only be a clo
 A term and its name can be used interchangeably in later expressions. Named terms are often useful for shared subterms (terms used several times in different places) since their use can make the input exponentially more concise. Named terms are processed very efficiently by CVC4. It is much more efficient to associate a complex term with a name directly rather than to declare a constant and later assert that it is equal to the same term. This point is explained in more detail later in section [Commands](#Commands).
 
 More generally, in CVC4 one can associate a term to function symbols of any arity. For non-constant and non-proposition function symbols this is done with a declaration of the form:
-<center>![](http://cvc4.cs.stanford.edu/w/images/math/d/8/2/d8228fd54d71f979f7ad8d31d00e041a.png)</center>
+
+<p align="center"><img src="http://cvc4.cs.stanford.edu/w/images/math/d/8/2/d8228fd54d71f979f7ad8d31d00e041a.png"/>
+</p>
+
 where ![](http://chart.apis.google.com/chart?cht=tx&chl=t) is any term of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T) with free variables in {![](http://chart.apis.google.com/chart?cht=tx&chl=x_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=x_n)}. The lambda binder has the usual semantics and conforms to the usual lexical scoping rules: within the term ![](http://chart.apis.google.com/chart?cht=tx&chl=t) the declaration of the symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=x_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=x_n) as local variables of respective type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) hides any previous declarations of those symbols that are in scope.
 
 As a general shorthand, when k consecutive types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_i), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_{i+k-1}) in the lambda expression ![](http://cvc4.cs.stanford.edu/w/images/math/c/b/c/cbcf76667c57ec980df8ec802d05be66.png) are identical, the syntax ![](http://cvc4.cs.stanford.edu/w/images/math/e/3/9/e395491be22b2706a7fcb89863f7e549.png) can also be used.
@@ -503,11 +520,22 @@ Note that lambda definitions are not recursive: the symbol being defined cannot 
 
 ##Local Symbol Definitions
 Constant and function symbols can also be declared locally anywhere within a term by means of a let binder. This is done with a declaration of the form:
-<center>![](http://cvc4.cs.stanford.edu/w/images/math/1/b/6/1b6e23bb62a270d6eccded67dc9ecf68.png)</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/1/b/6/1b6e23bb62a270d6eccded67dc9ecf68.png"/>
+</p>
+
 where t is a term with no free variables, possibly a lambda term. Let binders can be nested arbitrarily and follow the usual lexical scoping rules. The following general form:
-<center>![](http://cvc4.cs.stanford.edu/w/images/math/5/8/4/5846f997c3171be1622f9934db5d33e5.png)</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/5/8/4/5846f997c3171be1622f9934db5d33e5.png"/>
+</p>
+
 can used as a shorthand for
-<center>![](http://cvc4.cs.stanford.edu/w/images/math/7/8/b/78bc35f78faac90ca1164496d5efb0f2.png)</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/7/8/b/78bc35f78faac90ca1164496d5efb0f2.png"/>
+</p>
 
 Example:
 ```
@@ -559,13 +587,17 @@ f: BOOLEAN =  i = j AND FORALL (i,j: A): i = j OR i /= j;
 
 Optionally, it is also possible to specify instantiation patterns for quantified variables. The general syntax for a quantified formula ![](http://chart.apis.google.com/chart?cht=tx&chl=\psi)
  with patterns is
-<center>
-![](http://cvc4.cs.stanford.edu/w/images/math/5/9/9/599ed95894605c74eaf8449e8e9900ec.png)
-</center>
-where ![](http://chart.apis.google.com/chart?cht=tx&chl=n \geq 0), Q is either FORALL or EXISTS, ![](http://chart.apis.google.com/chart?cht=tx&chl=\varphi) is a term of type BOOLEAN, and each of the ![](http://chart.apis.google.com/chart?cht=tx&chl=p_i's), a pattern for the quantifier ![](http://cvc4.cs.stanford.edu/w/images/math/5/8/9/589f0328ae1effc4eed39f0b469eb6ce.png), has the form
-<center>
-![](http://cvc4.cs.stanford.edu/w/images/math/e/3/8/e3851a0a54ab71f7b27aef82b5373502.png)
-</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/5/9/9/599ed95894605c74eaf8449e8e9900ec.png"/>
+</p>
+
+where ![](http://chart.apis.google.com/chart?cht=tx&chl=n\geq0), Q is either FORALL or EXISTS, ![](http://chart.apis.google.com/chart?cht=tx&chl=\varphi) is a term of type BOOLEAN, and each of the ![](http://chart.apis.google.com/chart?cht=tx&chl=p_i's), a pattern for the quantifier ![](http://cvc4.cs.stanford.edu/w/images/math/5/8/9/589f0328ae1effc4eed39f0b469eb6ce.png), has the form
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/e/3/8/e3851a0a54ab71f7b27aef82b5373502.png"/>
+</p>
+
 where m > 0 and ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_m) are arbitrary binder-free terms (no lets, no quantifiers). Those terms can contain (free) variables, typically, but not exclusively, drawn from ![](http://chart.apis.google.com/chart?cht=tx&chl=x_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=x_k). (Additional variables can occur if ![](http://chart.apis.google.com/chart?cht=tx&chl=\psi) occurs in a bigger formula binding those variables.)
 
 Example:
@@ -592,9 +624,11 @@ ASSERT EXISTS (y: A):
 Patterns have no logical meaning: adding them to a formula does not change its semantics. Their purpose is purely operational, as explained in the [Instantiation Patterns](#Instantiation Patterns) section.
 
 In addition to these constructs, CVC4 also has a general mixfix conditional operator of the form
-<center>
-![](http://cvc4.cs.stanford.edu/w/images/math/1/d/6/1d68d452aabc942265c173e57f6096fa.png)
-</center>
+
+<p align="center">
+<img src="http://cvc4.cs.stanford.edu/w/images/math/1/d/6/1d68d452aabc942265c173e57f6096fa.png"/>
+</p>
+
 with ![](http://chart.apis.google.com/chart?cht=tx&chl=n \geq 0) where ![](http://chart.apis.google.com/chart?cht=tx&chl=b), ![](http://chart.apis.google.com/chart?cht=tx&chl=b_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=b_n) are terms of type BOOLEAN and ![](http://chart.apis.google.com/chart?cht=tx&chl=t), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_n), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_{n+1}) are terms of the same first-order type T:
 
 ```
@@ -864,7 +898,11 @@ This theory has no built-in symbols (other than the logical ones). Its types con
 
 ## Arrays
 The theory of arrays is a parametric theory of (total) unary maps. It comes equipped with mixfix polymorphic selection and update operators, respectively
-<center> _[_] and _ WITH [_] := _ . <\center>
+
+<p align="center">
+_[_] and _ WITH [_] := _ .
+<\p>
+
 The semantics of these operators is the expected one: for all first-order types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) and ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), if a is of type ARRAY ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) OF ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), i is of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), and v is of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2),
 * a[i] denotes the value that a associates to index i,
 * a WITH [i] := v denotes a map that associates v to index i and is otherwise identical to a.
@@ -896,11 +934,13 @@ No built-in operators other than equality and disequality are provided for this 
 
 ## Tuples and Records
 Semantically both records and tuples can be seen as special instances of inductive data types. CVC4 implements them internally indeed as data types. In essence, a record type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] is encoded as a data type of the form
-<center>
+
+<p align="center">
 DATATYPE
   Record = rec(![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n))
 END;
-</center>
+</p>
+
 Tuples of length n are in turn special cases of records whose field names are the numerals from 0 to n-1.
 Externally, tuples and records have their own syntax for constructor and selector operators.
 * Records of type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] have the associated record constructor (# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) := _, ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) := _ #) whose arguments must be terms of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n), respectively.
@@ -920,13 +960,17 @@ first_elem: REAL = y.0;
 third_elem: REAL = y.2;
 ```
 Differently from data types, records and tuples are also provided with built-in update operators similar in syntax and semantics to the update operator for arrays. More precisely, for each record type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] and each i=0, ..., n, CVC4 provides the operator
-<center>
+
+<p align="center">
 _ WITH .![](http://chart.apis.google.com/chart?cht=tx&chl=l_i) := _
-<\center>
+<\p>
+
 The operator maps a record r of that type and a value v of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_i) to the record that stores v in field ![](http://chart.apis.google.com/chart?cht=tx&chl=l_i) and is otherwise identical to r. Analogously, for each tuple type [![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n)] and each i = 0, ..., n, CVC4 provides the operator
-<center>
+
+<p align="center">
 _ WITH .![](http://chart.apis.google.com/chart?cht=tx&chl=i) := _
-<\center>
+<\p>
+
 with similar semantics.
 ```
 % Record updates
