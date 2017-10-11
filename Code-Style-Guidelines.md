@@ -1,9 +1,9 @@
 This Style Guide is based on the [Google C++ Style
 Guide](https://google.github.io/styleguide/cppguide.html).
 
-### Header Files
+# Header Files
 
-#### Self-Contained Headers
+## Self-Contained Headers
 
 All header files should be self-contained. A header should have [header
 guards](#the-define-guard) and include all other headers it needs.
@@ -18,7 +18,7 @@ be defined in the one and only .cpp file that instantiates the template.
 
 Do not use the `using namespace` directive in header files.
 
-#### The #define Guard
+## The #define Guard
 
 All header files should have #define guards to prevent multiple inclusion. The
 format of the symbol name should be
@@ -44,14 +44,14 @@ namespace bv {
 
 For test classes. Unit test classes (under `test/unit/`) are implemented as header files and do not need to be in a namespace, nor guarded by a preprocessor macro. The idea is to keep them as simple and clean as possible, so the tests can be easily read. They are special-purpose and compiled and linked individually, so they don't need these protections.
 
-#### Forward Declarations
+## Forward Declarations
 
 Avoid using forward declarations where possible.
 Justify the use of forward declarations, e.g., significantly faster
 compile time, cyclic dependencies.
 
 
-#### Inline Functions
+## Inline Functions
 
 All functions defined in a header file that are not template functions
 should be functions that are likely to
@@ -63,7 +63,7 @@ As a basic rule, do not define functions in the header if they have more than
 5 lines or contain loop or switch statements.
 For every function that violates that rule, add a justification as a comment.
 
-#### Names and Order of Includes
+## Names and Order of Includes
 
 Header files in CVC4 are to be declared as either private or public:
 ```
@@ -115,9 +115,9 @@ except in the unusual case of forward declaration.
 However, any includes present in the related header do not need to be included again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
 
 
-### Scoping
+# Scoping
 
-#### Namespaces
+## Namespaces
 
 
 Everything in CVC4 should reside in the CVC4 namespace or a sub-namespace.      
@@ -132,11 +132,11 @@ core functionality classes, and utility classes from `src/util/`.
 
 Terminate namespaces with comments as shown in the [header guards example](#the-define-guard).
 
-#### Unnamed Namespaces and Static Variables
+## Unnamed Namespaces and Static Variables
 
 When definitions in a .cpp file do not need to be referenced outside that file, place them in an unnamed namespace or declare them static. Do not use either of these constructs in .h files.
 
-#### Nonmember, Static Member, and Global Functions
+## Nonmember, Static Member, and Global Functions
 
 Prefer grouping functions with a namespace instead of using a class as if it were a namespace. Static methods of a class should generally be closely related to instances of the class or the class's static data.
 
@@ -165,7 +165,7 @@ class FooBar {
 
 If you define a nonmember function and it is only needed in its .cpp file, use internal linkage to limit its scope.
 
-#### Local Variables
+## Local Variables
 
 Place a function's variables in the narrowest scope possible, and initialize variables in the declaration. Declare variables as close to the first use as possible. Initialization should be used instead of declaration and assignment, e.g.:
 
@@ -207,18 +207,18 @@ for (int i = 0; i < 1000000; ++i) {
 }
 ```
 
-#### Static and Global Variables
+## Static and Global Variables
 
 Variables of class type with [static storage](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) should only be used sparely and their usage should be well justified. They cause hard-to-find bugs due to indeterminate order of construction and destruction.
 The order in which class constructors and initializers for static variables are called is only partially specified in C++ and can even change from build to build, which can cause bugs that are difficult to find.
 
 Likewise, global and static variables are destroyed when the program terminates, regardless of whether the termination is by returning from main() or by calling exit(). The order in which destructors are called is defined to be the reverse of the order in which the constructors were called. Since constructor order is indeterminate, so is destructor order.
 
-### Classes
+# Classes
 
 This section lists the main dos and don'ts you should follow when writing a class.
 
-#### Naming
+## Naming
 
 Classes, and type names in general, are in CamelCase. There are exceptions to this rule, however, where lower case names with embedded underscores are acceptable:
 
@@ -236,13 +236,13 @@ Classes, and type names in general, are in CamelCase. There are exceptions to th
 
 Note that acronyms (SMT, CVC4) inside type names should generally be lowercase after the first letter, such as in `CVC4::SmtEngine`. This is preferred to SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
 
-#### Constructors
+## Constructors
 
 Do not call virtual methods in constructors because these calls will not get dispatched to the subclass implementations.
 
 Avoid initialization that can fail if you can't signal an error.
 
-#### Implicit Conversions
+## Implicit Conversions
 
 Implicit conversions allow an object of one type (called the *source type*) to
 be used where a different type (called the *destination type*) is expected,
@@ -252,7 +252,7 @@ parameter.
 Use implicit conversion operators sparely and only in well justified cases.
 Prefer using the explicit keyword for conversion operators.
 
-#### Copyable and Movable Types
+## Copyable and Movable Types
 
 Support copying and/or moving if these operations are clear and meaningful for
 your type. Otherwise, disable the implicitly generated special functions that
@@ -263,12 +263,12 @@ a user-defined copy assignment operator, a user-defined move constructor,
 or a user-defined move assignment operator, you should implement all of
 them ([Rule of Five](http://en.cppreference.com/w/cpp/language/rule_of_three)).
 
-#### Structs vs. Classes
+## Structs vs. Classes
 
 Use a `struct` only for passive objects that carry data; everything else is a
 `class`.
 
-#### Inheritance
+## Inheritance
 
 Composition is often more appropriate than inheritance.  When using
 inheritance, make it `public`. If you want to do private inheritance, you
@@ -287,7 +287,7 @@ this helps catch common errors. The specifiers serve as documentation; if no
 specifier is present, the reader has to check all ancestors of the class in
 question to determine if the function or destructor is virtual or not.
 
-#### Operator Overloading
+## Operator Overloading
 
 Overload operators judiciously. Define overloaded operators only if their meaning is obvious, unsurprising, and
 consistent with the corresponding built-in operators. Only overload built-in operators.
@@ -297,7 +297,7 @@ can cause the same code to have different meanings depending on whether the
 overload declaration is visible. Overloads of `&&`, `||`, and `,` (comma)
 cannot match the evaluation-order semantics of the built-in operators.
 
-#### Declaration Order
+## Declaration Order
 
 Declarations of class members should be organized as follows.
 Members are declared in the following order:
@@ -315,9 +315,9 @@ Omit sections that would be empty.
 Do not alternate between sections.
 
 
-### Functions
+# Functions
 
-#### Parameter Ordering
+## Parameter Ordering
 
 When defining a function, parameter order is: inputs, then outputs.
 
@@ -334,7 +334,7 @@ This is not a hard-and-fast rule. Parameters that are both input and output
 related functions may require you to bend the rule.
 
 
-#### Write Short Functions
+## Write Short Functions
 
 Prefer small and focused functions.
 
@@ -354,7 +354,7 @@ use a piece of it in several different contexts, consider breaking up the
 function into smaller and more manageable pieces.
 
 
-### Reference Arguments
+# Reference Arguments
 
 All parameters passed by reference must be labeled `const`.
 
@@ -401,7 +401,7 @@ so for a concrete reason; otherwise it will likely confuse readers by making
 them look for an explanation that doesn't exist.
 
 
-### Function Overloading
+# Function Overloading
 
 Use overloaded functions (including constructors) only if a reader looking at a
 call site can get a good idea of what is happening without having to first
@@ -442,7 +442,7 @@ number of arguments of the same type, consider making it take a `std::vector`
 so that the user can use an initializer list to specify the arguments.
 
 
-### Default Arguments
+# Default Arguments
 
 Default arguments are allowed on non-virtual functions when the default is
 guaranteed to always have the same value. Follow the same restrictions as for
@@ -485,7 +485,7 @@ function declarations enough to overcome the downsides above, so they are
 allowed. When in doubt, use overloads.
 
 
-### Trailing Return Type Syntax
+# Trailing Return Type Syntax
 
 Use trailing return types only where using the ordinary syntax (leading return
 types) is impractical or much less readable.
@@ -552,11 +552,11 @@ issue in fairly complicated template code, which is
 [discouraged in most cases](#template-metaprogramming).
 
 
-### Google-Specific Magic
+# Google-Specific Magic
 
 There are various tricks and utilities that we use to make C++ code more robust, and various ways we use C++ that may differ from what you see elsewhere.
 
-#### Ownership and Smart Pointers
+## Ownership and Smart Pointers
 
 Prefer to have single, fixed owners for dynamically allocated objects. Prefer to transfer ownership with smart pointers.
 
@@ -617,7 +617,7 @@ Do not design your code to use shared ownership without a very good reason. One 
 
 Never use std::auto_ptr. Instead, use std::unique_ptr.
 
-#### cpplint
+## cpplint
 
 Use cpplint.py to detect style errors.
 
@@ -627,9 +627,9 @@ Some projects have instructions on how to run cpplint.py from their project tool
 
 
 
-### Other C++ Features
+# Other C++ Features
 
-#### Rvalue References
+## Rvalue References
 
 Use rvalue references only to define move constructors and move assignment
 operators, or for perfect forwarding.
@@ -675,7 +675,7 @@ Types](#copyable-movable-types)) and, in conjunction with
 perfect forwarding.  You may use `std::move` to express moving a value from one
 object to another rather than copying it.
 
-#### Friends
+## Friends
 
 We allow use of `friend` classes and functions, within reason.
 
@@ -691,7 +691,7 @@ some cases this is better than making a member public when you want to give
 only one other class access to it. However, most classes should interact with
 other classes solely through their public members.
 
-#### Exceptions
+## Exceptions
 
 We do not use C++ exceptions.
 
@@ -766,7 +766,7 @@ such as `noexcept`, `std::exception_ptr`, and `std::nested_exception`.
 There is an [exception](#windows-code) to this rule (no pun intended) for
 Windows code.
 
-#### Run-Time Type Information (RTTI)
+## Run-Time Type Information (RTTI)
 
 Avoid using Run Time Type Information (RTTI).
 
@@ -850,7 +850,7 @@ Do not hand-implement an RTTI-like workaround. The arguments against RTTI apply
 just as much to workarounds like class hierarchies with type tags. Moreover,
 workarounds disguise your true intent.
 
-#### Casting
+## Casting
 
 Use C++-style casts like `static_cast<float>(double_value)`, or brace
 initialization for conversion of arithmetic types like `int64 y = int64{1} <<
@@ -896,7 +896,7 @@ conversion is necessary.
 See the [RTTI section](#Run-Time_Type_Information__RTTI_) for guidance on the
 use of `dynamic_cast`.
 
-#### Streams
+## Streams
 
 Use streams where appropriate, and stick to "simple" usages.
 
@@ -971,7 +971,7 @@ of that value. Avoid exposing implementation details in the output of `<<`; if
 you need to print object internals for debugging, use named functions instead
 (a method named `DebugString()` is the most common convention).
 
-#### Preincrement and Predecrement
+## Preincrement and Predecrement
 
 Use prefix form (`++i`) of the increment and decrement operators with iterators
 and other template objects.
@@ -1003,7 +1003,7 @@ English.
 For simple scalar (non-object) values there is no reason to prefer one form and
 we allow either. For iterators and other template types, use pre-increment.
 
-#### Use of const
+## Use of const
 
 Use `const` whenever it makes sense. With C++11, `constexpr` is a better choice
 for some uses of const.
@@ -1052,7 +1052,7 @@ do so:
 The `mutable` keyword is allowed but is unsafe when used with threads, so
 thread safety should be carefully considered first.
 
-##### Where to put the const
+### Where to put the const
 
 Some people favor the form `int const *foo` to `const int* foo`. They argue
 that this is more readable because it's more consistent: it keeps the rule that
@@ -1066,7 +1066,7 @@ putting the "adjective" (`const`) before the "noun" (`int`).
 That said, while we encourage putting `const` first, we do not require it. But
 be consistent with the code around you!
 
-#### Use of constexpr
+## Use of constexpr
 
 In C++11, use `constexpr` to define true constants or to ensure constant
 initialization.
@@ -1099,7 +1099,7 @@ functions that support their definitions. Avoid complexifying function
 definitions to enable their use with `constexpr`. Do not use `constexpr` to
 force inlining.
 
-#### Integer Types
+## Integer Types
 
 Of the built-in C++ integer types, the only one used is `int`. If a program
 needs a variable of a different size, use a precise-width integer type from
@@ -1150,7 +1150,7 @@ larger type rather than a smaller type.
 Use care when converting integer types. Integer conversions and promotions can
 cause non-intuitive behavior.
 
-##### On Unsigned Integers
+### On Unsigned Integers
 
 Some people, including some textbook authors, recommend using unsigned types to
 represent numbers that are never negative. This is intended as a form of
@@ -1169,7 +1169,7 @@ types to behave differently than one might expect.
 So, document that a variable is non-negative using assertions. Don't use an
 unsigned type.
 
-#### 64-bit Portability
+## 64-bit Portability
 
 Code should be 64-bit and 32-bit friendly. Bear in mind problems of printing,
 comparisons, and structure alignment.
@@ -1235,7 +1235,7 @@ comparisons, and structure alignment.
   uint64_t my_mask = 3ULL << 48;
   ```
 
-#### Preprocessor Macros
+## Preprocessor Macros
 
 Avoid defining macros, especially in headers; prefer inline functions, enums,
 and `const` variables.  Name macros with a project-specific prefix. Do not use
@@ -1297,7 +1297,7 @@ discouraged. If you do export a macro from a header, it must have a globally
 unique name. To achieve this, it must be named with a prefix consisting of your
 project's namespace name (but upper case).
 
-#### 0 and nullptr/NULL
+## 0 and nullptr/NULL
 
 Use `0` for integers, `0.0` for reals, `nullptr` (or `NULL`) for pointers, and
 `'\0'` for chars.
@@ -1314,7 +1314,7 @@ to `sizeof(0)`.
 Use `'\0'` for chars. This is the correct type and also makes code more
 readable.
 
-#### sizeof
+## sizeof
 
 Prefer `sizeof(<var>varname</var>)` to `sizeof(<var>type</var>)`.
 
@@ -1335,7 +1335,7 @@ if (raw_size < sizeof(int)) {
 }
 ```
 
-#### auto
+## auto
 
 Use `auto` to avoid type names that are noisy, obvious, or unimportant - cases
 where the type doesn't aid in clarity for the reader. Continue to use manifest
@@ -1404,7 +1404,7 @@ Specific cases where `auto` is allowed or encouraged:
   }
   ```
 
-#### Braced Initializer List
+## Braced Initializer List
 
 You may use braced initializer lists.
 
@@ -1493,7 +1493,7 @@ auto d = double{1.23};  // Good -- d is a double, not a std::initializer_list.
 See [Braced Initializer List Format](#braced-initializer-list-format) for
 formatting.
 
-#### Lambda expressions
+## Lambda expressions
 
 Use lambda expressions where appropriate. Prefer explicit captures
 when the lambda will escape the current scope.
@@ -1608,7 +1608,7 @@ wrapper `std::function`.
 - Specify the return type of the lambda explicitly if that will make it more
   obvious to readers, as with [`auto`](#auto).
 
-#### Template metaprogramming
+## Template metaprogramming
 
 Avoid complicated template programming.
 
@@ -1672,7 +1672,7 @@ mistakes.  The error messages are part of your user interface, and your code
 should be tweaked as necessary so that the error messages are understandable
 and actionable from a user point of view.
 
-#### Boost
+## Boost
 
 Use only approved libraries from the Boost library collection.
 
@@ -1749,7 +1749,7 @@ they've been superseded by standard libraries in C++11:
   href="http://en.cppreference.com/w/cpp/memory/unique_ptr">
   `std::unique_ptr`</a> instead.
 
-#### std::hash
+## std::hash
 
 Do not define specializations of `std::hash`.
 
@@ -1815,7 +1815,7 @@ can use; otherwise work with them to provide one, or roll your own.
 We are planning to provide a hash function that can work with any type, using a
 new customization mechanism that doesn't have the drawbacks of `std::hash`.
 
-#### C++11
+## C++11
 
 Use libraries and language extensions from C++11 when appropriate.  Consider
 portability to other environments before using C++11 features in your project.
@@ -1860,7 +1860,7 @@ be used:
 - Ref-qualifiers on member functions, such as `void X::Foo() &` or `void
   X::Foo() &&`, because of concerns that they're an overly obscure feature.
 
-#### Nonstandard Extensions
+## Nonstandard Extensions
 
 Nonstandard extensions to C++ may not be used unless otherwise specified.
 
@@ -1897,7 +1897,7 @@ Do not use nonstandard extensions. You may use portability wrappers that are
 implemented using nonstandard extensions, so long as those wrappers are
 provided by a designated project-wide portability header.
 
-#### Aliases
+## Aliases
 
 Public aliases are for the benefit of an API's user, and should be clearly
 documented.
@@ -1987,7 +1987,7 @@ sections of classes, explicitly marked internal namespaces, and in .cpp files:
 using std::unordered_set;
 ```
 
-### Naming
+# Naming
 
 The most important consistency rules are those that govern naming. The style of
 a name immediately informs us what sort of thing the named entity is: a type, a
@@ -1999,7 +1999,7 @@ Naming rules are pretty arbitrary, but we feel that consistency is more
 important than individual preferences in this area, so regardless of whether
 you find them sensible or not, the rules are the rules.
 
-#### General Naming Rules
+## General Naming Rules
 
 Names should be descriptive; avoid abbreviation.
 
@@ -2030,7 +2030,7 @@ template parameters should follow the rules for [type names][#type-names], and
 non-type template parameters should follow the rules for
 [variable names](#variable-names).
 
-#### File Names
+## File Names
 
 Filenames should be all lowercase and can include underscores (_) or dashes
 (-). Follow the convention that your project uses. If there is no consistent
@@ -2056,7 +2056,7 @@ files called, e.g., foo_bar.h and foo_bar.cpp, defining a class called FooBar.
 Inline functions must be in a .h file. If your inline functions are very short,
 they should go directly into your .h file.
 
-#### Type Names
+## Type Names
 
 Type names start with a capital letter and have a capital letter for each new
 word, with no underscores: MyExcitingClass, MyExcitingEnum.
@@ -2082,7 +2082,7 @@ using PropertiesMap = hash_map<UrlTableProperties *, string>;
 enum UrlTableErrors { ...
 ```
 
-#### Variable Names
+## Variable Names
 
 The names of variables (including function parameters) and data members are all
 lowercase, with underscores between words. Data members of classes (but not
@@ -2253,38 +2253,38 @@ then you can follow the existing naming convention scheme.
 - LONGLONG_MAX: a constant, as in INT_MAX
 
 
-### Comments
+# Comments
 
 Though a pain to write, comments are absolutely vital to keeping our code readable. The following rules describe what you should comment and where. But remember: while comments are very important, the best code is self-documenting. Giving sensible names to types and variables is much better than using obscure names that you must then explain through comments.
 
 When writing your comments, write for your audience: the next contributor who will need to understand your code. Be generous — the next one may be you!
 
-#### Comment Style
+## Comment Style
 
 Use either the // or /* */ syntax, as long as you are consistent.
 
 You can use either the // or the /* */ syntax; however, // is much more common. Be consistent with how you comment and what style you use where.
 
-#### File Comments
+## File Comments
 
 Start each file with license boilerplate.
 
 File comments describe the contents of a file. If a file declares, implements, or tests exactly one abstraction that is documented by a comment at the point of declaration, file comments are not required. All other files must have file comments.
 
-##### Legal Notice and Author Line
+### Legal Notice and Author Line
 
 Every file should contain license boilerplate. Choose the appropriate boilerplate for the license used by the project (for example, Apache 2.0, BSD, LGPL, GPL).
 
 If you make significant changes to a file with an author line, consider deleting the author line.
 
-##### File Contents
+### File Contents
 
 If a .h declares multiple abstractions, the file-level comment should broadly describe the contents of the file, and how the abstractions are related. A 1 or 2 sentence file-level comment may be sufficient. The detailed documentation about individual abstractions belongs with those abstractions, not at the file level.
 
 Do not duplicate comments in both the .h and the .cpp. Duplicated comments diverge.
 
 
-#### Class Comments
+## Class Comments
 
 Every non-obvious class declaration should have an accompanying comment that describes what it is for and how it should be used.
 
@@ -2307,11 +2307,11 @@ The class comment is often a good place for a small example code snippet demonst
 
 When sufficiently separated (e.g. .h and .cpp files), comments describing the use of the class should go together with its interface definition; comments about the class operation and implementation should accompany the implementation of the class's methods.
 
-#### Function Comments
+## Function Comments
 
 Declaration comments describe use of the function (when it is non-obvious); comments at the definition of a function describe operation.
 
-##### Function Declarations
+### Function Declarations
 
 Almost every function declaration should have comments immediately preceding it that describe what the function does and how to use it. These comments may be omitted only if the function is simple and obvious (e.g. simple accessors for obvious properties of the class). These comments should be descriptive ("Opens the file") rather than imperative ("Open the file"); the comment describes the function, it does not tell the function what to do. In general, these comments do not describe how the function performs its task. Instead, that should be left to comments in the function definition.
 
@@ -2355,17 +2355,17 @@ When documenting function overrides, focus on the specifics of the override itse
 
 When commenting constructors and destructors, remember that the person reading your code knows what constructors and destructors are for, so comments that just say something like "destroys this object" are not useful. Document what constructors do with their arguments (for example, if they take ownership of pointers), and what cleanup the destructor does. If this is trivial, just skip the comment. It is quite common for destructors not to have a header comment.
 
-##### Function Definitions
+### Function Definitions
 
 If there is anything tricky about how a function does its job, the function definition should have an explanatory comment. For example, in the definition comment you might describe any coding tricks you use, give an overview of the steps you go through, or explain why you chose to implement the function in the way you did rather than using a viable alternative. For instance, you might mention why it must acquire a lock for the first half of the function but why it is not needed for the second half.
 
 Note you should not just repeat the comments given with the function declaration, in the .h file or wherever. It's okay to recapitulate briefly what the function does, but the focus of the comments should be on how it does it.
 
-#### Variable Comments
+## Variable Comments
 
 In general the actual name of the variable should be descriptive enough to give a good idea of what the variable is used for. In certain cases, more comments are required.
 
-##### Class Data Members
+### Class Data Members
 
 The purpose of each class data member (also called an instance variable or member variable) must be clear. If there are any invariants (special values, relationships between members, lifetime requirements) not clearly expressed by the type and name, they must be commented. However, if the type and name suffice (int num_events_;), no comment is needed.
 
@@ -2378,7 +2378,7 @@ private:
  int num_total_entries_;
  ```
 
-##### Global Variables
+### Global Variables
 
 All global variables should have a comment describing what they are, what they are used for, and (if unclear) why it needs to be global. For example:
 
@@ -2387,11 +2387,11 @@ All global variables should have a comment describing what they are, what they a
 const int kNumTestCases = 6;
 ```
 
-#### Implementation Comments
+## Implementation Comments
 
 In your implementation you should have comments in tricky, non-obvious, interesting, or important parts of your code.
 
-##### Explanatory Comments
+### Explanatory Comments
 
 Tricky or complicated code blocks should have comments before them. Example:
 
@@ -2405,7 +2405,7 @@ for (int i = 0; i < result->size(); i++) {
 }
 ```
 
-##### Line Comments
+### Line Comments
 
 Also, lines that are non-obvious should get a comment at the end of the line. These end-of-line comments should be separated from the code by 2 spaces. Example:
 
@@ -2435,7 +2435,7 @@ std::vector<string> list{
 DoSomething(); /* For trailing block comments, one space is fine. */
 ```
 
-##### Function Argument Comments
+### Function Argument Comments
 
 When the meaning of a function argument is nonobvious, consider one of the following remedies:
 
@@ -2462,7 +2462,7 @@ const DecimalNumber product =
     CalculateProduct(values, options, /*completion_callback=*/nullptr);
 ```
 
-#### Don'ts
+## Don'ts
 
 Do not state the obvious. In particular, don't literally describe what code does, unless the behavior is nonobvious to a reader who understands C++ well. Instead, provide higher level comments that describe why the code does what it does, or make the code self describing.
 
@@ -2494,7 +2494,7 @@ if (!IsAlreadyProcessed(element)) {
 }
 ```
 
-#### Punctuation, Spelling and Grammar
+## Punctuation, Spelling and Grammar
 
 Pay attention to punctuation, spelling, and grammar; it is easier to read well-written comments than badly written ones.
 
@@ -2502,7 +2502,7 @@ Comments should be as readable as narrative text, with proper capitalization and
 
 Although it can be frustrating to have a code reviewer point out that you are using a comma when you should be using a semicolon, it is very important that source code maintain a high level of clarity and readability. Proper punctuation, spelling, and grammar help with that goal.
 
-#### TODO Comments
+## TODO Comments
 
 Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect.
 
@@ -2516,7 +2516,7 @@ TODOs should include the string TODO in all caps, followed by the name, e-mail a
 
 If your TODO is of the form "At a future date do something" make sure that you either include a very specific date ("Fix by November 2005") or a very specific event ("Remove this code when all clients can handle XML responses.").
 
-#### Deprecation Comments
+## Deprecation Comments
 
 Mark deprecated interface points with DEPRECATED comments.
 
@@ -2531,13 +2531,13 @@ Marking an interface point DEPRECATED will not magically cause any callsites to 
 New code should not contain calls to deprecated interface points. Use the new interface point instead. If you cannot understand the directions, find the person who created the deprecation and ask them for help using the new interface point.
 
 
-### Formatting
+# Formatting
 
 Coding style and formatting are pretty arbitrary, but a project is much easier to follow if everyone uses the same style. Individuals may not agree with every aspect of the formatting rules, and some of the rules may take some getting used to, but it is important that all project contributors follow the style rules so that they can all read and understand everyone's code easily.
 
 To help you format code correctly, we've created a [settings file for emacs](https://raw.githubusercontent.com/google/styleguide/gh-pages/google-c-style.el).
 
-#### Line Length￼
+## Line Length￼
 
 Each line of text in your code should be at most 80 characters long.
 
@@ -2565,7 +2565,7 @@ Proponents of change argue that a wider line can make code more readable. The 80
  
 * You needn't be concerned about [header guards](#the-define-guard) that exceed the maximum length.
 
-#### Non-ASCII Characters￼
+## Non-ASCII Characters￼
 
 Non-ASCII characters should be rare, and must use UTF-8 formatting.
 
@@ -2577,13 +2577,13 @@ Use the u8 prefix to guarantee that a string literal containing \uXXXX escape se
 
 You shouldn't use the C++11 char16_t and char32_t character types, since they're for non-UTF-8 text. For similar reasons you also shouldn't use wchar_t (unless you're writing code that interacts with the Windows API, which uses wchar_t extensively).
 
-#### Spaces vs. Tabs￼
+## Spaces vs. Tabs￼
 
 Use only spaces, and indent 2 spaces at a time.
 
 We use spaces for indentation. Do not use tabs in your code. You should set your editor to emit spaces when you hit the tab key.
 
-#### Function Declarations and Definitions￼
+## Function Declarations and Definitions￼
 
 Return type on the same line as function name, parameters on the same line if they fit. Wrap parameter lists which do not fit on a single line as you would wrap arguments in a function call.
 
@@ -2674,7 +2674,7 @@ Attributes, and macros that expand to attributes, appear at the very beginning o
 MUST_USE_RESULT bool IsOK();
 ```
 
-#### Lambda Expressions￼
+## Lambda Expressions￼
 
 Format parameters and bodies as for any other function, and capture lists like other comma-separated lists.
 
@@ -2696,7 +2696,7 @@ digits.erase(std::remove_if(digits.begin(), digits.end(), [&blacklist](int i) {
              digits.end());
 ```
 
-#### Function Calls￼
+## Function Calls￼
 
 Either write the call all on a single line, wrap the arguments at the parenthesis, or start the arguments on a new line indented by four spaces and continue at that 4 space indent. In the absence of other considerations, use the minimum number of lines, including placing multiple arguments on each line where appropriate.
 
@@ -2754,7 +2754,7 @@ my_widget.Transform(x1, x2, x3,
                     z1, z2, z3);
 ```
 
-#### Braced Initializer List Format￼
+## Braced Initializer List Format￼
 
 Format a [braced initializer](#braced-initializer-list) list exactly like you would format a function call in its place.
 
@@ -2788,7 +2788,7 @@ MyType m = {  // Here, you could also break before {.
      interiorwrappinglist2}};
 ```
 
-#### Conditionals￼
+## Conditionals￼
 
 Prefer no spaces inside parentheses. The if and else keywords belong on separate lines.
 
@@ -2881,7 +2881,7 @@ if (condition) {
 }
 ```
 
-#### Loops and Switch Statements￼
+## Loops and Switch Statements￼
 
 Switch statements may use braces for blocks. Annotate non-trivial fall-through between cases. Braces are optional for single-statement loops. Empty loop bodies should use empty braces or continue.
 
@@ -2930,7 +2930,7 @@ while (condition) continue;  // Good - continue indicates no logic.
 while (condition);  // Bad - looks like part of do/while loop.
 ```
 
-#### Pointer and Reference Expressions￼
+## Pointer and Reference Expressions￼
 
 No spaces around period or arrow. Pointer operators do not have trailing spaces.
 
@@ -2975,7 +2975,7 @@ const string & str;  // Bad - spaces on both sides of &
 
 You should do this consistently within a single file, so, when modifying an existing file, use the style in that file.
 
-#### Boolean Expressions￼
+## Boolean Expressions￼
 
 When you have a boolean expression that is longer than the [standard line length](#line-length), be consistent in how you break up the lines.
 
@@ -2991,7 +2991,7 @@ if (this_one_thing > this_other_thing &&
 
 Note that when the code wraps in this example, both of the && logical AND operators are at the end of the line. This is more common in Google code, though wrapping all operators at the beginning of the line is also allowed. Feel free to insert extra parentheses judiciously because they can be very helpful in increasing readability when used appropriately. Also note that you should always use the punctuation operators, such as && and ~, rather than the word operators, such as and and compl.
 
-#### Return Values￼
+## Return Values￼
 
 Do not needlessly surround the return expression with parentheses.
 
@@ -3009,7 +3009,7 @@ return (value);                // You wouldn't write var = (value);
 return(result);                // return is not a function!
 ```
 
-#### Variable and Array Initialization￼
+## Variable and Array Initialization￼
 
 Your choice of =, (), or {}.
 
@@ -3038,7 +3038,7 @@ int pi(3.14);  // OK -- pi == 3.
 int pi{3.14};  // Compile error: narrowing conversion.
 ```
 
-#### Preprocessor Directives￼
+## Preprocessor Directives￼
 
 The hash mark that starts a preprocessor directive should always be at the beginning of the line.
 
@@ -3067,7 +3067,7 @@ Even when preprocessor directives are within the body of indented code, the dire
   }
 ```
 
-#### Class Format￼
+## Class Format￼
 
 Sections in public, protected and private order, each indented one space.
 
@@ -3104,7 +3104,7 @@ Things to note:
 * The public section should be first, followed by the protected and finally the private section.
 * See [Declaration Order](#declaration-order) for rules on ordering declarations within each of these sections.
 
-#### Constructor Initializer Lists￼
+## Constructor Initializer Lists￼
 
 Constructor initializer lists can be all on one line or with subsequent lines indented four spaces.
 
@@ -3137,7 +3137,7 @@ MyClass::MyClass(int var)
     : some_var_(var) {}
 ```
 
-#### Namespace Formatting￼
+## Namespace Formatting￼
 
 The contents of namespaces are not indented.
 
@@ -3173,11 +3173,11 @@ namespace foo {
 namespace bar {
 ```
 
-#### Horizontal Whitespace￼
+## Horizontal Whitespace￼
 
 Use of horizontal whitespace depends on location. Never put trailing whitespace at the end of a line.
 
-##### General
+### General
 
 ```
 void f(bool b) {  // Open braces should always have a space before them.
@@ -3200,7 +3200,7 @@ class Foo : public Bar {
 
 Adding trailing whitespace can cause extra work for others editing the same file, when they merge, as can removing existing trailing whitespace. So: Don't introduce trailing whitespace. Remove it if you're already changing that line, or do it in a separate clean-up operation (preferably when no-one else is working on the file).
 
-##### Loops and Conditionals
+### Loops and Conditionals
 
 ```
 if (b) {          // Space after the keyword in conditions and loops.
@@ -3229,7 +3229,7 @@ switch (i) {
   case 2: break;  // Use a space after a colon if there's code after it.
 ```
 
-##### Operators
+### Operators
 
 ```
 // Assignment operators always have spaces around them.
@@ -3249,7 +3249,7 @@ if (x && !y)
   ...
 ```
 
-##### Templates and Casts
+### Templates and Casts
 
 ```
 // No spaces inside the angle brackets (< and >), before
@@ -3261,7 +3261,7 @@ y = static_cast<char*>(x);
 std::vector<char *> x;
 ```
 
-#### Vertical Whitespace￼
+## Vertical Whitespace￼
 
 Minimize use of vertical whitespace.
 
@@ -3275,12 +3275,12 @@ Some rules of thumb to help when blank lines may be useful:
 * Blank lines inside a chain of if-else blocks may well help readability.
 
 
-### Exception to the Rules
+# Exception to the Rules
 
 The coding conventions described above are mandatory. However, like all good
 rules, these sometimes have exceptions, which we discuss here.
 
-#### Existing Non-conformant Code
+## Existing Non-conformant Code
 
 You may diverge from the rules when dealing with code that does not conform to
 this style guide.
@@ -3292,7 +3292,7 @@ doubt about how to do this, ask the original author or the person currently
 responsible for the code. Remember that consistency includes local consistency,
 too.
 
-#### Parting Words
+## Parting Words
 
 Use common sense and BE CONSISTENT.
 
