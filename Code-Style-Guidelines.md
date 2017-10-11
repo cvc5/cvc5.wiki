@@ -67,11 +67,11 @@ For every function that violates that rule, add a justification as a comment.
 
 Header files in CVC4 are to be declared as either private or public:
 ```
-##include "cvc4_private.h"
+#include "cvc4_private.h"
 ```
 or
 ```
-##include "cvc4_public.h"
+#include "cvc4_public.h"
 ```
 
 All header files declared as public are part of the public API of CVC4
@@ -88,19 +88,19 @@ Use the following order for readability and to avoid hidden dependencies:
 For example, in `src/smt/smt_engine_check_proof.cpp`:
 
 ```
-##include <fcntl.h>
-##include <sys/stat.h>
-##include <sys/types.h>
-##include <unistd.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
-##include <cstdlib>
-##include <cstring>
-##include <fstream>
-##include <string>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <string>
 
-##include "base/configuration_private.h"
+#include "base/configuration_private.h"
 ...
-##include "util/statistics_registry.h"
+#include "util/statistics_registry.h"
 
 ...
 namespace CVC4 {
