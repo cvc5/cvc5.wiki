@@ -1,5 +1,3 @@
-# CVC4 Native Input Language
-
 The native input language consists of a sequence of symbol declarations and commands, each followed by a semicolon (;).
 
 Any text after the first occurrence of a percent character and to the end of the current line is a comment:
@@ -7,7 +5,7 @@ Any text after the first occurrence of a percent character and to the end of the
 %%% This is a native language comment
 ```
 
-## How to Use This Document
+# How to Use This Document
 The example code given in this document can be run on CVC4 (found [here](http://cvc4.cs.stanford.edu/downloads/)). To look at models of the systems constrained by the example code, CVC4's produce-models option must be turned on, on start-up. This can be done with the OPTION command.
 
 Once all assertions are made, check the satisfiability using the CHECKSAT command. If the result is sat, to check a model, use the COUNTERMODEL command.
@@ -22,7 +20,7 @@ COUNTERMODEL;
 ```
 Most examples follow this framework, with some slight variations that should be obvious to use. For more information on these commands, see [Commands](#Commands).
 
-## Type System
+# Type System
 CVC4's type system includes a set of built-in types which can be expanded with additional user-defined types.
 The type system consists of first-order types, subtypes of first-order types, and higher-order types, all of which are interpreted as sets. For convenience, we will sometimes identify below the interpretation of a type with the type itself.
 
@@ -32,10 +30,10 @@ First-order types consist of basic types and structured types. The basic types a
 
 Function types are the only higher-order types. More precisely, they are just second-order types since function symbols in CVC4, both built-in and user-defined, can take as argument or return only values of a first-order type.
 
-### Basic Types
+## Basic Types
 CVC4's basic types are divided into the following types.
 
-#### The BOOLEAN Type
+### The BOOLEAN Type
 The BOOLEAN type is interpreted as the two-element set of Boolean values TRUE; FALSE. The operations allowed on Boolean values are described in [Logical Symbols](#Logical-Symbols).
 
 **Note:** CVC4's treatment of this type differs from CVC3's where BOOLEAN is used only as the type of formulas, but not as value type. CVC3 follows the two-tiered structure of classical first-order logic which distinguishes between formulas and terms, and allows terms to occur in formulas but not vice versa (with the exception of the IF-THEN-ELSE construct). CVC4 drops the distinction between terms and formulas and defines the latter just as terms of type BOOLEAN. As such, formulas can occur as subterms of possibly non-Boolean terms.
@@ -49,7 +47,7 @@ ASSERT a AND b => TRUE;
 ASSERT (NOT b) <=> a OR b;
 ```
 
-#### The REAL Type
+### The REAL Type
 The REAL type is interpreted as the set of real numbers.
 
 Note that these are the (infinite precision) mathematical reals, not the floating point numbers. Support for floating point types is planned for future versions.
@@ -78,7 +76,7 @@ ASSERT f(a OR b) > 0.3  OR  p(x);
 ASSERT y = f(FORALL (r: REAL): r < r + 1);
 ```
 
-#### The INT Type
+### The INT Type
 The INT type is interpreted as the set of integer numbers and is considered a subtype of REAL. The latter means, in particular, that it is possible to mix integer and real terms in expressions without the need of an explicit upcasting operator. It also means that the arithmetic and relational operations allowed on REAL values are allowed on INT values, as well.
 
 Note that these are the (infinite precision) mathematical integers, not the finite precision machine integers used in most programming languages. The latter are modeled by bit vector types.
@@ -91,7 +89,7 @@ z : REAL;
 QUERY (2 * x + z <= 3.5) AND (z >= 1);
 ```
 
-#### The STRING Type
+### The STRING Type
 The STRING type is interpreted as the set of strings. Literals of type STRING are represented as characters enclosed in double quotes ( " ). The alphabet consists of the printable US ASCII characters from the 8-bit Extended ASCII character set. Printable characters are the characters between 0x20 and 0x7e. Non-printable characters can be represented by the following escape sequences.
 
 \a, \b, \e, \f, \n, \r, \t, \v represent the corresponding ASCII characters in C++ convention.
@@ -108,7 +106,7 @@ ASSERT s1 = "abc";
 CHECKSAT s2 /= s1; %s2 = ""
 ```
 
-#### The BITVECTOR Types
+### The BITVECTOR Types
 For every positive integer n, the type BITVECTOR(n) is interpreted as the set of all bit vectors of size n. A bitvector literal of type BITVECTOR(n) is represented as 0binX where X represents n binary bits of the bitvector. For example, 0bin0010 represents 2 in type BITVECTOR(n) where n = 4.
 
 The operations allowed on bitvectors are defined in [Bit Vectors](#Bit-Vectors).
@@ -120,7 +118,7 @@ ASSERT bv1 = 0bin0101;
 CHECKSAT bv2 = bv1;
 ```
 
-#### User-defined Basic Types
+### User-defined Basic Types
 Users can define new basic types (often referred to as uninterpreted types in the SMT literature). Each such type is interpreted as a set of unspecified cardinality but disjoint from any other type. A user-defined type is defined with the TYPE annotation. Once defined, it can be used to annotate variables, just like any other type.
 
 User-defined basic types are created by declarations like the following:
@@ -140,10 +138,10 @@ x : A;
 y : TYPE = A;
 ```
 
-### Structured Types
+## Structured Types
 CVC4's structured types are divided into the following families.
 
-#### Array Types
+### Array Types
 Array types are created by the mixfix type constructors ARRAY _ OF _ whose arguments can be instantiated by any value type. Array elements can be accessed using the arrays name followed by square brackets ([ ]) containing the index to be accessed.
 
 Note that the only constraints on the indices of the array are its type. For example, arrays with integer indices can have negative indices. This isn't true in most programming languages.
@@ -170,7 +168,7 @@ ASSERT ar[1] = 17;
 ```
 An array type of the form ARRAY T1 OF T2 is interpreted as the set of all total maps from T1 to T2. The main difference with the function type T1 -> T2 is that arrays, contrary to functions, are first-class objects of the language, that is, values of an array type can be arguments or results of functions.
 
-#### Tuple Types
+### Tuple Types
 Tuple types are created by the mixfix type constructors [ _ ], [ _ , _ ], [ _ , _ , _ ], and so on, whose arguments can be instantiated by any value type.
 
 Example:
@@ -188,7 +186,7 @@ MyTuple: TYPE = [ REAL, IntArray, [INT, INT] ];
 A tuple type of the form [T1, ..., Tn] is interpreted as the Cartesian product T1 x ... x Tn.
 Note that while the types (T1, ..., Tn) -> T and [T1 x ... x Tn] -> T are semantically equivalent, they are operationally different in CVC4. The first is the type of functions that take n arguments of respective type T1, ..., Tn, while the second is the type of functions that take one argument of an n-tuple type.
 
-#### Record Types
+### Record Types
 Similar to, but more general than tuple types, record types are created by type constructors of the form [# l1: _, ..., ln: _ #] where n >= 0; l1, ..., ln are field labels, and the arguments can be instantiated with any first-order types.
 
 A literal of type [# l1: t1, ..., ln: tn #], where t1, ..., tn are types, is represented as (# l1 := v1, ..., ln := vn #), where v1, ..., vn are values of the respective types.
@@ -211,10 +209,10 @@ CHECKSAT r1 = r2;
 ```
 Note that record types are non-recursive. For instance, it is not possible to declare a record type called Person containing a field of type Person. Recursive types are provided in CVC4 by the more general inductive data types. (As a matter of fact, both record and tuple types are implemented internally as inductive data types).
 
-#### Inductive Data Types
+### Inductive Data Types
 Inductive data types in CVC4 are similar to inductive data types of functional programming languages. They can be parametric or not.
 
-##### Non-Parametric Data Types
+#### Non-Parametric Data Types
 Non-parametric data types are created by declarations of the form
 <center>
 ![Parametric Datatype](http://cvc4.cs.stanford.edu/w/images/math/0/1/b/01b6e7206b20d1a2deb79b6b68869838.png)
@@ -276,7 +274,7 @@ Constructor, selector and tester symbols defined for a data type have global sco
 
 An inductive data type is interpreted as a term algebra constructed by the constructor symbols over some sets of generators. For example, the type IntList defined above is interpreted as the set of all terms constructed with nil and ins over the integers.
 
-##### Parametric Data Types
+#### Parametric Data Types
 Parametric data types are infinite families of (non-parametric) data types with each family parametrized by one or more type variables. They are created by declarations of the form:
 <center>![](http://cvc4.cs.stanford.edu/w/images/math/9/c/6/9c68f4a5f51af78749ecfcaa2a084b37.png)</center>
 where each ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) is a type parametrized by the type variables ![](http://chart.apis.google.com/chart?cht=tx&chl=X_{i,1}), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=X_{i,p_i}) and each ![](http://chart.apis.google.com/chart?cht=tx&chl=C_{i,j}) is either a constant symbol or an expression of the form:
@@ -311,7 +309,7 @@ END;
 ```
 The declarations above define infinitely many types of the form Pair[S,T], List[T] and Tree[T] where S and T are first-order types. Note that the identifier List above, for example, by itself does not denote a type. In contrast, the terms List[Real], List[List[Real]], List[Tree[INT]], and so on do.
 
-##### Restriction to Inductive Types
+#### Restriction to Inductive Types
 By adopting a term algebra semantics, CVC4 allows only inductive data types, that is, data types whose values are essentially (labeled, ordered) finite trees. Infinite structures such as streams or even finite but cyclic ones such as circular lists are then excluded. For instance, none of the following declarations define inductive data types, and are rejected by CVC4:
 ```
 DATATYPE
@@ -336,7 +334,7 @@ Inductive data types are the only types where the user also chooses names for th
 * check if a value was constructed with a certain constructor or not (with the testers).
 For all the other types, CVC4 provides predefined names for the built-in operations on the type.
 
-#### Set Types
+### Set Types
 Finite set types are created by the type constructors SET OF _ whose arguments can be instantiated by any value type. The empty set of type X is represented as {} :: SET OF X; the singleton set containing x of type X is represented as {x} : SET OF X; and, the finite set consisting of elements x1, ..., xn of type X is represented as {x1, ..., xn} : SET OF X.
 
 Two sets are of comparable types if they are of same type, or one's type is a sub-type of the other's.
@@ -350,7 +348,7 @@ ASSERT set2 /= {} :: SET OF BOOLEAN;
 CHECKSAT; %set2 = {FALSE}
 ```
 
-#### Relation Types
+### Relation Types
 Relation types are created by the mixfix type constructors SET OF [T1, ..., Tn] where n > 0, and T1, ..., Tn are CVC4 types. Literals of the relation type are represented as {(v11, ..., vn1), ..., (v1m, ..., vnm)} where all tuples have the same size (n1 = ... = nm) and m >= 0.
 
 The operations allowed on relation types are defined in [](#Relations).
@@ -363,7 +361,7 @@ ASSERT r2 /= r1;
 CHECKSAT; %r2 = {} :: SET OF [INT, BOOLEAN]
 ```
 
-### Function Types
+## Function Types
 Function (![](http://chart.apis.google.com/chart?cht=tx&chl=\to)) types are created by the mixfix type constructors _ ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) _, (_ , _) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) _, (_ , _ , _) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) _, and so on. Their arguments can be instantiated by any first-order type.
 ```
 % Function type declarations
@@ -389,7 +387,7 @@ In general, any type defined by a type expression E can be given a name with the
 name : TYPE = E;
 ```
 
-### Type Checking
+## Type Checking
 In CVC4, formulas and terms are statically typed at the level of types (as opposed to subtypes) according to the usual rules of first-order many-sorted logic, with the main difference that formulas are just terms of type BOOLEAN:
 * each variable has one associated first-order type,
 * each constant symbol has one or more associated first-order types,
@@ -402,7 +400,7 @@ Attempting to enter an ill-typed term will result in an error.
 
 Another significant difference with standard many-sorted logic is that some built-in symbols are parametrically polymorphic. For instance, the function symbol for extracting the element of any array has type (ARRAY ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) OF ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1)) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2) for all first-order types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2).
 
-##### Type Ascription
+#### Type Ascription
 By the type inference rules above some terms might have more than one type. This can happen with terms built with polymorphic data type constructors that have more than one return type for the same input type. In that case, a type ascription operator (::) must be applied to the constructor to specify the intended return type.
 ```
 DATATYPE
@@ -419,7 +417,7 @@ ASSERT y = left::Union[BOOLEAN, REAL](TRUE);
 ```
 The constant symbol nil declared above has infinitely many types (List[REAL], List[BOOLEAN], List[[Real,Real]], List[List[REAL]], ...). CVC4's type checker requires the user to indicate explicitly the type of each occurrence of nil in a term. Similarly, the injection operator left has infinitely many return types for the same input type, for instance: BOOLEAN ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) Union[BOOLEAN, REAL], BOOLEAN ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) Union[BOOLEAN, [REAL, REAL]], BOOLEAN ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) Union[BOOLEAN, List[REAL]], and so on. Applications of left need to specify the intended returned typed, as shown above.
 
-## Terms and Formulas
+# Terms and Formulas
 In addition to type expressions, CVC4 has expressions for terms and for formulas (i.e., terms of type BOOLEAN). By and large, these are standard first-order terms built out of typed variables, predefined theory-specific operators, free (i.e., user-defined) function symbols, and quantifiers. Extensions include an if-then-else operator, lambda abstractions, and local symbol declarations, as illustrated below. Note that these extensions still keep CVC4's language first-order. In particular, lambda abstractions are restricted to take and return only terms of a first-order type. Similarly, variables can only be of a first-order type.
 
 
@@ -459,7 +457,7 @@ P, Q: BOOLEAN;
 ```
 Like type declarations, function symbol declarations like the above have global scope and must be unique. In other words, it is not possible to declare a function symbol globally more than once in the same lexical scope. This entails among other things that globally-defined free symbols cannot be overloaded with different types and that theory symbols cannot be redeclared globally as free symbols.
 
-### Global Symbol Definitions
+## Global Symbol Definitions
 As with types, a function symbol can be defined as the name of another term of the corresponding type. With constant symbols, this done with is a declaration the form f of:T = t; where f is a function symbol, T is a type, and t is the expression representing the term.
 
 Example:
@@ -503,7 +501,7 @@ g: (REAL, INT) -> [REAL, INT] = LAMBDA (x: REAL, i:INT): (x + 1, i - 3);
 ```
 Note that lambda definitions are not recursive: the symbol being defined cannot occur in the body of the lambda term. They should be understood as macros. For instance, any occurrence of the term f(t) where f is as defined above will be treated as if it was the term (2*t + 3).
 
-###Local Symbol Definitions
+##Local Symbol Definitions
 Constant and function symbols can also be declared locally anywhere within a term by means of a let binder. This is done with a declaration of the form:
 <center>![](http://cvc4.cs.stanford.edu/w/images/math/1/b/6/1b6e23bb62a270d6eccded67dc9ecf68.png)</center>
 where t is a term with no free variables, possibly a lambda term. Let binders can be nested arbitrarily and follow the usual lexical scoping rules. The following general form:
@@ -524,13 +522,13 @@ Note that the same symbol = is used, unambiguously, in the syntax of global decl
 
 **Note:** A LET term with a multiple symbols defines them sequentially. A parallel version of the LET construct will be introduced in a later version.
 
-## Built-in theories and their symbols
+# Built-in theories and their symbols
 In addition to user-defined symbols, CVC4 terms can use a number of predefined symbols:
 the logical symbols, such as AND, OR, etc.,
 as well as theory symbols, function symbols belonging to one of the built-in theories.
 They are described next, with the theory symbols grouped by theory.
 
-### Logical symbols
+## Logical symbols
 The logical symbols in CVC4's language include the equality and disequality predicate symbols, respectively written as = and /=, the multiarity disequality symbol DISTINCT, together with the logical constants TRUE, FALSE, the connectives NOT, AND, OR, XOR, ![](http://chart.apis.google.com/chart?cht=tx&chl=\Rightarrow), ![](http://chart.apis.google.com/chart?cht=tx&chl=\Leftrightarrow), and the first-order quantifiers EXISTS and FORALL, all with the standard many-sorted logic semantics.
 
 The binary connectives have infix syntax and type  (BOOLEAN, BOOLEAN) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) BOOLEAN. The symbols = and /=, which are also infix, are instead parametrically polymorphic, having type (T,T) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) BOOLEAN for every first-order type T. They are interpreted respectively as the identity relation and its complement.
@@ -610,12 +608,12 @@ t: REAL =
   ELSE 2/3 ENDIF;
 ```
 
-### Arithmetic
+## Arithmetic
 The real arithmetic theory has two types: REAL and INTEGER with the latter a subtype of the first. Its built-in symbols for the usual arithmetic constants and operators over the type REAL, each with the expected type: all numerals 0, 1, ..., as well as - (both unary and binary), +, *, /, <, >, <=, >=. Application of the binary symbols are in infix form. Note that + is only binary, and so an expression such as +4 is ill-formed.
 
 Rational values can be expressed in decimal or fractional format, e.g., 0.1, 23.243241, 1/2, 3/4, and so on. A leading 0 is mandatory for decimal numbers smaller than one (e.g., the syntax .3 cannot be used as a shorthand for 0.3). However, a trailing 0 is not required for decimals that are whole numbers (e.g., 3. is allowed as a shorthand for 3.0). The size of the numerals used in the representation of natural and rational numbers is unbounded; more accurately, bounded only by the amount of available memory.
 
-### Strings
+## Strings
 The following are the operations allowed on string values (with corresponding examples):
 * CONCAT(X1, ..., Xn) concatenates strings X1, ..., Xn and returns the concatenated string.
 * LENGTH(X) returns the numeric length of string X.
@@ -690,7 +688,7 @@ ASSERT s1 = "abcd";
 CHECKSAT s2 = CHARAT(s1, 2);
 ```
 
-### Bit Vectors
+## Bit Vectors
 The following are the operations allowed on bitvector values (with corresponding examples):
 * X << n - left shift the bitvector X by n bits; returns a bitvector of m + n bits, where m is the number of bits in X (<< preserves the left-most bit(s) and appends 0(s) onto the right).
 ```
@@ -859,12 +857,12 @@ CHECKSAT BVSGE(bv1, bv2); %unsat
 CHECKSAT BVSGT(bv2, bv1); %sat
 ```
 
-### User-Defined Functions and Types
+## User-Defined Functions and Types
 The theory of user-defined functions, also know in the SMT literature as the theory of 'Equality over Uninterpreted Functions', or EUF, is in effect a family of theories of equality parametrized by the basic types and the free symbols a user can define during a run of CVC4.
 
 This theory has no built-in symbols (other than the logical ones). Its types consist of all and only the user-defined types. Its function symbols consist of all and only the user-defined free symbols.
 
-### Arrays
+## Arrays
 The theory of arrays is a parametric theory of (total) unary maps. It comes equipped with mixfix polymorphic selection and update operators, respectively
 <center> _[_] and _ WITH [_] := _ . <\center>
 The semantics of these operators is the expected one: for all first-order types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) and ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), if a is of type ARRAY ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) OF ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), i is of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), and v is of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2),
@@ -891,12 +889,12 @@ a2: A = a WITH [10] := 2/3, [42] := 3/2;
 ```
 Since arrays are just maps, equality between them is extensional, that is, for two arrays of the same type to be different they have to map at least one index to differ values.
 
-### Datatypes
+## Datatypes
 The theory of inductive data types is in fact a family of theories parametrized by a data type declaration specifying constructors and selectors for one or more user-defined data types.
 
 No built-in operators other than equality and disequality are provided for this family in the native language. Each user-provided data type declaration, however, generates constructor, selector and tester operators as described in the Inductive Data Types section.
 
-### Tuples and Records
+## Tuples and Records
 Semantically both records and tuples can be seen as special instances of inductive data types. CVC4 implements them internally indeed as data types. In essence, a record type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] is encoded as a data type of the form
 <center>
 DATATYPE
@@ -970,7 +968,7 @@ y:  Tup = ( 4/5, 9, 11/9 );
 y1: Tup = ( y.0, 3, y.1 );
 ```
 
-### Sets
+## Sets
 The operations allowed on set types are:
 * Union - X | Y returns the set representing the union of sets X and Y of comparable types.
 * Intersection - X & Y returns the set representing the intersection of sets X and Y of comparable types.
@@ -1003,7 +1001,7 @@ ASSERT set2 = {4, 5, 6};
 CHECKSAT z = ~ x; % z = {4, 5, 6}
 ```
 
-### Relations
+## Relations
 The operations allowed on relation types are:
 * Transpose - TRANSPOSE(X) returns the transpose of relation X. If X has type SET OF [T1, ..., Tn], then TRANSPOSE(X) has type [Tn, ..., T1].
 ```
@@ -1037,7 +1035,7 @@ ASSERT r2 = {(".", 9.2), (",", 5.6)};
 CHECKSAT r3 = (r1 PRODUCT r2); %r3 = {(1, TRUE, ".", 9.2), (1, TRUE, ",", 5.6), (2, FALSE, ".", 9.2), (2, FALSE, ",", 5.6)};
 ```
 
-## Commands
+# Commands
 In addition to declarations of types and function symbols, the CVC4 native language contains the following commands:
 * ASSERT F - Add the formula F to the current logical context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma).
 * CHECKSAT F - Check if the formula F is satisfiable in the current logical context (![](http://cvc4.cs.stanford.edu/w/images/math/2/c/e/2ce40d645447047c517f6d47860e2101.png)).
@@ -1064,7 +1062,7 @@ The following CVC3 commands are currently unsupported in CVC4.
 * POPTO
 * RESTART
 
-### QUERY
+## QUERY
 The command QUERY F invokes the core functionality of CVC4 to check the validity of the formula F with respect to the assertions made thus far, which constitute the context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma). The argument F must be well typed term of type BOOLEAN, as described in Terms and Formulas.
 The execution of this command always terminates and produces one of three possible answers: valid, invalid, and unknown.
 * A valid answer indicates that ![](http://cvc4.cs.stanford.edu/w/images/math/0/0/8/008eaf1e4443b45cd6c1efe9fc1e13b0.png). After a query returning such an answer, the logical context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma) is exactly as it was before the query.
@@ -1079,17 +1077,17 @@ QUERY <formula>;
 POP;
 ```
 
-### CHECKSAT
+## CHECKSAT
 The command CHECKSAT F behaves identically to QUERY NOT\ F. It returns unsat if NOT F is valid, sat if it is invalid, and unknown otherwise.
 
 Here, we explain some of the above commands in more detail.
 
-### PUSH AND POP
+## PUSH AND POP
 CVC4's context can be understood as being stratified in assertion levels which are added and removed in a LIFO fashion. The system starts at assertion level 0 and every execution of the PUSH command creates a new assertion level after the current one. Each formula added to the context either by the user, via an ASSERT command, or internally by the system is added to the most recent assertion level. Executing POP n removes from the context the most recent n assertion levels and all the formulas in them. Note that formulas at assertion level 0 cannot be retracted.
 
 **Note:** Symbol declarations are always added at assertion level zero. So they are not affected by POP commands.
 
-## Instantiation Patterns
+# Instantiation Patterns
 CVC4 processes each universally quantified formula in the current context by adding instances of the formula obtained by replacing its universal variables with ground terms. Patterns restrict the choice of ground terms for the quantified variables, with the goal of controlling the potential explosion of ground instances. In essence, adding patterns to a formula is a way for the user to tell CVC4 to focus only on certain instances which, in the user's opinion, will be most helpful during a proof.
 
 In more detail, patterns have the following effect on formulas that are found in the logical context or get added to it later while CVC4 is trying to prove the validity of some formula F.
