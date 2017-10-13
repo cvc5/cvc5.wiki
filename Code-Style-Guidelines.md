@@ -132,6 +132,10 @@ core functionality classes, and utility classes from `src/util/`.
 
 Terminate namespaces with comments as shown in the [header guards example](#the-define-guard).
 
+Always enclose functions and methods in the same namespace hierarchy that they've been declared in.
+Use `using` directives exclusively for importing other namespaces in source files and only
+directly after the list of includes.
+
 ## Unnamed Namespaces and Static Variables
 
 When definitions in a .cpp file do not need to be referenced outside that file, place them in an unnamed namespace or declare them static. Do not use either of these constructs in .h files.
