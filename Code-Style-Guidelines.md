@@ -35,9 +35,9 @@ namespace CVC4 {
 namespace theory {
 namespace bv {
 ...
-} /* CVC4::theory::bv namespace */
-} /* CVC4::theory namespace */
-} /* CVC4 namespace */
+} // namespace bv
+} // namespace theory
+} // namespace CVC4
 
 ##endif /* __CVC4__THEORY__BV__THEORY_BV_H */
 ```
@@ -105,7 +105,7 @@ For example, in `src/smt/smt_engine_check_proof.cpp`:
 ...
 namespace CVC4 {
 ...
-} /* CVC4 namespace */
+} // namespace CVC4
 ```
 
 Within each section the includes should be ordered *alphabetically*. Note that older code might not conform to this rule and should be fixed when convenient.
