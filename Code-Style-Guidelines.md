@@ -489,7 +489,8 @@ other classes solely through their public members.
 
 ## Exceptions
 
-We want to enforce the following set of rules in the future:
+We want to enforce the following set of rules in the future
+(will need some further discussion):
 
 Do not use C++ exceptions internally.
 Internal errors should be handled as such.
