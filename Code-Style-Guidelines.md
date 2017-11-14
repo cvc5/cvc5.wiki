@@ -527,6 +527,15 @@ difficult to find and modify all the affected code segments.
 
 ## Casting
 
+
+C++ introduced a different cast system from C that distinguishes the types of
+cast operations.
+The problem with C casts is the ambiguity of the operation; sometimes you are
+doing a *conversion* (e.g., `(int)3.5`) and sometimes you are doing a
+*cast* (e.g., `(int)"hello"`). Brace initialization and C++ casts can
+often help avoid this ambiguity. Additionally, C++ casts are more visible when
+searching for them.
+
 Do not use C-style casts. Instead,
 use C++-style casts like `static_cast<float>(double_value)`, or brace
 initialization for conversion of arithmetic types like `int64 y = int64{1} <<
