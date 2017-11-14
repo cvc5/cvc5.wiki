@@ -456,8 +456,6 @@ shared among all copies, and the object is deleted when the last
 std::shared_ptr is destroyed.
 
 
-**Decision:**
-
 If dynamic allocation is necessary, prefer to keep ownership with the code that
 allocated it. If other code needs access to the object, consider passing it a
 copy, or passing a pointer or reference without transferring ownership. Prefer
