@@ -42,7 +42,11 @@ namespace bv {
 ##endif /* __CVC4__THEORY__BV__THEORY_BV_H */
 ```
 
-For test classes. Unit test classes (under `test/unit/`) are implemented as header files and do not need to be in a namespace, nor guarded by a preprocessor macro. The idea is to keep them as simple and clean as possible, so the tests can be easily read. They are special-purpose and compiled and linked individually, so they don't need these protections.
+For test classes. Unit test classes (under `test/unit/`) are implemented as
+header files and do not need to be in a namespace, nor guarded by a
+preprocessor macro. The idea is to keep them as simple and clean as possible,
+so the tests can be easily read. They are special-purpose and compiled and
+linked individually, so they don't need these protections.
 
 ## Forward Declarations
 
@@ -57,7 +61,8 @@ All functions defined in a header file that are not template functions
 should be functions that are likely to
 be inlined by the compiler.
 Note that a function that is defined entirely inside a class, struct or union
-definition is [implicitly an inline function](http://en.cppreference.com/w/cpp/language/inline).
+definition is
+[implicitly an inline function](http://en.cppreference.com/w/cpp/language/inline).
 
 As a basic rule, do not define functions in the header if they have more than
 5 lines or contain loop or switch statements.
@@ -108,11 +113,13 @@ namespace CVC4 {
 } // namespace CVC4
 ```
 
-Within each section the includes should be ordered *alphabetically*. Note that older code might not conform to this rule and should be fixed when convenient.
+Within each section the includes should be ordered *alphabetically*. Note that
+older code might not conform to this rule and should be fixed when convenient.
 
 You should include all the headers that define the symbols you rely upon,
 except in the unusual case of forward declaration.
-However, any includes present in the related header do not need to be included again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
+However, any includes present in the related header do not need to be included
+again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
 
 
 # Scoping
@@ -121,7 +128,8 @@ However, any includes present in the related header do not need to be included a
 
 
 Everything in CVC4 should reside in the CVC4 namespace or a sub-namespace.      
-Generally, the sub-namespace follows the module (and thus the source directory) structure.
+Generally, the sub-namespace follows the module (and thus the source directory)
+structure.
 The name of a sub-namespace should contain lowercase letters only,
 even for acronyms (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`).
                                                                                  
@@ -130,19 +138,25 @@ sub-namespace despite belonging to a module.
 These base types are user-visible classes (such as `CVC4::Exception`),
 core functionality classes, and utility classes from `src/util/`.
 
-Terminate namespaces with comments as shown in the [header guards example](#the-define-guard).
+Terminate namespaces with comments as shown in the
+[header guards example](#the-define-guard).
 
-Always enclose functions and methods in the same namespace hierarchy that they've been declared in.
-Use `using` directives exclusively for importing other namespaces in source files and only
-directly after the list of includes.
+Always enclose functions and methods in the same namespace hierarchy that
+they've been declared in.
+Use `using` directives exclusively for importing other namespaces in source
+files and only directly after the list of includes.
 
 ## Unnamed Namespaces and Static Variables
 
-When definitions in a .cpp file do not need to be referenced outside that file, place them in an unnamed namespace or declare them static. Do not use either of these constructs in .h files.
+When definitions in a .cpp file do not need to be referenced outside that file,
+place them in an unnamed namespace or declare them static.
+Do not use either of these constructs in .h files.
 
 ## Nonmember, Static Member, and Global Functions
 
-Prefer grouping functions with a namespace instead of using a class as if it were a namespace. Static methods of a class should generally be closely related to instances of the class or the class's static data.
+Prefer grouping functions with a namespace instead of using a class as if it
+were a namespace. Static methods of a class should generally be closely related
+to instances of the class or the class's static data.
 
 For a header myproject/foo_bar.h, for example, write
 
@@ -167,11 +181,15 @@ class FooBar {
 }  // namespace myproject
 ```
 
-If you define a nonmember function and it is only needed in its .cpp file, use internal linkage to limit its scope.
+If you define a nonmember function and it is only needed in its .cpp file,
+use internal linkage to limit its scope.
 
 ## Local Variables
 
-Place a function's variables in the narrowest scope possible, and initialize variables in the declaration. Declare variables as close to the first use as possible. Initialization should be used instead of declaration and assignment, e.g.:
+Place a function's variables in the narrowest scope possible, and initialize
+variables in the declaration.
+Declare variables as close to the first use as possible.
+Initialization should be used instead of declaration and assignment, e.g.:
 
 ```
 int i;
@@ -192,7 +210,9 @@ v.push_back(2);
 std::vector<int> v = {1, 2};  // Good -- v starts initialized.
 ```
 
-There is one caveat: if the variable is an object, its constructor is invoked every time it enters scope and is created, and its destructor is invoked every time it goes out of scope.
+There is one caveat: if the variable is an object, its constructor is invoked
+every time it enters scope and is created, and its destructor is invoked every
+time it goes out of scope.
 
 ```
 // Inefficient implementation:
@@ -202,7 +222,8 @@ for (int i = 0; i < 1000000; ++i) {
 }
 ```
 
-It may be more efficient to declare such a variable used in a loop outside that loop:
+It may be more efficient to declare such a variable used in a loop outside that
+loop:
 
 ```
 Foo f;  // My ctor and dtor get called once each.
@@ -213,21 +234,35 @@ for (int i = 0; i < 1000000; ++i) {
 
 ## Static and Global Variables
 
-Variables of class type with [static storage](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) should only be used sparely and their usage should be well justified. They cause hard-to-find bugs due to indeterminate order of construction and destruction.
-The order in which class constructors and initializers for static variables are called is only partially specified in C++ and can even change from build to build, which can cause bugs that are difficult to find.
+Variables of class type with
+[static storage](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration)
+should only be used sparely and their usage should be well justified. They
+cause hard-to-find bugs due to indeterminate order of construction and
+destruction.
+The order in which class constructors and initializers for static variables are
+called is only partially specified in C++ and can even change from build to
+build, which can cause bugs that are difficult to find.
 
-Likewise, global and static variables are destroyed when the program terminates, regardless of whether the termination is by returning from main() or by calling exit(). The order in which destructors are called is defined to be the reverse of the order in which the constructors were called. Since constructor order is indeterminate, so is destructor order.
+Likewise, global and static variables are destroyed when the program
+terminates, regardless of whether the termination is by returning from main()
+or by calling exit(). The order in which destructors are called is defined to
+be the reverse of the order in which the constructors were called. Since
+constructor order is indeterminate, so is destructor order.
 
 # Classes
 
-This section lists the main dos and don'ts you should follow when writing a class.
+This section lists the main dos and don'ts you should follow when writing a
+class.
 
 ## Naming
 
-Classes, and type names in general, are in CamelCase. There are exceptions to this rule, however, where lower case names with embedded underscores are acceptable:
+Classes, and type names in general, are in CamelCase. There are exceptions to
+this rule, however, where lower case names with embedded underscores are
+acceptable:
 
-- STL type names are not CamelCase, and when implementing traits and STL-like typedefs (iterators for instance), you should 
-  match the STL style as closely as possible:
+- STL type names are not CamelCase, and when implementing traits and STL-like
+  typedefs (iterators for instance), you should match the STL style as closely
+  as possible:
   ```
   class Foo {
     class Item;
@@ -235,14 +270,20 @@ Classes, and type names in general, are in CamelCase. There are exceptions to th
     typedef const Item* const_iterator;
   };
   ```
-  for low-level exception types (similar to STL's `bad_alloc`). However, for derived classes of `CVC4::Exception`, the names should be CamelCase.
-- Low-level unions and structs may be in a similar lower case form, e.g., `low_level_struct`.
+  for low-level exception types (similar to STL's `bad_alloc`).
+  However, for derived classes of `CVC4::Exception`, the names should be
+  CamelCase.
+- Low-level unions and structs may be in a similar lower case form, e.g.,
+  `low_level_struct`.
 
-Note that acronyms (SMT, CVC4) inside type names should generally be lowercase after the first letter, such as in `CVC4::SmtEngine`. This is preferred to SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
+Note that acronyms (SMT, CVC4) inside type names should generally be lowercase
+after the first letter, such as in `CVC4::SmtEngine`. This is preferred to
+SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
 
 ## Constructors
 
-Do not call virtual methods in constructors because these calls will not get dispatched to the subclass implementations.
+Do not call virtual methods in constructors because these calls will not get
+dispatched to the subclass implementations.
 
 Avoid initialization that can fail if you can't signal an error.
 
@@ -293,8 +334,9 @@ question to determine if the function or destructor is virtual or not.
 
 ## Operator Overloading
 
-Overload operators judiciously. Define overloaded operators only if their meaning is obvious, unsurprising, and
-consistent with the corresponding built-in operators. Only overload built-in operators.
+Overload operators judiciously. Define overloaded operators only if their
+meaning is obvious, unsurprising, and consistent with the corresponding
+built-in operators. Only overload built-in operators.
 
 Certain operator overloads are inherently hazardous.  Overloading unary `&`
 can cause the same code to have different meanings depending on whether the
@@ -323,42 +365,17 @@ Do not alternate between sections.
 
 ## Parameter Ordering
 
-When defining a function, parameter order is: inputs, then outputs.
-
-Parameters to C/C++ functions are either input to the function, output from the
-function, or both. Input parameters are usually values or const references,
-while output and input/output parameters will be pointers to non-const. When
-ordering function parameters, put all input-only parameters before any output
-parameters. In particular, do not add new parameters to the end of the
-function just because they are new; place new input-only parameters before
-the output parameters.
-
-This is not a hard-and-fast rule. Parameters that are both input and output
-(often classes/structs) muddy the waters, and, as always, consistency with
-related functions may require you to bend the rule.
+When defining a function, prefer the following order is: inputs, then outputs.
 
 
 ## Write Short Functions
 
 Prefer small and focused functions.
 
-We recognize that long functions are sometimes appropriate, so no hard limit is
-placed on functions length. If a function exceeds about 40 lines, think about
-whether it can be broken up without harming the structure of the program.
 
-Even if your long function works perfectly now, someone modifying it in a few
-months may add new behavior. This could result in bugs that are hard to find.
-Keeping your functions short and simple makes it easier for other people to
-read and modify your code.
+## Reference Arguments
 
-You could find long and complicated functions when working with some code. Do
-not be intimidated by modifying existing code: if working with such a function
-proves to be difficult, you find that errors are hard to debug, or you want to
-use a piece of it in several different contexts, consider breaking up the
-function into smaller and more manageable pieces.
-
-
-# Reference Arguments
+**This section will be open for discussion on Wednesday Nov. 15.**
 
 All parameters passed by reference must be labeled `const`.
 
@@ -405,229 +422,59 @@ so for a concrete reason; otherwise it will likely confuse readers by making
 them look for an explanation that doesn't exist.
 
 
-# Function Overloading
-
-Use overloaded functions (including constructors) only if a reader looking at a
-call site can get a good idea of what is happening without having to first
-figure out exactly which overload is being called.
-
-**Definition:**
-
-You may write a function that takes a `const string&` and overload it with
-another that takes `const char*`.
-
-```
-class MyClass {
- public:
-  void Analyze(const string &text);
-  void Analyze(const char *text, size_t textlen);
-};
-```
-
-**Pros:**
-
-- Overloading can make code more intuitive by allowing an identically-named
-  function to take different arguments. It may be necessary for templatized code,
-  and it can be convenient for Visitors.
-
-**Cons:**
-
-- If a function is overloaded by the argument types alone, a reader may have to
-  understand C++'s complex matching rules in order to tell what's going on. Also
-  many people are confused by the semantics of inheritance if a derived class
-  overrides only some of the variants of a function.
-
-
-**Decision:**
-If you want to overload a function, consider qualifying the name with some
-information about the arguments, e.g., `AppendString()`, `AppendInt()` rather
-than just `Append()`. If you are overloading a function to support variable
-number of arguments of the same type, consider making it take a `std::vector`
-so that the user can use an initializer list to specify the arguments.
-
-
-# Default Arguments
-
-Default arguments are allowed on non-virtual functions when the default is
-guaranteed to always have the same value. Follow the same restrictions as for
-[function overloading](#function-overloading), and prefer overloaded functions
-if the readability gained with default arguments doesn't outweigh the downsides
-below.
-
-**Pros:**
-
-- Often you have a function that uses default values, but occasionally you want
-  to override the defaults. Default parameters allow an easy way to do this
-  without having to define many functions for the rare exceptions. Compared to
-  overloading the function, default arguments have a cleaner syntax, with less
-  boilerplate and a clearer distinction between 'required' and 'optional'
-  arguments.
-
-**Cons:**
-
-- Defaulted arguments are another way to achieve the semantics of overloaded
-  functions, so all the [reasons not to overload functions apply](#function-overloading).
-- The defaults for arguments in a virtual function call are determined by the
-  static type of the target object, and there's no guarantee that all overrides
-  of a given function declare the same defaults.
-- Default parameters are re-evaluated at each call site, which can bloat the
-  generated code. Readers may also expect the default's value to be fixed at
-  the declaration instead of varying at each call.
-- Function pointers are confusing in the presence of default arguments, since
-  the function signature often doesn't match the call signature. Adding
-  function overloads avoids these problems.
-
-**Decision:**
+## Default Arguments
 
 Default arguments are banned on virtual functions, where they don't work
 properly, and in cases where the specified default might not evaluate to the
 same value depending on when it was evaluated. (For example, don't write
 `void f(int n = counter++);`.)
 
-In some other cases, default arguments can improve the readability of their
-function declarations enough to overcome the downsides above, so they are
-allowed. When in doubt, use overloads.
 
+# Ownership and Smart Pointers
 
-# Trailing Return Type Syntax
+Prefer to have single, fixed owners for dynamically allocated objects.
+Prefer to transfer ownership with smart pointers.
 
-Use trailing return types only where using the ordinary syntax (leading return
-types) is impractical or much less readable.
+**"Ownership"** is a bookkeeping technique for managing dynamically allocated
+memory (and other resources). The owner of a dynamically allocated object is an
+object or function that is responsible for ensuring that it is deleted when no
+longer needed. Ownership can sometimes be shared, in which case the last owner
+is typically responsible for deleting it. Even when ownership is not shared, it
+can be transferred from one piece of code to another.
 
+**"Smart" pointers** are classes that act like pointers, e.g. by overloading
+the * and -> operators. Some smart pointer types can be used to automate
+ownership bookkeeping, to ensure these responsibilities are met.
+[std::unique_ptr](http://en.cppreference.com/w/cpp/memory/unique_ptr) is a
+smart pointer type introduced in C++11, which expresses exclusive ownership of
+a dynamically allocated object; the object is deleted when the std::unique_ptr
+goes out of scope. It cannot be copied, but can be moved to represent ownership
+transfer. [std::shared_ptr](http://en.cppreference.com/w/cpp/memory/shared_ptr)
+is a smart pointer type that expresses shared ownership of a dynamically
+allocated object. std::shared_ptrs can be copied; ownership of the object is
+shared among all copies, and the object is deleted when the last
+std::shared_ptr is destroyed.
 
-**Definition:**
-
-C++ allows two different forms of function declarations. In the older form, the
-return type appears before the function name. For example:
-
-```
-int foo(int x);
-```
-
-The new form, introduced in C++11, uses the auto keyword before the function
-name and a trailing return type after the argument list. For example, the
-declaration above could equivalently be written:
-
-
-```
-auto foo(int x) -> int;
-```
-
-The trailing return type is in the function's scope. This doesn't make a
-difference for a simple case like int but it matters for more complicated
-cases, like types declared in class scope or types written in terms of the
-function parameters.
-
-**Pros:**
-
-- Trailing return types are the only way to explicitly specify the return type
-  of a [lambda expression](#lambda-expressions). In some cases the compiler is
-  able to deduce a lambda's return type, but not in all cases. Even when the
-  compiler can deduce it automatically, sometimes specifying it explicitly would
-  be clearer for readers.
-- Sometimes it's easier and more readable to specify a return type after the
-  function's parameter list has already appeared. This is particularly true when
-  the return type depends on template parameters. For example:
-  ```
-  template <class T, class U> auto add(T t, U u) -> decltype(t + u);
-  ```
-  versus
-  ```
-  template <class T, class U> decltype(declval<T&>() + declval<U&>()) add(T t, U u);
-  ```
-
-**Const:**
-
-- Trailing return type syntax is relatively new and it has no analogue in
-  C++-like languages like C and Java, so some readers may find it unfamiliar.
-- Existing code bases have an enormous number of function declarations that
-  aren't going to get changed to use the new syntax, so the realistic choices are
-  using the old syntax only or using a mixture of the two. Using a single version
-  is better for uniformity of style.
 
 **Decision:**
 
-In most cases, continue to use the older style of function declaration where
-the return type goes before the function name. Use the new trailing-return-type
-form only in cases where it's required (such as lambdas) or where, by putting
-the type after the function's parameter list, it allows you to write the type
-in a much more readable way. The latter case should be rare; it's mostly an
-issue in fairly complicated template code, which is
-[discouraged in most cases](#template-metaprogramming).
-
-
-# Google-Specific Magic
-
-There are various tricks and utilities that we use to make C++ code more robust, and various ways we use C++ that may differ from what you see elsewhere.
-
-## Ownership and Smart Pointers
-
-Prefer to have single, fixed owners for dynamically allocated objects. Prefer to transfer ownership with smart pointers.
-
-**Definition:**
-"Ownership" is a bookkeeping technique for managing dynamically allocated memory (and other resources). The owner of a dynamically allocated object is an object or function that is responsible for ensuring that it is deleted when no longer needed. Ownership can sometimes be shared, in which case the last owner is typically responsible for deleting it. Even when ownership is not shared, it can be transferred from one piece of code to another.
-
-"Smart" pointers are classes that act like pointers, e.g. by overloading the * and -> operators. Some smart pointer types can be used to automate ownership bookkeeping, to ensure these responsibilities are met. [std::unique_ptr](http://en.cppreference.com/w/cpp/memory/unique_ptr) is a smart pointer type introduced in C++11, which expresses exclusive ownership of a dynamically allocated object; the object is deleted when the std::unique_ptr goes out of scope. It cannot be copied, but can be moved to represent ownership transfer. [std::shared_ptr](http://en.cppreference.com/w/cpp/memory/shared_ptr) is a smart pointer type that expresses shared ownership of a dynamically allocated object. std::shared_ptrs can be copied; ownership of the object is shared among all copies, and the object is deleted when the last std::shared_ptr is destroyed.
-
-**Pros:**
-
-- It's virtually impossible to manage dynamically allocated memory without some
-  sort of ownership logic.
-- Transferring ownership of an object can be cheaper than copying it (if
-  copying it is even possible).
-- Transferring ownership can be simpler than 'borrowing' a pointer or
-  reference, because it reduces the need to coordinate the lifetime of the object
-  between the two users.
-- Smart pointers can improve readability by making ownership logic explicit,
-  self-documenting, and unambiguous.
-- Smart pointers can eliminate manual ownership bookkeeping, simplifying the
-  code and ruling out large classes of errors.
-- For const objects, shared ownership can be a simple and efficient alternative
-  to deep copying.
-
-**Cons:**
-
-- Ownership must be represented and transferred via pointers (whether smart or
-  plain). Pointer semantics are more complicated than value semantics,
-  especially in APIs: you have to worry not just about ownership, but also
-  aliasing, lifetime, and mutability, among other issues.
-- The performance costs of value semantics are often overestimated, so the
-  performance benefits of ownership transfer might not justify the readability
-  and complexity costs.
-- APIs that transfer ownership force their clients into a single memory
-  management model.
-- Code using smart pointers is less explicit about where the resource releases
-  take place.
-- `std::unique_ptr` expresses ownership transfer using C++11's move semantics,
-  which are relatively new and may confuse some programmers.
-- Shared ownership can be a tempting alternative to careful ownership design,
-  obfuscating the design of a system.
-- Shared ownership requires explicit bookkeeping at run-time, which can be
-  costly.
-- In some cases (e.g. cyclic references), objects with shared ownership may
-  never be deleted.
-- Smart pointers are not perfect substitutes for plain pointers.
-
-**Decision:**
-
-If dynamic allocation is necessary, prefer to keep ownership with the code that allocated it. If other code needs access to the object, consider passing it a copy, or passing a pointer or reference without transferring ownership. Prefer to use std::unique_ptr to make ownership transfer explicit. For example:
+If dynamic allocation is necessary, prefer to keep ownership with the code that
+allocated it. If other code needs access to the object, consider passing it a
+copy, or passing a pointer or reference without transferring ownership. Prefer
+to use std::unique_ptr to make ownership transfer explicit. For example:
 
 ```
 std::unique_ptr<Foo> FooFactory();
 void FooConsumer(std::unique_ptr<Foo> ptr);
 ```
 
-Do not design your code to use shared ownership without a very good reason. One such reason is to avoid expensive copy operations, but you should only do this if the performance benefits are significant, and the underlying object is immutable (i.e. std::shared_ptr<const Foo>). If you do use shared ownership, prefer to use std::shared_ptr.
+Do not design your code to use shared ownership without a very good reason. One
+such reason is to avoid expensive copy operations, but you should only do this
+if the performance benefits are significant, and the underlying object is
+immutable (i.e. std::shared_ptr<const Foo>). If you do use shared ownership,
+          prefer to use std::shared_ptr.
 
 Never use std::auto_ptr. Instead, use std::unique_ptr.
-
-## cpplint
-
-Use cpplint.py to detect style errors.
-
-cpplint.py is a tool that reads a source file and identifies many style errors. It is not perfect, and has both false positives and false negatives, but it is still a valuable tool. False positives can be ignored by putting // NOLINT at the end of the line or // NOLINTNEXTLINE in the previous line.
-
-Some projects have instructions on how to run cpplint.py from their project tools. If the project you are contributing to does not, you can download [cpplint.py](https://raw.githubusercontent.com/google/styleguide/gh-pages/cpplint/cpplint.py) separately.
 
 
 
