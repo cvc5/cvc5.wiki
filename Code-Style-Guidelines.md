@@ -478,62 +478,9 @@ Never use std::auto_ptr. Instead, use std::unique_ptr.
 
 # Other C++ Features
 
-## Rvalue References
-
-Use rvalue references only to define move constructors and move assignment
-operators, or for perfect forwarding.
-
-**Definition:**
-
-Rvalue references are a type of reference that can only bind to temporary
-objects. The syntax is similar to traditional reference syntax. For example,
-`void f(string&& s);` declares a function whose argument is an rvalue reference
-to a string.
-
-**Pros:**
-
-- Defining a move constructor (a constructor taking an rvalue reference to the
-  class type) makes it possible to move a value instead of copying it. If `v1`
-  is a `std::vector<string>`, for example, then `auto v2(std::move(v1))` will
-  probably just result in some simple pointer manipulation instead of copying a
-  large amount of data.  In some cases this can result in a major performance
-  improvement.
-- Rvalue references make it possible to write a generic function wrapper that
-  forwards its arguments to another function, and works whether or not its
-  arguments are temporary objects. (This is sometimes called "perfect
-  forwarding".)
-- Rvalue references make it possible to implement types that are movable but
-  not copyable, which can be useful for types that have no sensible definition
-  of copying but where you might still want to pass them as function arguments,
-  put them in containers, etc.
-- `std::move` is necessary to make effective use of some standard-library
-  types, such as `std::unique_ptr`.
-
-**Cons:**
-
-- Rvalue references are a relatively new feature (introduced as part of C++11),
-  and not yet widely understood. Rules like reference collapsing, and automatic
-  synthesis of move constructors, are complicated.
-
-**Decision:**
-
-Use rvalue references only to define move constructors and move assignment
-operators (as described in [Copyable and Movable
-Types](#copyable-movable-types)) and, in conjunction with
-[`std::forward`](http://en.cppreference.com/w/cpp/utility/forward), to support
-perfect forwarding.  You may use `std::move` to express moving a value from one
-object to another rather than copying it.
-
 ## Friends
 
 We allow use of `friend` classes and functions, within reason.
-
-Friends should usually be defined in the same file so that the reader does not
-have to look in another file to find uses of the private members of a class. A
-common use of `friend` is to have a `FooBuilder` class be a friend of `Foo` so
-that it can construct the inner state of `Foo` correctly, without exposing this
-state to the world. In some cases it may be useful to make a unittest class a
-friend of the class it tests.
 
 Friends extend, but do not break, the encapsulation boundary of a class. In
 some cases this is better than making a member public when you want to give
