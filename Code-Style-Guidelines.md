@@ -527,32 +527,12 @@ difficult to find and modify all the affected code segments.
 
 ## Casting
 
-Use C++-style casts like `static_cast<float>(double_value)`, or brace
+Do not use C-style casts. Instead,
+use C++-style casts like `static_cast<float>(double_value)`, or brace
 initialization for conversion of arithmetic types like `int64 y = int64{1} <<
-42`. Do not use cast formats like `int y = (int)x` or `int y = int(x)` (but the
+42`.
+Do not use cast formats like `int y = (int)x` or `int y = int(x)` (but the
 latter is okay when invoking a constructor of a class type).
-
-**Definition:**
-
-C++ introduced a different cast system from C that distinguishes the types of
-cast operations.
-
-**Pros:**
-
-The problem with C casts is the ambiguity of the operation; sometimes you are
-doing a *conversion* (e.g., `(int)3.5`) and sometimes you are doing a
-*cast* (e.g., `(int)"hello"`). Brace initialization and C++ casts can
-often help avoid this ambiguity. Additionally, C++ casts are more visible when
-searching for them.
-
-**Cons:**
-
-The C++-style cast syntax is verbose and cumbersome.
-
-**Decision:**
-
-Do not use C-style casts. Instead, use these C++-style casts when explicit type
-conversion is necessary.
 
 - Use brace initialization to convert arithmetic types (e.g. `int64{x}`).  This
   is the safest approach because code will not compile if conversion can result
