@@ -937,7 +937,7 @@ Semantically both records and tuples can be seen as special instances of inducti
 
 <p align="center">
 DATATYPE
-  Record = rec(![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_0.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png))
+  Record = rec(<img src="https://github.com/CVC4/CVC4/wiki/img/l_0.png"/> : <img src="https://github.com/CVC4/CVC4/wiki/img/T_0.png"/>, ..., <img src="https://github.com/CVC4/CVC4/wiki/img/l_n.png"/> : <img src="https://github.com/CVC4/CVC4/wiki/img/T_n.png"/>)
 END;
 </p>
 
@@ -962,13 +962,13 @@ third_elem: REAL = y.2;
 Differently from data types, records and tuples are also provided with built-in update operators similar in syntax and semantics to the update operator for arrays. More precisely, for each record type [# ![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) #] and each i=0, ..., n, CVC4 provides the operator
 
 <p align="center">
-_ WITH .![](https://github.com/CVC4/CVC4/wiki/img/l_i.png) := _
+_ WITH .<img src="https://github.com/CVC4/CVC4/wiki/img/l_i.png"/> := _
 <\p>
 
 The operator maps a record r of that type and a value v of type ![](https://github.com/CVC4/CVC4/wiki/img/T.png_i) to the record that stores v in field ![](https://github.com/CVC4/CVC4/wiki/img/l_i.png) and is otherwise identical to r. Analogously, for each tuple type [![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png)] and each i = 0, ..., n, CVC4 provides the operator
 
 <p align="center">
-_ WITH .![](https://github.com/CVC4/CVC4/wiki/img/i.png) := _
+_ WITH .<img src="https://github.com/CVC4/CVC4/wiki/img/i.png"> := _
 <\p>
 
 with similar semantics.
