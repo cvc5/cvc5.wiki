@@ -216,19 +216,19 @@ Inductive data types in CVC4 are similar to inductive data types of functional p
 
 Non-parametric data types are created by declarations of the form
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/0/1/b/01b6e7206b20d1a2deb79b6b68869838.png" alt="Non-Parametric Datatype"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/01b6e7206b20d1a2deb79b6b68869838.png" alt="Non-Parametric Datatype"/>
 </p>
 
-where each ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) is a type name and each ![](http://chart.apis.google.com/chart?cht=tx&chl=C_{i,j}) is either a constant symbol or an expression of the form
+where each ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png) is a type name and each ![](https://github.com/CVC4/CVC4/wiki/img/C_{i,j}.png) is either a constant symbol or an expression of the form
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/6/2/d/62ddac0c120fae7dd1cc5bdd63afcb18.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/62ddac0c120fae7dd1cc5bdd63afcb18.png"/>
 </p>
 
-where ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_k) are any first-order types, including any ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i). Such declarations define the data types ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=A_n). For each data type ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i), they introduce:
-* constructors symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=cons) of type (![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_k)) ![](http://chart.apis.google.com/chart?cht=tx&chl=\rightarrow) ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i), <br />
-* selector symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=sel_j) of type ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) ![](http://chart.apis.google.com/chart?cht=tx&chl=\rightarrow) ![](http://chart.apis.google.com/chart?cht=tx&chl=T_j), and <br />
-* tester symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=is_{cons}) of type ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) ![](http://chart.apis.google.com/chart?cht=tx&chl=\rightarrow) BOOLEAN. <br /><br />
+where ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_k.png) are any first-order types, including any ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png). Such declarations define the data types ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/A_n.png). For each data type ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png), they introduce:
+* constructors symbols ![](https://github.com/CVC4/CVC4/wiki/img/cons.png) of type (![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_k.png)) ![](https://github.com/CVC4/CVC4/wiki/img/rightarrow.png) ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png), <br />
+* selector symbols ![](https://github.com/CVC4/CVC4/wiki/img/sel_j.png) of type ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png) ![](https://github.com/CVC4/CVC4/wiki/img/rightarrow.png) ![](https://github.com/CVC4/CVC4/wiki/img/T_j.png), and <br />
+* tester symbols ![](https://github.com/CVC4/CVC4/wiki/img/is_{cons}.png) of type ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png) ![](https://github.com/CVC4/CVC4/wiki/img/rightarrow.png) BOOLEAN. <br /><br />
 
 Note that permitting more than one data type to be defined in the same declarations allows the definition of mutually recursive types.<br /><br />
 
@@ -284,16 +284,16 @@ An inductive data type is interpreted as a term algebra constructed by the const
 Parametric data types are infinite families of (non-parametric) data types with each family parametrized by one or more type variables. They are created by declarations of the form:
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/9/c/6/9c68f4a5f51af78749ecfcaa2a084b37.png" alt="Parametric Datatype"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/9c68f4a5f51af78749ecfcaa2a084b37.png" alt="Parametric Datatype"/>
 </p>
 
-where each ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i) is a type parametrized by the type variables ![](http://chart.apis.google.com/chart?cht=tx&chl=X_{i,1}), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=X_{i,p_i}) and each ![](http://chart.apis.google.com/chart?cht=tx&chl=C_{i,j}) is either a constant symbol or an expression of the form:
+where each ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png) is a type parametrized by the type variables ![](https://github.com/CVC4/CVC4/wiki/img/X_{i,1}.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/X_{i,p_i}.png) and each ![](https://github.com/CVC4/CVC4/wiki/img/C_{i,j}.png) is either a constant symbol or an expression of the form:
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/6/2/d/62ddac0c120fae7dd1cc5bdd63afcb18.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/62ddac0c120fae7dd1cc5bdd63afcb18.png"/>
 </p>
 
-where ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_k) are any first-order types, possibly parametrized by ![](http://chart.apis.google.com/chart?cht=tx&chl=X_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=X_p), including any ![](http://chart.apis.google.com/chart?cht=tx&chl=A_i).
+where ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_k.png) are any first-order types, possibly parametrized by ![](https://github.com/CVC4/CVC4/wiki/img/X_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/X_p.png), including any ![](https://github.com/CVC4/CVC4/wiki/img/A_i.png).
 
 Example:
 ```
@@ -340,7 +340,7 @@ DATATYPE
   T2 =  c2 (s2: T1)
 END;
 ```
-Concretely, a declaration of ![](http://chart.apis.google.com/chart?cht=tx&chl=n%20\geq%201) datatypes ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) will be rejected if for any one of the types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n), it is impossible to build a finite term of that type using only the constructors of ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n), and free constants of types other than ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n).
+Concretely, a declaration of ![](https://github.com/CVC4/CVC4/wiki/img/n20geq201.png) datatypes ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) will be rejected if for any one of the types ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png), it is impossible to build a finite term of that type using only the constructors of ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png), and free constants of types other than ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png).
 
 Inductive data types are the only types where the user also chooses names for the built-in operations to:
 * construct a value of the type (with the constructors),
@@ -376,7 +376,7 @@ CHECKSAT; %r2 = {} :: SET OF [INT, BOOLEAN]
 ```
 
 ## Function Types
-Function (![](http://chart.apis.google.com/chart?cht=tx&chl=\to)) types are created by the mixfix type constructors _ ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) _, (_ , _) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) _, (_ , _ , _) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) _, and so on. Their arguments can be instantiated by any first-order type.
+Function (![](https://github.com/CVC4/CVC4/wiki/img/to.png)) types are created by the mixfix type constructors _ ![](https://github.com/CVC4/CVC4/wiki/img/to.png) _, (_ , _) ![](https://github.com/CVC4/CVC4/wiki/img/to.png) _, (_ , _ , _) ![](https://github.com/CVC4/CVC4/wiki/img/to.png) _, and so on. Their arguments can be instantiated by any first-order type.
 ```
 % Function type declarations
 
@@ -392,9 +392,9 @@ x, y : UnaryFunType;
 
 z : INT -> REAL;
 ```
-A function type of the form (![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n)) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) ![](http://chart.apis.google.com/chart?cht=tx&chl=T) with ![](http://chart.apis.google.com/chart?cht=tx&chl=n%20\gt%200) is interpreted as the set of all total functions from the Cartesian product ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) ![](http://chart.apis.google.com/chart?cht=tx&chl=\times) ... ![](http://chart.apis.google.com/chart?cht=tx&chl=\times) ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) to ![](http://chart.apis.google.com/chart?cht=tx&chl=T).
+A function type of the form (![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png)) ![](https://github.com/CVC4/CVC4/wiki/img/to.png) ![](https://github.com/CVC4/CVC4/wiki/img/T.png) with ![](https://github.com/CVC4/CVC4/wiki/img/n20gt200.png) is interpreted as the set of all total functions from the Cartesian product ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png) ![](https://github.com/CVC4/CVC4/wiki/img/times.png) ... ![](https://github.com/CVC4/CVC4/wiki/img/times.png) ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) to ![](https://github.com/CVC4/CVC4/wiki/img/T.png).
 
-The example above also shows how to introduce type names. A name like UnaryFunType above is just an abbreviation for the type INT ![](http://chart.apis.google.com/chart?cht=tx&chl=\times) REAL and can be used interchangeably with it.
+The example above also shows how to introduce type names. A name like UnaryFunType above is just an abbreviation for the type INT ![](https://github.com/CVC4/CVC4/wiki/img/times.png) REAL and can be used interchangeably with it.
 
 In general, any type defined by a type expression E can be given a name with the declaration
 ```
@@ -408,11 +408,11 @@ In CVC4, formulas and terms are statically typed at the level of types (as oppos
 * each function symbol has one or more associated function types,
 * the type of a term consisting just of a variable is the type associated to that variable,
 * the type of a term consisting just of a constant symbol is the type associated to that constant symbol,
-* the term obtained by applying a function f to the terms ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_n) is ![](http://chart.apis.google.com/chart?cht=tx&chl=T) if f has type (![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n)) ![](http://chart.apis.google.com/chart?cht=tx&chl=\times) ![](http://chart.apis.google.com/chart?cht=tx&chl=T) and each ![](http://chart.apis.google.com/chart?cht=tx&chl=t_i) has type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_i).
+* the term obtained by applying a function f to the terms ![](https://github.com/CVC4/CVC4/wiki/img/t_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/t_n.png) is ![](https://github.com/CVC4/CVC4/wiki/img/T.png) if f has type (![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png)) ![](https://github.com/CVC4/CVC4/wiki/img/times.png) ![](https://github.com/CVC4/CVC4/wiki/img/T.png) and each ![](https://github.com/CVC4/CVC4/wiki/img/t_i.png) has type ![](https://github.com/CVC4/CVC4/wiki/img/T.png_i).
 
 Attempting to enter an ill-typed term will result in an error.
 
-Another significant difference with standard many-sorted logic is that some built-in symbols are parametrically polymorphic. For instance, the function symbol for extracting the element of any array has type (ARRAY ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) OF ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1)) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2) for all first-order types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2).
+Another significant difference with standard many-sorted logic is that some built-in symbols are parametrically polymorphic. For instance, the function symbol for extracting the element of any array has type (ARRAY ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png) OF ![](https://github.com/CVC4/CVC4/wiki/img/T.png_2), ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png)) ![](https://github.com/CVC4/CVC4/wiki/img/to.png) ![](https://github.com/CVC4/CVC4/wiki/img/T.png_2) for all first-order types ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ![](https://github.com/CVC4/CVC4/wiki/img/T.png_2).
 
 #### Type Ascription
 By the type inference rules above some terms might have more than one type. This can happen with terms built with polymorphic data type constructors that have more than one return type for the same input type. In that case, a type ascription operator (::) must be applied to the constructor to specify the intended return type.
@@ -429,7 +429,7 @@ END;
 
 ASSERT y = left::Union[BOOLEAN, REAL](TRUE);
 ```
-The constant symbol nil declared above has infinitely many types (List[REAL], List[BOOLEAN], List[[Real,Real]], List[List[REAL]], ...). CVC4's type checker requires the user to indicate explicitly the type of each occurrence of nil in a term. Similarly, the injection operator left has infinitely many return types for the same input type, for instance: BOOLEAN ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) Union[BOOLEAN, REAL], BOOLEAN ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) Union[BOOLEAN, [REAL, REAL]], BOOLEAN ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) Union[BOOLEAN, List[REAL]], and so on. Applications of left need to specify the intended returned typed, as shown above.
+The constant symbol nil declared above has infinitely many types (List[REAL], List[BOOLEAN], List[[Real,Real]], List[List[REAL]], ...). CVC4's type checker requires the user to indicate explicitly the type of each occurrence of nil in a term. Similarly, the injection operator left has infinitely many return types for the same input type, for instance: BOOLEAN ![](https://github.com/CVC4/CVC4/wiki/img/to.png) Union[BOOLEAN, REAL], BOOLEAN ![](https://github.com/CVC4/CVC4/wiki/img/to.png) Union[BOOLEAN, [REAL, REAL]], BOOLEAN ![](https://github.com/CVC4/CVC4/wiki/img/to.png) Union[BOOLEAN, List[REAL]], and so on. Applications of left need to specify the intended returned typed, as shown above.
 
 # Terms and Formulas
 In addition to type expressions, CVC4 has expressions for terms and for formulas (i.e., terms of type BOOLEAN). By and large, these are standard first-order terms built out of typed variables, predefined theory-specific operators, free (i.e., user-defined) function symbols, and quantifiers. Extensions include an if-then-else operator, lambda abstractions, and local symbol declarations, as illustrated below. Note that these extensions still keep CVC4's language first-order. In particular, lambda abstractions are restricted to take and return only terms of a first-order type. Similarly, variables can only be of a first-order type.
@@ -437,7 +437,7 @@ In addition to type expressions, CVC4 has expressions for terms and for formulas
 
 A number of built-in function symbols (for instance, the arithmetic ones) are used as infix operators. All user-defined symbols are used as prefix ones.
 
-User-defined, i.e., free, function symbols include constant symbols and predicate symbols, respectively nullary function symbols and nullary function symbols with a BOOLEAN return type. These symbols are introduced with global declarations of the form ![](http://chart.apis.google.com/chart?cht=tx&chl=f_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=f_m) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T), where ![](http://chart.apis.google.com/chart?cht=tx&chl=m%20\gt%200), ![](http://chart.apis.google.com/chart?cht=tx&chl=f_i) are the names of the symbols and ![](http://chart.apis.google.com/chart?cht=tx&chl=T) is their type.
+User-defined, i.e., free, function symbols include constant symbols and predicate symbols, respectively nullary function symbols and nullary function symbols with a BOOLEAN return type. These symbols are introduced with global declarations of the form ![](https://github.com/CVC4/CVC4/wiki/img/f_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/f_m.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png), where ![](https://github.com/CVC4/CVC4/wiki/img/m20gt200.png), ![](https://github.com/CVC4/CVC4/wiki/img/f_i.png) are the names of the symbols and ![](https://github.com/CVC4/CVC4/wiki/img/T.png) is their type.
 
 Example:
 ```
@@ -495,12 +495,12 @@ A term and its name can be used interchangeably in later expressions. Named term
 
 More generally, in CVC4 one can associate a term to function symbols of any arity. For non-constant and non-proposition function symbols this is done with a declaration of the form:
 
-<p align="center"><img src="http://cvc4.cs.stanford.edu/w/images/math/d/8/2/d8228fd54d71f979f7ad8d31d00e041a.png"/>
+<p align="center"><img src="https://github.com/CVC4/CVC4/wiki/img/d8228fd54d71f979f7ad8d31d00e041a.png"/>
 </p>
 
-where ![](http://chart.apis.google.com/chart?cht=tx&chl=t) is any term of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T) with free variables in {![](http://chart.apis.google.com/chart?cht=tx&chl=x_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=x_n)}. The lambda binder has the usual semantics and conforms to the usual lexical scoping rules: within the term ![](http://chart.apis.google.com/chart?cht=tx&chl=t) the declaration of the symbols ![](http://chart.apis.google.com/chart?cht=tx&chl=x_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=x_n) as local variables of respective type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) hides any previous declarations of those symbols that are in scope.
+where ![](https://github.com/CVC4/CVC4/wiki/img/t.png) is any term of type ![](https://github.com/CVC4/CVC4/wiki/img/T.png) with free variables in {![](https://github.com/CVC4/CVC4/wiki/img/x_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/x_n.png)}. The lambda binder has the usual semantics and conforms to the usual lexical scoping rules: within the term ![](https://github.com/CVC4/CVC4/wiki/img/t.png) the declaration of the symbols ![](https://github.com/CVC4/CVC4/wiki/img/x_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/x_n.png) as local variables of respective type ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) hides any previous declarations of those symbols that are in scope.
 
-As a general shorthand, when k consecutive types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_i), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_{i+k-1}) in the lambda expression ![](http://cvc4.cs.stanford.edu/w/images/math/c/b/c/cbcf76667c57ec980df8ec802d05be66.png) are identical, the syntax ![](http://cvc4.cs.stanford.edu/w/images/math/e/3/9/e395491be22b2706a7fcb89863f7e549.png) can also be used.
+As a general shorthand, when k consecutive types ![](https://github.com/CVC4/CVC4/wiki/img/T.png_i), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T.png_{i+k-1}) in the lambda expression ![](https://github.com/CVC4/CVC4/wiki/img/cbcf76667c57ec980df8ec802d05be66.png) are identical, the syntax ![](https://github.com/CVC4/CVC4/wiki/img/e395491be22b2706a7fcb89863f7e549.png) can also be used.
 
 Example:
 ```
@@ -522,19 +522,19 @@ Note that lambda definitions are not recursive: the symbol being defined cannot 
 Constant and function symbols can also be declared locally anywhere within a term by means of a let binder. This is done with a declaration of the form:
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/1/b/6/1b6e23bb62a270d6eccded67dc9ecf68.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/1b6e23bb62a270d6eccded67dc9ecf68.png"/>
 </p>
 
 where t is a term with no free variables, possibly a lambda term. Let binders can be nested arbitrarily and follow the usual lexical scoping rules. The following general form:
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/5/8/4/5846f997c3171be1622f9934db5d33e5.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/5846f997c3171be1622f9934db5d33e5.png"/>
 </p>
 
 can used as a shorthand for
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/7/8/b/78bc35f78faac90ca1164496d5efb0f2.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/78bc35f78faac90ca1164496d5efb0f2.png"/>
 </p>
 
 Example:
@@ -557,11 +557,11 @@ as well as theory symbols, function symbols belonging to one of the built-in the
 They are described next, with the theory symbols grouped by theory.
 
 ## Logical symbols
-The logical symbols in CVC4's language include the equality and disequality predicate symbols, respectively written as = and /=, the multiarity disequality symbol DISTINCT, together with the logical constants TRUE, FALSE, the connectives NOT, AND, OR, XOR, ![](http://chart.apis.google.com/chart?cht=tx&chl=\Rightarrow), ![](http://chart.apis.google.com/chart?cht=tx&chl=\Leftrightarrow), and the first-order quantifiers EXISTS and FORALL, all with the standard many-sorted logic semantics.
+The logical symbols in CVC4's language include the equality and disequality predicate symbols, respectively written as = and /=, the multiarity disequality symbol DISTINCT, together with the logical constants TRUE, FALSE, the connectives NOT, AND, OR, XOR, ![](https://github.com/CVC4/CVC4/wiki/img/Rightarrow.png), ![](https://github.com/CVC4/CVC4/wiki/img/Leftrightarrow.png), and the first-order quantifiers EXISTS and FORALL, all with the standard many-sorted logic semantics.
 
-The binary connectives have infix syntax and type  (BOOLEAN, BOOLEAN) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) BOOLEAN. The symbols = and /=, which are also infix, are instead parametrically polymorphic, having type (T,T) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to) BOOLEAN for every first-order type T. They are interpreted respectively as the identity relation and its complement.
+The binary connectives have infix syntax and type  (BOOLEAN, BOOLEAN) ![](https://github.com/CVC4/CVC4/wiki/img/to.png) BOOLEAN. The symbols = and /=, which are also infix, are instead parametrically polymorphic, having type (T,T) ![](https://github.com/CVC4/CVC4/wiki/img/to.png) BOOLEAN for every first-order type T. They are interpreted respectively as the identity relation and its complement.
 
-The DISTINCT symbol is both overloaded and polymorphic. It has type (T,...,T) ![](http://chart.apis.google.com/chart?cht=tx&chl=\to)
+The DISTINCT symbol is both overloaded and polymorphic. It has type (T,...,T) ![](https://github.com/CVC4/CVC4/wiki/img/to.png)
  BOOLEAN for every sequence (T,...,T) of length n > 0 and first-order type T. For each n > 0, it is interpreted as the relation that holds exactly for tuples of pairwise distinct elements.
 
 The syntax for quantifiers is similar to that of the lambda binder.
@@ -585,20 +585,20 @@ i, j: INT;
 f: BOOLEAN =  i = j AND FORALL (i,j: A): i = j OR i /= j;
 ```
 
-Optionally, it is also possible to specify instantiation patterns for quantified variables. The general syntax for a quantified formula ![](http://chart.apis.google.com/chart?cht=tx&chl=\psi)
+Optionally, it is also possible to specify instantiation patterns for quantified variables. The general syntax for a quantified formula ![](https://github.com/CVC4/CVC4/wiki/img/psi.png)
  with patterns is
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/5/9/9/599ed95894605c74eaf8449e8e9900ec.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/599ed95894605c74eaf8449e8e9900ec.png"/>
 </p>
 
-where ![](http://chart.apis.google.com/chart?cht=tx&chl=n\geq0), Q is either FORALL or EXISTS, ![](http://chart.apis.google.com/chart?cht=tx&chl=\varphi) is a term of type BOOLEAN, and each of the ![](http://chart.apis.google.com/chart?cht=tx&chl=p_i's), a pattern for the quantifier ![](http://cvc4.cs.stanford.edu/w/images/math/5/8/9/589f0328ae1effc4eed39f0b469eb6ce.png), has the form
+where ![](https://github.com/CVC4/CVC4/wiki/img/ngeq0.png), Q is either FORALL or EXISTS, ![](https://github.com/CVC4/CVC4/wiki/img/varphi.png) is a term of type BOOLEAN, and each of the ![](https://github.com/CVC4/CVC4/wiki/img/p_i's.png), a pattern for the quantifier ![](https://github.com/CVC4/CVC4/wiki/img/589f0328ae1effc4eed39f0b469eb6ce.png), has the form
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/e/3/8/e3851a0a54ab71f7b27aef82b5373502.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/e3851a0a54ab71f7b27aef82b5373502.png"/>
 </p>
 
-where m > 0 and ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_m) are arbitrary binder-free terms (no lets, no quantifiers). Those terms can contain (free) variables, typically, but not exclusively, drawn from ![](http://chart.apis.google.com/chart?cht=tx&chl=x_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=x_k). (Additional variables can occur if ![](http://chart.apis.google.com/chart?cht=tx&chl=\psi) occurs in a bigger formula binding those variables.)
+where m > 0 and ![](https://github.com/CVC4/CVC4/wiki/img/t_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/t.png_m) are arbitrary binder-free terms (no lets, no quantifiers). Those terms can contain (free) variables, typically, but not exclusively, drawn from ![](https://github.com/CVC4/CVC4/wiki/img/x_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/x_k.png). (Additional variables can occur if ![](https://github.com/CVC4/CVC4/wiki/img/psi.png) occurs in a bigger formula binding those variables.)
 
 Example:
 ```
@@ -626,10 +626,10 @@ Patterns have no logical meaning: adding them to a formula does not change its s
 In addition to these constructs, CVC4 also has a general mixfix conditional operator of the form
 
 <p align="center">
-<img src="http://cvc4.cs.stanford.edu/w/images/math/1/d/6/1d68d452aabc942265c173e57f6096fa.png"/>
+<img src="https://github.com/CVC4/CVC4/wiki/img/1d68d452aabc942265c173e57f6096fa.png"/>
 </p>
 
-with ![](http://chart.apis.google.com/chart?cht=tx&chl=n\geq0) where ![](http://chart.apis.google.com/chart?cht=tx&chl=b), ![](http://chart.apis.google.com/chart?cht=tx&chl=b_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=b_n) are terms of type BOOLEAN and ![](http://chart.apis.google.com/chart?cht=tx&chl=t), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_1), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=t_n), ![](http://chart.apis.google.com/chart?cht=tx&chl=t_{n+1}) are terms of the same first-order type T:
+with ![](https://github.com/CVC4/CVC4/wiki/img/ngeq0.png) where ![](https://github.com/CVC4/CVC4/wiki/img/b.png), ![](https://github.com/CVC4/CVC4/wiki/img/b.png_1), ..., ![](https://github.com/CVC4/CVC4/wiki/img/b.png_n) are terms of type BOOLEAN and ![](https://github.com/CVC4/CVC4/wiki/img/t.png), ![](https://github.com/CVC4/CVC4/wiki/img/t_1.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/t_n.png), ![](https://github.com/CVC4/CVC4/wiki/img/t.png_{n+1}) are terms of the same first-order type T:
 
 ```
 % Conditional term
@@ -903,7 +903,7 @@ The theory of arrays is a parametric theory of (total) unary maps. It comes equi
 _[_] and _ WITH [_] := _ .
 <\p>
 
-The semantics of these operators is the expected one: for all first-order types ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) and ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), if a is of type ARRAY ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1) OF ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2), i is of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_1), and v is of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_2),
+The semantics of these operators is the expected one: for all first-order types ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png) and ![](https://github.com/CVC4/CVC4/wiki/img/T.png_2), if a is of type ARRAY ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png) OF ![](https://github.com/CVC4/CVC4/wiki/img/T.png_2), i is of type ![](https://github.com/CVC4/CVC4/wiki/img/T_1.png), and v is of type ![](https://github.com/CVC4/CVC4/wiki/img/T.png_2),
 * a[i] denotes the value that a associates to index i,
 * a WITH [i] := v denotes a map that associates v to index i and is otherwise identical to a.
 Sequential updates can be chained with the shorthand syntax  _ WITH [_] := _, ..., [_] := _.
@@ -933,18 +933,18 @@ The theory of inductive data types is in fact a family of theories parametrized 
 No built-in operators other than equality and disequality are provided for this family in the native language. Each user-provided data type declaration, however, generates constructor, selector and tester operators as described in the Inductive Data Types section.
 
 ## Tuples and Records
-Semantically both records and tuples can be seen as special instances of inductive data types. CVC4 implements them internally indeed as data types. In essence, a record type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] is encoded as a data type of the form
+Semantically both records and tuples can be seen as special instances of inductive data types. CVC4 implements them internally indeed as data types. In essence, a record type [# ![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) #] is encoded as a data type of the form
 
 <p align="center">
 DATATYPE
-  Record = rec(![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n))
+  Record = rec(![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png))
 END;
 </p>
 
 Tuples of length n are in turn special cases of records whose field names are the numerals from 0 to n-1.
 Externally, tuples and records have their own syntax for constructor and selector operators.
-* Records of type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] have the associated record constructor (# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) := _, ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) := _ #) whose arguments must be terms of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n), respectively.
-* Tuples of type [![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n)] have the associated tuple constructor ( _, ..., _ ) whose arguments must be terms of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n), respectively. Note that the empty tuple can be created with ( ); however, a single-element tuple cannot be directly created, as ( _ ) is interpreted as a parenthesized (non-tuple) expression.
+* Records of type [# ![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) #] have the associated record constructor (# ![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) := _, ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) := _ #) whose arguments must be terms of type ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png), respectively.
+* Tuples of type [![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png)] have the associated tuple constructor ( _, ..., _ ) whose arguments must be terms of type ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png), respectively. Note that the empty tuple can be created with ( ); however, a single-element tuple cannot be directly created, as ( _ ) is interpreted as a parenthesized (non-tuple) expression.
 The selector operators on records and tuples follows a dot notation syntax.
 ```
 % Record construction and field selection
@@ -959,16 +959,16 @@ y: [REAL, INT, REAL] = ( 4/5, 9, 11/9 );
 first_elem: REAL = y.0;
 third_elem: REAL = y.2;
 ```
-Differently from data types, records and tuples are also provided with built-in update operators similar in syntax and semantics to the update operator for arrays. More precisely, for each record type [# ![](http://chart.apis.google.com/chart?cht=tx&chl=l_0) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=l_n) : ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n) #] and each i=0, ..., n, CVC4 provides the operator
+Differently from data types, records and tuples are also provided with built-in update operators similar in syntax and semantics to the update operator for arrays. More precisely, for each record type [# ![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png) #] and each i=0, ..., n, CVC4 provides the operator
 
 <p align="center">
-_ WITH .![](http://chart.apis.google.com/chart?cht=tx&chl=l_i) := _
+_ WITH .![](https://github.com/CVC4/CVC4/wiki/img/l_i.png) := _
 <\p>
 
-The operator maps a record r of that type and a value v of type ![](http://chart.apis.google.com/chart?cht=tx&chl=T_i) to the record that stores v in field ![](http://chart.apis.google.com/chart?cht=tx&chl=l_i) and is otherwise identical to r. Analogously, for each tuple type [![](http://chart.apis.google.com/chart?cht=tx&chl=T_0), ..., ![](http://chart.apis.google.com/chart?cht=tx&chl=T_n)] and each i = 0, ..., n, CVC4 provides the operator
+The operator maps a record r of that type and a value v of type ![](https://github.com/CVC4/CVC4/wiki/img/T.png_i) to the record that stores v in field ![](https://github.com/CVC4/CVC4/wiki/img/l_i.png) and is otherwise identical to r. Analogously, for each tuple type [![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png)] and each i = 0, ..., n, CVC4 provides the operator
 
 <p align="center">
-_ WITH .![](http://chart.apis.google.com/chart?cht=tx&chl=i) := _
+_ WITH .![](https://github.com/CVC4/CVC4/wiki/img/i.png) := _
 <\p>
 
 with similar semantics.
@@ -1081,19 +1081,19 @@ CHECKSAT r3 = (r1 PRODUCT r2); %r3 = {(1, TRUE, ".", 9.2), (1, TRUE, ",", 5.6), 
 
 # Commands
 In addition to declarations of types and function symbols, the CVC4 native language contains the following commands:
-* ASSERT F - Add the formula F to the current logical context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma).
-* CHECKSAT F - Check if the formula F is satisfiable in the current logical context (![](http://cvc4.cs.stanford.edu/w/images/math/2/c/e/2ce40d645447047c517f6d47860e2101.png)).
+* ASSERT F - Add the formula F to the current logical context ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png).
+* CHECKSAT F - Check if the formula F is satisfiable in the current logical context (![](https://github.com/CVC4/CVC4/wiki/img/2ce40d645447047c517f6d47860e2101.png)).
 * COUNTERMODEL - After an invalid QUERY or satisfiable CHECKSAT, print a model that makes the formula invalid/satisfiable. The model is provided in terms of concrete values for each free symbol.
 * OPTION o v - Set the command-line option flag o to value v. The argument o is provide as a string literal enclosed in double-quotes and v as an integer value.
 * POP - Restore the system to the state it was in right before the most recent call to PUSH.
 * POP n - Equivalent to POP repeated n times.
 * PUSH - Save (checkpoint) the current state of the system.
 * PUSH n - Equivalent to PUSH repeated n times.
-* QUERY F - Check if the formula F is valid in the current logical context (![](http://cvc4.cs.stanford.edu/w/images/math/0/0/8/008eaf1e4443b45cd6c1efe9fc1e13b0.png)).
+* QUERY F - Check if the formula F is valid in the current logical context (![](https://github.com/CVC4/CVC4/wiki/img/008eaf1e4443b45cd6c1efe9fc1e13b0.png)).
 * RESTART F - After an invalid QUERY or satisfiable CHECKSAT, repeat the check but with the additional assumption F in the context.
 * PRINT t - Parse and print back the term t.
 * TRANSFORM t - Simplify the term t and print the result.
-* WHERE - Print all the formulas in the current logical context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma).
+* WHERE - Print all the formulas in the current logical context ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png).
 The remaining commands take a single argument, given as a string literal enclosed in double-quotes.
 * ECHO s - Print string s
 * INCLUDE f - Read commands from file f.
@@ -1107,12 +1107,12 @@ The following CVC3 commands are currently unsupported in CVC4.
 * RESTART
 
 ## QUERY
-The command QUERY F invokes the core functionality of CVC4 to check the validity of the formula F with respect to the assertions made thus far, which constitute the context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma). The argument F must be well typed term of type BOOLEAN, as described in Terms and Formulas.
+The command QUERY F invokes the core functionality of CVC4 to check the validity of the formula F with respect to the assertions made thus far, which constitute the context ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png). The argument F must be well typed term of type BOOLEAN, as described in Terms and Formulas.
 The execution of this command always terminates and produces one of three possible answers: valid, invalid, and unknown.
-* A valid answer indicates that ![](http://cvc4.cs.stanford.edu/w/images/math/0/0/8/008eaf1e4443b45cd6c1efe9fc1e13b0.png). After a query returning such an answer, the logical context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma) is exactly as it was before the query.
-* An invalid answer indicates that ![](http://cvc4.cs.stanford.edu/w/images/math/5/e/2/5e2e55849376118dcd2aae77346f3dbd.png), that is, there is a model of the background theory T that satisfies ![](http://cvc4.cs.stanford.edu/w/images/math/4/e/b/4ebcba822b1439fa64136f7542276273.png). When QUERY F returns invalid, the logical context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma) is augmented with a set ![](http://chart.apis.google.com/chart?cht=tx&chl=\Delta) of ground (i.e., variable-free) literals such that ![](http://cvc4.cs.stanford.edu/w/images/math/0/3/d/03d0e5b06b90afa92ab4acaea3c01686.png) is satisfiable in T, but ![](http://cvc4.cs.stanford.edu/w/images/math/2/f/d/2fd7830f6a2c9d4bb8744d2c1cc36fc6.png). In fact, in this case ![](http://chart.apis.google.com/chart?cht=tx&chl=\Delta) propositionally entails NOT F, in the sense that, every truth assignment to the literals of ![](http://chart.apis.google.com/chart?cht=tx&chl=\Delta) that satisfies ![](http://chart.apis.google.com/chart?cht=tx&chl=\Delta) falsifies F. We call the new context ![](http://cvc4.cs.stanford.edu/w/images/math/0/3/d/03d0e5b06b90afa92ab4acaea3c01686.png) a counterexample for F.
-* An unknown answer is similar to an invalid answer in that additional literals are added to the context which propositionally entail NOT F. The difference in this case is that CVC4 cannot guarantee that ![](http://cvc4.cs.stanford.edu/w/images/math/0/3/d/03d0e5b06b90afa92ab4acaea3c01686.png) is actually satisfiable in T.
-CVC4 may report unknown when the context or the query contains non-linear arithmetic terms or quantifiers. In all other cases, it is expected to be sound and complete, i.e., to report Valid if ![](http://cvc4.cs.stanford.edu/w/images/math/0/0/8/008eaf1e4443b45cd6c1efe9fc1e13b0.png) and Invalid otherwise.
+* A valid answer indicates that ![](https://github.com/CVC4/CVC4/wiki/img/008eaf1e4443b45cd6c1efe9fc1e13b0.png). After a query returning such an answer, the logical context ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png) is exactly as it was before the query.
+* An invalid answer indicates that ![](https://github.com/CVC4/CVC4/wiki/img/5e2e55849376118dcd2aae77346f3dbd.png), that is, there is a model of the background theory T that satisfies ![](https://github.com/CVC4/CVC4/wiki/img/4ebcba822b1439fa64136f7542276273.png). When QUERY F returns invalid, the logical context ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png) is augmented with a set ![](https://github.com/CVC4/CVC4/wiki/img/Delta.png) of ground (i.e., variable-free) literals such that ![](https://github.com/CVC4/CVC4/wiki/img/03d0e5b06b90afa92ab4acaea3c01686.png) is satisfiable in T, but ![](https://github.com/CVC4/CVC4/wiki/img/2fd7830f6a2c9d4bb8744d2c1cc36fc6.png). In fact, in this case ![](https://github.com/CVC4/CVC4/wiki/img/Delta.png) propositionally entails NOT F, in the sense that, every truth assignment to the literals of ![](https://github.com/CVC4/CVC4/wiki/img/Delta.png) that satisfies ![](https://github.com/CVC4/CVC4/wiki/img/Delta.png) falsifies F. We call the new context ![](https://github.com/CVC4/CVC4/wiki/img/03d0e5b06b90afa92ab4acaea3c01686.png) a counterexample for F.
+* An unknown answer is similar to an invalid answer in that additional literals are added to the context which propositionally entail NOT F. The difference in this case is that CVC4 cannot guarantee that ![](https://github.com/CVC4/CVC4/wiki/img/03d0e5b06b90afa92ab4acaea3c01686.png) is actually satisfiable in T.
+CVC4 may report unknown when the context or the query contains non-linear arithmetic terms or quantifiers. In all other cases, it is expected to be sound and complete, i.e., to report Valid if ![](https://github.com/CVC4/CVC4/wiki/img/008eaf1e4443b45cd6c1efe9fc1e13b0.png) and Invalid otherwise.
 After an invalid (resp. unknown) answer, counterexamples (resp. possible counterexamples) can be obtained with a WHERE or COUNTERMODEL command.
 Since the QUERY command may modify the current context, if one needs to check several formulas in a row in the same context, it is a good idea to surround every query by a PUSH and POP invocation in order to preserve the context:
 ```
@@ -1138,9 +1138,9 @@ In more detail, patterns have the following effect on formulas that are found in
 
 If a formula in the current context starts with an existential quantifier, CVC4 Skolemizes it, that is, replaces it in the context with the formula obtained by substituting the existentially quantified variables by fresh constants and dropping the quantifier. Any patterns for the existential quantifier are simply ignored.
 
-If a formula starts with a universal quantifier ![](http://cvc4.cs.stanford.edu/w/images/math/3/a/c/3ac8a330be6815f4d0a0b5e1fa06041d.png), CVC4 adds to the context a number of instances of the formula, with the goal of using them to prove the query F valid. An instance is obtained by replacing each ![](http://chart.apis.google.com/chart?cht=tx&chl=x_i) with a ground term of the same type occurring in one of the formulas in the context, and dropping the universal quantifier. If ![](http://chart.apis.google.com/chart?cht=tx&chl=x_i) occurs in a pattern ![](http://cvc4.cs.stanford.edu/w/images/math/e/3/8/e3851a0a54ab71f7b27aef82b5373502.png) for the quantifier, it will be instantiated only with terms obtained by simultaneously matching all the terms in the pattern against ground terms in the current context ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma).
+If a formula starts with a universal quantifier ![](https://github.com/CVC4/CVC4/wiki/img/3ac8a330be6815f4d0a0b5e1fa06041d.png), CVC4 adds to the context a number of instances of the formula, with the goal of using them to prove the query F valid. An instance is obtained by replacing each ![](https://github.com/CVC4/CVC4/wiki/img/x_i.png) with a ground term of the same type occurring in one of the formulas in the context, and dropping the universal quantifier. If ![](https://github.com/CVC4/CVC4/wiki/img/x_i.png) occurs in a pattern ![](https://github.com/CVC4/CVC4/wiki/img/e3851a0a54ab71f7b27aef82b5373502.png) for the quantifier, it will be instantiated only with terms obtained by simultaneously matching all the terms in the pattern against ground terms in the current context ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png).
 
-Specifically, the matching process produces one or more substitutions ![](http://chart.apis.google.com/chart?cht=tx&chl=\sigma) for the variables in ![](http://cvc4.cs.stanford.edu/w/images/math/d/3/6/d36b30111485ef47d9f82f37d80d3e09.png) which satisfy the following invariant: for each i = 1, ..., m, ![](http://cvc4.cs.stanford.edu/w/images/math/1/7/f/17f3de6189791b86458d739add2fbf73.png) is a ground term and there is a ground term ![](http://chart.apis.google.com/chart?cht=tx&chl=s_i) in ![](http://chart.apis.google.com/chart?cht=tx&chl=\Gamma) such that ![](http://cvc4.cs.stanford.edu/w/images/math/0/a/3/0a3c85bb916a7a4ee894c47551307a13.png). The variables of ![](http://cvc4.cs.stanford.edu/w/images/math/1/3/0/130c744f24cae2cc96ec1c14ee173507.png) that occur in the pattern are instantiated only with those substitutions (while any remaining variables are instantiated arbitrarily).
+Specifically, the matching process produces one or more substitutions ![](https://github.com/CVC4/CVC4/wiki/img/sigma.png) for the variables in ![](https://github.com/CVC4/CVC4/wiki/img/d36b30111485ef47d9f82f37d80d3e09.png) which satisfy the following invariant: for each i = 1, ..., m, ![](https://github.com/CVC4/CVC4/wiki/img/17f3de6189791b86458d739add2fbf73.png) is a ground term and there is a ground term ![](https://github.com/CVC4/CVC4/wiki/img/s_i.png) in ![](https://github.com/CVC4/CVC4/wiki/img/Gamma.png) such that ![](https://github.com/CVC4/CVC4/wiki/img/0a3c85bb916a7a4ee894c47551307a13.png). The variables of ![](https://github.com/CVC4/CVC4/wiki/img/130c744f24cae2cc96ec1c14ee173507.png) that occur in the pattern are instantiated only with those substitutions (while any remaining variables are instantiated arbitrarily).
 
 The Skolemized version or the added instances of a context formula may themselves start with a quantifier. The same instantiation process is applied to them too, recursively.
 
