@@ -937,7 +937,7 @@ Semantically both records and tuples can be seen as special instances of inducti
 
 <p align="center">
 DATATYPE
-  Record = rec(![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T.png_0), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png))
+  Record = rec(![](https://github.com/CVC4/CVC4/wiki/img/l_0.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_0.png), ..., ![](https://github.com/CVC4/CVC4/wiki/img/l_n.png) : ![](https://github.com/CVC4/CVC4/wiki/img/T_n.png))
 END;
 </p>
 
