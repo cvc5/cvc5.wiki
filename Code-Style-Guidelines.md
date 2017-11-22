@@ -489,12 +489,15 @@ other classes solely through their public members.
 
 ## Exceptions
 
-We want to enforce the following set of rules in the future
-(will need some further discussion):
+In the future we want CVC4 internals to be exception-free.
 
 Do not use C++ exceptions internally.
 Internal errors should be handled as such.
-Use assertions for internal contracts.
+Use assertions (`Assert`) for internal contracts.
+Use `AlwaysAssert` for serious errors in internal code that
+should never occur and requires to abort execution. Do not
+use `AlwaysAssert` in performance critical code,
+use them sparingly.
 
 Only guard the public API with exceptions.
 All exceptions should inherit from `CVC4::Exception`.
