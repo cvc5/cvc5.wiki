@@ -499,6 +499,9 @@ should never occur and requires to abort execution. Do not
 use `AlwaysAssert` in performance critical code,
 use them sparingly.
 
+Do not use `Assert(false)`. Use `Unrechable()` or an appropriate
+condition for the assertion instead.
+
 Only guard the public API with exceptions.
 All exceptions should inherit from `CVC4::Exception`.
 
