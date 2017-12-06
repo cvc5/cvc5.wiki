@@ -51,8 +51,10 @@ This also applies to the executables generated for the unit tests.
 If you want to check how many lines of code are covered by your unit tests you
 can configure and build CVC4 with
 
-`./configure debug --enable-coverage`
-`TESTS="..." make -e lcov`
+```
+./configure debug --enable-coverage
+TESTS="..." make -e lcov
+```
 
 `TESTS` can be a space separated list of unit tests you want to run.  For
 example, `TESTS="theory/theory_quantifiers_bv_instantiator_white
