@@ -365,7 +365,7 @@ CHECKSAT; %set2 = {FALSE}
 ### Relation Types
 Relation types are created by the mixfix type constructors SET OF [T1, ..., Tn] where n > 0, and T1, ..., Tn are CVC4 types. Literals of the relation type are represented as {(v11, ..., vn1), ..., (v1m, ..., vnm)} where all tuples have the same size (n1 = ... = nm) and m >= 0.
 
-The operations allowed on relation types are defined in [](#relations).
+The operations allowed on relation types are defined in [][Relations](#relations).
 
 Example:
 ```
@@ -1060,7 +1060,7 @@ r1, r2 : SET OF [INT,INT];
 ASSERT r1 = {(1,2),(2,3)}
 CHECKSAT r2 = TCLOSURE(r1); %r2 = {(1,2), (2,3), (1,3)}
 ```
-* Join - X JOIN Y returns the relational join of X and Y if they are joinable. Two relations X and Y are joinable if the type of X is {(T11, ..., T1n, T)} and the type of Y is {(T, T21, ..., t2N)}. Given these types of X and Y, the type of X JOIN Y is {(T11, ..., T1n, T21, ..., T2n)}. The join consists of all elements (x11, ..., x1n, x21, ..., x2n) such that (x11, ..., x1n, x) belongs to X, and (x21, ..., x2n) belongs to Y, for some x.
+* Join - X JOIN Y returns the relational join of X and Y if they are joinable. Two relations X and Y are joinable if the type of X is {(T11, ..., T1n, T)} and the type of Y is {(T, T21, ..., t2N)}. Given these types of X and Y, the type of X JOIN Y is {(T11, ..., T1n, T21, ..., T2n)}. The join consists of all elements (x11, ..., x1n, x21, ..., x2n) such that (x11, ..., x1n, x) belongs to X, and (x, x21, ..., x2n) belongs to Y, for some x.
 ```
 r1 : SET OF [INT, STRING];
 r2 : SET OF [STRING, BOOLEAN];
