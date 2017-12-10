@@ -365,7 +365,7 @@ CHECKSAT; %set2 = {FALSE}
 ### Relation Types
 Relation types are created by the mixfix type constructors SET OF [T1, ..., Tn] where n > 0, and T1, ..., Tn are CVC4 types. Literals of the relation type are represented as {(v11, ..., vn1), ..., (v1m, ..., vnm)} where all tuples have the same size (n1 = ... = nm) and m >= 0.
 
-The operations allowed on relation types are defined in [][Relations](#relations).
+The operations allowed on relation types are defined in [Relations](#relations).
 
 Example:
 ```
