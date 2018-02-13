@@ -823,6 +823,14 @@ class Foo
 };
 ```
 
+## Files and Directories
+
+File names are all lowercase.  
+Class `FooSolver` has its definition in `foo_solver.h`
+and its implementation in `foo_solver.cpp`.
+
+File extensions `.cpp` and `.h` are generally preferred.
+
 # Comments
 
 Though a pain to write, comments are absolutely vital to keeping our code
