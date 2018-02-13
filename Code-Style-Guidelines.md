@@ -662,18 +662,6 @@ project's namespace name (but upper case).
 Use `0` for integers, `0.0` for reals, `nullptr` (or `NULL`) for pointers, and
 `'\0'` for chars.
 
-Use `0` for integers and `0.0` for reals. This is not controversial.
-
-For pointers (address values), there is a choice between `0`, `NULL`, and
-`nullptr`. For projects that allow C++11 features, use `nullptr`. For C++03
-projects, we prefer `NULL` because it looks like a pointer. In fact, some C++
-compilers provide special definitions of `NULL` which enable them to give
-useful warnings, particularly in situations where `sizeof(NULL)` is not equal
-to `sizeof(0)`.
-
-Use `'\0'` for chars. This is the correct type and also makes code more
-readable.
-
 ## sizeof
 
 Prefer `sizeof(<var>varname</var>)` to `sizeof(<var>type</var>)`.
