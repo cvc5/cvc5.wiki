@@ -608,7 +608,7 @@ project's namespace name (but upper case).
 
 ## 0 and nullptr/NULL
 
-Use `0` for integers, `0.0` for reals, `nullptr` (or `NULL`) for pointers, and
+Use `0` for integers, `0.0` for reals, `nullptr` for pointers, and
 `'\0'` for chars.
 
 ## sizeof
