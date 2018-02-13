@@ -577,7 +577,8 @@ like, when you need a guarantee on the size of an integer.
 ## Preprocessor Macros
 
 Avoid defining macros, especially in headers; prefer inline functions, enums,
-and `const` variables.  Name macros with the `CVC4_` prefix.
+and `const` variables.  
+See also [Naming of Macros](#naming-macros).
 
 Exporting macros from headers (i.e. defining them in a header without
 `#undef`ing them before the end of the header) is extremely strongly
@@ -822,6 +823,11 @@ class Foo
   static int s_thisIsAStaticInt;
 };
 ```
+
+## <a name="naming-macros"></a>Macros
+
+Preprocessor macro names are UPPERCASE, and generally
+prefixed with `CVC4_` to avoid name clashes.
 
 ## Files and Directories
 
