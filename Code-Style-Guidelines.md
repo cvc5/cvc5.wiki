@@ -826,7 +826,7 @@ class Foo
 
 ## <a name="naming-macros"></a>Macros
 
-Preprocessor macro names are UPPERCASE, and generally
+Preprocessor macro names are `ALWAYS_UPPERCASE`, and generally
 prefixed with `CVC4_` to avoid name clashes.
 
 ## Files and Directories
