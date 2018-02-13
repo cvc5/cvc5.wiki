@@ -566,112 +566,12 @@ latter is okay when invoking a constructor of a class type).
 See the [RTTI section](#Run-Time_Type_Information__RTTI_) for guidance on the
 use of `dynamic_cast`.
 
-## Streams
-
-Use streams where appropriate, and stick to "simple" usages.
-
-**Definition:**
-
-Streams are the standard I/O abstraction in C++, as exemplified by the standard
-header `<iostream>`.  They are widely used in Google code, but only for debug
-logging and test diagnostics.
-
-**Pros:**
-
-The `<<` and `>>` stream operators provide an API for formatted I/O that is
-easily learned, portable, reusable, and extensible.  `printf`, by contrast,
-doesn't even support `string`, to say nothing of user-defined types, and is
-very difficult to use portably.  `printf` also obliges you to choose among the
-numerous slightly different versions of that function, and navigate the dozens
-of conversion specifiers.
-
-Streams provide first-class support for console I/O via `std::cin`,
-`std::cout`, `std::cerr`, and `std::clog`.  The C APIs do as well, but are
-hampered by the need to manually buffer the input. 
-
-**Cons:**
-
-- Stream formatting can be configured by mutating the state of the stream. Such
-  mutations are persistent, so the behavior of your code can be affected by the
-  entire previous history of the stream, unless you go out of your way to
-  restore it to a known state every time other code might have touched it. User
-  code can not only modify the built-in state, it can add new state variables
-  and behaviors through a registration system.
-
-- It is difficult to precisely control stream output, due to the above issues,
-  the way code and data are mixed in streaming code, and the use of operator
-  overloading (which may select a different overload than you expect).
-
-- The practice of building up output through chains of `<<` operators
-  interferes with internationalization, because it bakes word order into the
-  code, and streams' support for localization is
-  [flawed](http://www.boost.org/doc/libs/1_48_0/libs/locale/doc/html/rationale.html#rationale_why).
-
-- The streams API is subtle and complex, so programmers must develop experience
-  with it in order to use it effectively.  However, streams were historically
-  banned in Google code (except for logging and diagnostics), so Google
-  engineers tend not to have that experience. Consequently, streams-based code
-  is likely to be less readable and maintainable by Googlers than code based on
-  more familiar abstractions.
-
-- Resolving the many overloads of `<<` is extremely costly for the compiler.
-  When used pervasively in a large code base, it can consume as much as 20% of
-  the parsing and semantic analysis time.
-
-**Decision:**
-
-Use streams only when they are the best tool for the job.  This is typically
-the case when the I/O is ad-hoc, local, human-readable, and targeted at other
-developers rather than end-users. Be consistent with the code around you, and
-with the codebase as a whole; if there's an established tool for your problem,
-use that tool instead.
-
-Avoid using streams for I/O that faces external users or handles untrusted
-data. Instead, find and use the appropriate templating libraries to handle
-issues like internationalization, localization, and security hardening.
-
-If you do use streams, avoid the stateful parts of the streams API (other than
-error state), such as `imbue()`, `xalloc()`, and `register_callback()`.  Use
-explicit formatting functions  rather than stream manipulators or formatting
-flags to control formatting details such as number base, precision, or padding.
-
-Overload `<<` as a streaming operator for your type only if your type
-represents a value, and `<<` writes out a human-readable string representation
-of that value. Avoid exposing implementation details in the output of `<<`; if
-you need to print object internals for debugging, use named functions instead
-(a method named `DebugString()` is the most common convention).
-
 ## Preincrement and Predecrement
 
 Use prefix form (`++i`) of the increment and decrement operators with iterators
 and other template objects.
-
-**Definition:**
-
-When a variable is incremented (`++i` or `i++`) or decremented (`--i` or `i--`)
-and the value of the expression is not used, one must decide whether to
-preincrement (decrement) or postincrement (decrement).
-
-**Pros:**
-
 When the return value is ignored, the "pre" form (`++i`) is never less
-efficient than the "post" form (`i++`), and is often more efficient. This is
-because post-increment (or decrement) requires a copy of `i` to be made, which
-is the value of the expression. If `i` is an iterator or other non-scalar type,
-copying `i` could be expensive. Since the two types of increment behave the
-same when the value is ignored, why not just always pre-increment?
-
-**Cons:**
-
-The tradition developed, in C, of using post-increment when the expression
-value is not used, especially in `for` loops. Some find post-increment easier
-to read, since the "subject" (`i`) precedes the "verb" (`++`), just like in
-English.
-
-**Decision:**
-
-For simple scalar (non-object) values there is no reason to prefer one form and
-we allow either. For iterators and other template types, use pre-increment.
+efficient than the "post" form (`i++`), and is often more efficient.
 
 ## Use of const
 
