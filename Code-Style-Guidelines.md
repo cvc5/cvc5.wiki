@@ -613,63 +613,9 @@ Use `0` for integers, `0.0` for reals, `nullptr` for pointers, and
 
 ## sizeof
 
-Prefer `sizeof(<var>varname</var>)` to `sizeof(<var>type</var>)`.
-
-Use `sizeof(<var>varname</var>)` when you take the size of a particular
-variable.  `sizeof(<var>varname</var>)` will update appropriately if someone
-changes the variable type either now or later. You may use
-`sizeof(<var>type</var>)` for code unrelated to any particular variable, such
-as code that manages an external or internal data format where a variable of an
-appropriate C++ type is not convenient.
-
-```
-Struct data;
-memset(&data, 0, sizeof(data));
-memset(&data, 0, sizeof(Struct));
-if (raw_size < sizeof(int)) {
-  LOG(ERROR) << "compressed record not big enough for count: " << raw_size;
-  return false;
-}
-```
+Prefer `sizeof(varname)` to `sizeof(type)`.
 
 ## auto
-
-Use `auto` to avoid type names that are noisy, obvious, or unimportant - cases
-where the type doesn't aid in clarity for the reader. Continue to use manifest
-type declarations when it helps readability.
-
-**Pros:**
-
-- C++ type names can be long and cumbersome, especially when they involve
-  templates or namespaces.
-- When a C++ type name is repeated within a single declaration or a small code
-  region, the repetition may not be aiding readability.
-- It is sometimes safer to let the type be specified by the type of the
-  initialization expression, since that avoids the possibility of unintended
-  copies or type conversions.
-
-**Cons:**
-
-Sometimes code is clearer when types are manifest, especially when a variable's
-initialization depends on things that were declared far away. In expressions
-like:
-
-```
-auto foo = x.add_foo();
-auto i = y.Find(key);
-```
-
-it may not be obvious what the resulting types are if the type of `y` isn't
-very well known, or if `y` was declared many lines earlier.
-
-Programmers have to understand the difference between `auto` and `const auto&`
-or they'll get copies when they didn't mean to.
-
-If an `auto` variable is used as part of an interface, e.g. as a constant in a
-header, then a programmer might change its type while only intending to change
-its value, leading to a more radical API change than intended.
-
-**Decision:**
 
 `auto` is permitted when it increases readability, particularly as described
 below. Never initialize an `auto`-typed variable with a braced initializer
@@ -701,101 +647,7 @@ Specific cases where `auto` is allowed or encouraged:
   }
   ```
 
-## Braced Initializer List
-
-You may use braced initializer lists.
-
-In C++03, aggregate types (arrays and structs with no constructor) could be
-initialized with braced initializer lists.
-
-```
-struct Point { int x; int y; };
-Point p = {1, 2};
-```
-
-In C++11, this syntax was generalized, and any object type can now be created
-with a braced initializer list, known as a *braced-init-list* in the C++
-grammar. Here are a few examples of its use.
-
-```
-// Vector takes a braced-init-list of elements.
-std::vector<string> v{"foo", "bar"};
-
-// Basically the same, ignoring some small technicalities.
-// You may choose to use either form.
-std::vector<string> v = {"foo", "bar"};
-
-// Usable with 'new' expressions.
-auto p = new vector<string>{"foo", "bar"};
-
-// A map can take a list of pairs. Nested braced-init-lists work.
-std::map<int, string> m = {{1, "one"}, {2, "2"}};
-
-// A braced-init-list can be implicitly converted to a return type.
-std::vector<int> test_function() { return {1, 2, 3}; }
-
-// Iterate over a braced-init-list.
-for (int i : {-1, -2, -3}) {}
-
-// Call a function using a braced-init-list.
-void TestFunction2(std::vector<int> v) {}
-TestFunction2({1, 2, 3});
-```
-
-A user-defined type can also define a constructor and/or assignment operator
-that take `std::initializer_list<T>`, which is automatically
-created from *braced-init-list*:
-
-```
-class MyType {
- public:
-  // std::initializer_list references the underlying init list.
-  // It should be passed by value.
-  MyType(std::initializer_list<int> init_list) {
-    for (int i : init_list) append(i);
-  }
-  MyType& operator=(std::initializer_list<int> init_list) {
-    clear();
-    for (int i : init_list) append(i);
-  }
-};
-MyType m{2, 3, 5, 7};
-```
-
-Finally, brace initialization can also call ordinary constructors of data
-types, even if they do not have `std::initializer_list<T>` constructors.
-
-```
-double d{1.23};
-// Calls ordinary constructor as long as MyOtherType has no
-// std::initializer_list constructor.
-class MyOtherType {
- public:
-  explicit MyOtherType(string);
-  MyOtherType(int, string);
-};
-MyOtherType m = {1, "b"};
-// If the constructor is explicit, you can't use the "= {}" form.
-MyOtherType m{"b"};
-```
-
-Never assign a *braced-init-list* to an auto local variable. In the single
-element case, what this means can be confusing.
-
-```
-auto d = {1.23};        // d is a std::initializer_list<double>
-auto d = double{1.23};  // Good -- d is a double, not a std::initializer_list.
-```
-
-See [Braced Initializer List Format](#braced-initializer-list-format) for
-formatting.
-
 ## Lambda expressions
-
-Use lambda expressions where appropriate. Prefer explicit captures
-when the lambda will escape the current scope.
-
-**Definition:**
 
 Lambda expressions are a concise way of creating anonymous function objects.
 They're often useful when passing functions as arguments. For example:
@@ -836,29 +688,7 @@ Lambdas were introduced in C++11 along with a set of utilities
 for working with function objects, such as the polymorphic
 wrapper `std::function`.
 
-**Pros:**
-
-- Lambdas are much more concise than other ways of defining function objects to
-  be passed to STL algorithms, which can be a readability improvement.
-- Appropriate use of default captures can remove redundancy and highlight
-  important exceptions from the default.
-- Lambdas, `std::function`, and `std::bind` can be used in combination as a
-  general purpose callback mechanism; they make it easy to write functions that
-  take bound functions as arguments.
-
-**Cons:**
-
-- Variable capture in lambdas can be a source of dangling-pointer bugs,
-  particularly if a lambda escapes the current scope.
-- Default captures by value can be misleading because they do not prevent
-  dangling-pointer bugs. Capturing a pointer by value doesn't cause a deep
-  copy, so it often has the same lifetime issues as capture by reference.  This
-  is especially confusing when capturing 'this' by value, since the use of
-  'this' is often implicit.
-- It's possible for use of lambdas to get out of hand; very long nested
-  anonymous functions can make code harder to understand.
-
-**Decision:**
+Use lambda expressions where appropriate:
 
 - Use lambda expressions where appropriate, with formatting as described
   [below](#formatting-lambda-expressions).
@@ -909,142 +739,9 @@ wrapper `std::function`.
 
 Avoid complicated template programming.
 
-**Definition:**
-
-Template metaprogramming refers to a family of techniques that exploit the fact
-that the C++ template instantiation mechanism is Turing complete and can be
-used to perform arbitrary compile-time computation in the type domain.
-
-**Pros:**
-
-Template metaprogramming allows extremely flexible interfaces that are type
-safe and high performance. Facilities like
-
-[Google Test](https://code.google.com/p/googletest/), `std::tuple`,
-`std::function`, and Boost.Spirit would be impossible without it.
-
-**Cons:**
-
-The techniques used in template metaprogramming are often obscure to anyone but
-language experts. Code that uses templates in complicated ways is often
-unreadable, and is hard to debug or maintain.
-
 Template metaprogramming often leads to extremely poor compiler time error
 messages: even if an interface is simple, the complicated implementation
 details become visible when the user does something wrong.
-
-Template metaprogramming interferes with large scale refactoring by making the
-job of refactoring tools harder. First, the template code is expanded in
-multiple contexts, and it's hard to verify that the transformation makes sense
-in all of them. Second, some refactoring tools work with an AST that only
-represents the structure of the code after template expansion. It can be
-difficult to automatically work back to the original source construct that
-needs to be rewritten.
-
-**Decision:**
-
-Template metaprogramming sometimes allows cleaner and easier-to-use interfaces
-than would be possible without it, but it's also often a temptation to be
-overly clever. It's best used in a small number of low level components where
-the extra maintenance burden is spread out over a large number of uses.
-
-Think twice before using template metaprogramming or other complicated template
-techniques; think about whether the average member of your team will be able to
-understand your code well enough to maintain it after you switch to another
-project, or whether a non-C++ programmer or someone casually browsing the code
-base will be able to understand the error messages or trace the flow of a
-function they want to call.  If you're using recursive template instantiations
-or type lists or metafunctions or expression templates, or relying on SFINAE or
-on the `sizeof` trick for detecting function overload resolution, then there's
-a good chance you've gone too far.
-
-If you use template metaprogramming, you should expect to put considerable
-effort into minimizing and isolating the complexity. You should hide
-metaprogramming as an implementation detail whenever possible, so that
-user-facing headers are readable, and you should make sure that tricky code is
-especially well commented. You should carefully document how the code is used,
-and you should say something about what the "generated" code looks like. Pay
-extra attention to the error messages that the compiler emits when users make
-mistakes.  The error messages are part of your user interface, and your code
-should be tweaked as necessary so that the error messages are understandable
-and actionable from a user point of view.
-
-## Boost
-
-Use only approved libraries from the Boost library collection.
-
-**Definition:**
-
-The [ Boost library collection](https://www.boost.org/) is a popular collection
-of peer-reviewed, free, open-source C++ libraries.
-
-**Pros:**
-
-Boost code is generally very high-quality, is widely portable, and fills many
-important gaps in the C++ standard library, such as type traits and better
-binders.
-
-**Cons:**
-
-Some Boost libraries encourage coding practices which can hamper readability,
-such as metaprogramming and other advanced template techniques, and an
-excessively "functional" style of programming. 
-
-**Decision:**
-
-In order to maintain a high level of readability for all contributors who might
-read and maintain code, we only allow an approved subset of Boost features.
-Currently, the following libraries are permitted:
-
-- [Call Traits](https://www.boost.org/libs/utility/call_traits.htm)
-  from `boost/call_traits.hpp`
-- [Compressed Pair](https://www.boost.org/libs/utility/compressed_pair.htm)
-  from  `boost/compressed_pair.hpp`
-- <a href="https://www.boost.org/libs/graph/"> The Boost Graph Library
-  (BGL)</a> from `boost/graph`, except serialization (`adj_list_serialize.hpp`)
-  and parallel/distributed algorithms and data structures
-  (`boost/graph/parallel/*` and `boost/graph/distributed/*`).
-- <a href="https://www.boost.org/libs/property_map/">
-  Property Map</a> from `boost/property_map`, except
-  parallel/distributed property maps (`boost/property_map/parallel/*`).
-- <a href="https://www.boost.org/libs/iterator/"> Iterator</a> from
-  `boost/iterator`
-- The part of <a href="https://www.boost.org/libs/polygon/"> Polygon</a> that
-  deals with Voronoi diagram construction and doesn't depend on the rest of
-  Polygon: `boost/polygon/voronoi_builder.hpp`,
-  `boost/polygon/voronoi_diagram.hpp`, and
-  `boost/polygon/voronoi_geometry_type.hpp`
-- <a href="https://www.boost.org/libs/bimap/"> Bimap</a> from `boost/bimap`
-- <a href="https://www.boost.org/libs/math/doc/html/dist.html"> Statistical
-  Distributions and Functions</a> from `boost/math/distributions`
-- <a href="https://www.boost.org/libs/math/doc/html/special.html"> Special
-  Functions</a> from `boost/math/special_functions`
-- <a href="https://www.boost.org/libs/multi_index/"> Multi-index</a> from
-  `boost/multi_index`
-- <a href="https://www.boost.org/libs/heap/"> Heap</a> from `boost/heap`
-- The flat containers from <a
-  href="https://www.boost.org/libs/container/">Container</a>:
-  `boost/container/flat_map`, and `boost/container/flat_set`
-- <a href="https://www.boost.org/libs/intrusive/">Intrusive</a> from
-  `boost/intrusive`.
-- <a href="https://www.boost.org/libs/sort/">The `boost/sort` library</a>.
-- <a href="https://www.boost.org/libs/preprocessor/">Preprocessor</a> from
-  `boost/preprocessor`.
-
-We are actively considering adding other Boost features to the list, so this
-list may be expanded in the future.
-
-The following libraries are permitted, but their use is discouraged because
-they've been superseded by standard libraries in C++11:
-
-- <a href="https://www.boost.org/libs/array/"> Array</a> from
-  `boost/array.hpp`: use <a
-  href="http://en.cppreference.com/w/cpp/container/array"> `std::array`</a>
-  instead.
-- <a href="https://www.boost.org/libs/ptr_container/"> Pointer Container</a>
-  from `boost/ptr_container`: use containers of <a
-  href="http://en.cppreference.com/w/cpp/memory/unique_ptr">
-  `std::unique_ptr`</a> instead.
 
 ## std::hash
 
