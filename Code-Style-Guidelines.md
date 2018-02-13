@@ -131,8 +131,9 @@ Everything in CVC4 should reside in the CVC4 namespace or a sub-namespace.
 Generally, the sub-namespace follows the module (and thus the source directory)
 structure.
 The name of a sub-namespace should contain lowercase letters only,
-even for acronyms (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`).
-                                                                                 
+even for acronyms (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`).  
+See also [Naming of Namespaces](#naming-namespaces).
+
 Note that certain base types reside in namespace CVC4 directly instead of a
 sub-namespace despite belonging to a module.
 These base types are user-visible classes (such as `CVC4::Exception`),
@@ -256,29 +257,7 @@ class.
 
 ## Naming
 
-Classes, and type names in general, are in CamelCase. There are exceptions to
-this rule, however, where lower case names with embedded underscores are
-acceptable:
-
-- STL type names are not CamelCase, and when implementing traits and STL-like
-  typedefs (iterators for instance), you should match the STL style as closely
-  as possible:
-  ```
-  class Foo {
-    class Item;
-    typedef Item*       iterator;
-    typedef const Item* const_iterator;
-  };
-  ```
-  for low-level exception types (similar to STL's `bad_alloc`).
-  However, for derived classes of `CVC4::Exception`, the names should be
-  CamelCase.
-- Low-level unions and structs may be in a similar lower case form, e.g.,
-  `low_level_struct`.
-
-Note that acronyms (SMT, CVC4) inside type names should generally be lowercase
-after the first letter, such as in `CVC4::SmtEngine`. This is preferred to
-SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
+See [Naming of Classes](#naming-classes).
 
 ## Constructors
 
@@ -790,7 +769,59 @@ not restricted by this rule.
 
 # Naming
 
-TODO: Import (and update) naming rules from CVC4 wiki
+## <a name="naming-namespaces"></a>Namespaces
+
+The name of a namespace is uncapitalized (except for namespace `CVC4`),
+and acronyms are all in lowercase letters,
+e.g., `CVC4::smt`, `CVC4::main`, `CVC4::parser`.
+
+
+## <a name="naming-classes"></a>Classes
+
+Classes, and type names in general, are in CamelCase. There are exceptions to
+this rule, however, where lower case names with embedded underscores are
+acceptable:
+
+- STL type names are not CamelCase, and when implementing traits and STL-like
+  typedefs (iterators for instance), you should match the STL style as closely
+  as possible:
+  ```
+  class Foo {
+    class Item;
+    typedef Item*       iterator;
+    typedef const Item* const_iterator;
+  };
+  ```
+  for low-level exception types (similar to STL's `bad_alloc`).
+  However, for derived classes of `CVC4::Exception`, the names should be
+  CamelCase.
+- Low-level unions and structs may be in a similar lower case form, e.g.,
+  `low_level_struct`.
+
+Note that acronyms (SMT, CVC4) inside type names should generally be lowercase
+after the first letter, such as in `CVC4::SmtEngine`. This is preferred to
+SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
+
+
+## Members
+
+Data members are prefixed with `d_`, and are generally in lowerCamelCase
+after the prefix, e.g.,
+```
+class Foo
+{
+  int d_thisIsAnInt;
+};
+```
+
+Static members are prefixed with `s_`, and in lowerCamelCase after the prefix,
+e.g.,
+```
+class Foo
+{
+  static int s_thisIsAStaticInt;
+};
+```
 
 # Comments
 
