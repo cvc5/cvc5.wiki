@@ -745,92 +745,33 @@ details become visible when the user does something wrong.
 
 ## C++11
 
-Use libraries and language extensions from C++11 when appropriate.  Consider
-portability to other environments before using C++11 features in your project.
-
-**Definition:**
-
-C++11 contains [significant changes](https://en.wikipedia.org/wiki/C%2B%2B11)
-both to the language and libraries.
-
-**Pros:**
-
-C++11 was the official standard until august 2014, and is supported by most C++
-compilers. It standardizes some common C++ extensions that we use already,
-allows shorthands for some operations, and has some performance and safety
-improvements.
-
-**Cons:**
-
-The C++11 standard is substantially more complex than its predecessor (1,300
-pages versus 800 pages), and is unfamiliar to many developers. The long-term
-effects of some features on code readability and maintenance are unknown. We
-cannot predict when its various features will be implemented uniformly by tools
-that may be of interest, particularly in the case of projects that are forced
-to use older versions of tools.
-
-As with [Boost](#boost), some C++11 extensions encourage coding practices that
-hamper readability&#8212;for example by removing checked redundancy (such as
-type names) that may be helpful to readers, or by encouraging template
-metaprogramming. Other extensions duplicate functionality available through
-existing mechanisms, which may lead to confusion and conversion costs.
-
-**Decision:**
-
-C++11 features may be used unless specified otherwise.  In addition to what's
-described in the rest of the style guide, the following C++11 features may not
-be used:
-
-- Compile-time rational numbers (`<ratio>`), because of concerns that it's tied
-  to a more template-heavy interface style.
-- The `<cfenv>` and `<fenv.h>` headers, because many compilers do not support
-  those features reliably.
-- Ref-qualifiers on member functions, such as `void X::Foo() &` or `void
-  X::Foo() &&`, because of concerns that they're an overly obscure feature.
+We require a C++ compiler with C++11 support for CVC4 and we encourage the use
+of libraries and language extensions.
 
 ## Nonstandard Extensions
 
-Nonstandard extensions to C++ may not be used unless otherwise specified.
+Nonstandard extensions to C++ may not be used unless there is a good reason.
+Instead of using the extensions directly, create a portability wrapper macro
+(with a `CVC4_` prefix) that is appropriately guarded for compilers that do not
+support the extension.
 
-**Definition:**
-
-Compilers support various extensions that are not part of standard C++. Such
-extensions include GCC's `__attribute__`, intrinsic functions such as
-`__builtin_prefetch`, designated initializers (e.g.  `Foo f = {.field = 3}`),
-inline assembly, `__COUNTER__`, `__PRETTY_FUNCTION__`, compound statement
-expressions (e.g.  `foo = ({ int x; Bar(&x); x })`, variable-length arrays and
-`alloca()`, and the `a?:b` syntax.
-
-**Pros:**
-
-- Nonstandard extensions may provide useful features that do not exist in
-  standard C++. For example, some people think that designated initializers are
-  more readable than standard C++ features like constructors.
-- Important performance guidance to the compiler can only be specified using
-  extensions.
-
-**Cons:**
-
-- Nonstandard extensions do not work in all compilers. Use of nonstandard
-  extensions reduces portability of code.
-- Even if they are supported in all targeted compilers, the extensions are
-  often not well-specified, and there may be subtle behavior differences
-  between compilers.
-- Nonstandard extensions add to the language features that a reader must know
-  to understand the code.
-
-**Decision:**
-
-Do not use nonstandard extensions. You may use portability wrappers that are
-implemented using nonstandard extensions, so long as those wrappers are
-provided by a designated project-wide portability header.
+Example:
+```
+#ifdef __has_builtin
+#if __has_builtin(__builtin_expect)
+#define CVC4_PREDICT_FALSE(x) (__builtin_expect(x, false))
+#else
+#define CVC4_PREDICT_FALSE(x) x
+#endif
+#else
+#define CVC4_PREDICT_FALSE(x) x
+#endif
+```
 
 ## Aliases
 
 Public aliases are for the benefit of an API's user, and should be clearly
 documented.
-
-**Definition:**
 
 There are several ways to create names that are aliases of other entities:
 
@@ -840,346 +781,16 @@ using Bar = Foo;
 using other_namespace::Foo;
 ```
 
-Like other declarations, aliases declared in a header file are part of that
-header's public API unless they're in a function definition, in the private
-portion of a class, or in an explicitly-marked internal namespace. Aliases in
-such areas or in .cpp files are implementation details (because client code
-can't refer to them), and are not restricted by this rule.
-
-**Pros:**
-
-- Aliases can improve readability by simplifying a long or complicated name.
-- Aliases can reduce duplication by naming in one place a type used repeatedly
-  in an API, which *might* make it easier to change the type later.
-
-**Cons:**
-
-- When placed in a header where client code can refer to them, aliases increase
-  the number of entities in that header's API, increasing its complexity.
-- Clients can easily rely on unintended details of public aliases, making
-  changes difficult.
-- It can be tempting to create a public alias that is only intended for use in
-  the implementation, without considering its impact on the API, or on
-  maintainability.
-- Aliases can create risk of name collisions
-- Aliases can reduce readability by giving a familiar construct an unfamiliar
-  name
-- Type aliases can create an unclear API contract: it is unclear whether the
-  alias is guaranteed to be identical to the type it aliases, to have the same
-  API, or only to be usable in specified narrow ways
-
-**Decision:**
-
-Don't put an alias in your public API just to save typing in the
-implementation; do so only if you intend it to be used by your clients.  When
-defining a public alias, document the intent of the new name, including whether
-it is guaranteed to always be the same as the type it's currently aliased to,
-or whether a more limited compatibility is intended. This lets the user know
-whether they can treat the types as substitutable or whether more specific
-rules must be followed, and can help the implementation retain some degree of
-freedom to change the alias.  Don't put namespace aliases in your public API.
-(See also [Namespaces](#namespaces)).
-
-For example, these aliases document how they are intended to be used in client
-code:
-
-```
-namespace a {
-// Used to store field measurements. DataPoint may change from Bar* to some internal type.
-// Client code should treat it as an opaque pointer.
-using DataPoint = foo::bar::Bar*;
-
-// A set of measurements. Just an alias for user convenience.
-using TimeSeries = std::unordered_set<DataPoint, std::hash<DataPoint>, DataPointComparator>;
-}  // namespace a
-```
-
-These aliases don't document intended use, and half of them aren't meant for
-client use:
-
-```
-namespace a {
-// Bad: none of these say how they should be used.
-using DataPoint = foo::bar::Bar*;
-using std::unordered_set;  // Bad: just for local convenience
-using std::hash;           // Bad: just for local convenience
-typedef unordered_set<DataPoint, hash<DataPoint>, DataPointComparator> TimeSeries;
-}  // namespace a
-```
-
-However, local convenience aliases are fine in function definitions, private
-sections of classes, explicitly marked internal namespaces, and in .cpp files:
-
-```
-// In a .cpp file
-using std::unordered_set;
-```
+We prefer `using` instead of `typedef`.  Like other declarations, aliases
+declared in a header file are part of that header's public API unless they're
+in a function definition, in the private portion of a class, or in an
+explicitly-marked internal namespace. Aliases in such areas or in .cpp files
+are implementation details (because client code can't refer to them), and are
+not restricted by this rule.
 
 # Naming
 
-The most important consistency rules are those that govern naming. The style of
-a name immediately informs us what sort of thing the named entity is: a type, a
-variable, a function, a constant, a macro, etc., without requiring us to search
-for the declaration of that entity. The pattern-matching engine in our brains
-relies a great deal on these naming rules.
-
-Naming rules are pretty arbitrary, but we feel that consistency is more
-important than individual preferences in this area, so regardless of whether
-you find them sensible or not, the rules are the rules.
-
-## General Naming Rules
-
-Names should be descriptive; avoid abbreviation.
-
-Give as descriptive a name as possible, within reason. Do not worry about
-saving horizontal space as it is far more important to make your code
-immediately understandable by a new reader. Do not use abbreviations that are
-ambiguous or unfamiliar to readers outside your project, and do not abbreviate
-by deleting letters within a word.
-
-```
-int price_count_reader;    // No abbreviation.
-int num_errors;            // "num" is a widespread convention.
-int num_dns_connections;   // Most people know what "DNS" stands for.
-
-int n;                     // Meaningless.
-int nerr;                  // Ambiguous abbreviation.
-int n_comp_conns;          // Ambiguous abbreviation.
-int wgc_connections;       // Only your group knows what this stands for.
-int pc_reader;             // Lots of things can be abbreviated "pc".
-int cstmr_id;              // Deletes internal letters.
-```
-
-Note that certain universally-known abbreviations are OK, such as `i` for an
-iteration variable and `T` for a template parameter.
-
-Template parameters should follow the naming style for their category: type
-template parameters should follow the rules for [type names][#type-names], and
-non-type template parameters should follow the rules for
-[variable names](#variable-names).
-
-## File Names
-
-Filenames should be all lowercase and can include underscores (_) or dashes
-(-). Follow the convention that your project uses. If there is no consistent
-local pattern to follow, prefer "_".
-
-Examples of acceptable file names:
-
-- my_useful_class.cpp
-- my-useful-class.cpp
-- myusefulclass.cpp
-- myusefulclass_test.cpp // _unittest and _regtest are deprecated.
-
-C++ files should end in .cpp and header files should end in .h. Files that rely
-on being textually included at specific points should end in .inc (see also the
-section on self-contained headers).
-
-Do not use filenames that already exist in /usr/include, such as db.h.
-
-In general, make your filenames very specific. For example, use
-http_server_logs.h rather than logs.h. A very common case is to have a pair of
-files called, e.g., foo_bar.h and foo_bar.cpp, defining a class called FooBar.
-
-Inline functions must be in a .h file. If your inline functions are very short,
-they should go directly into your .h file.
-
-## Type Names
-
-Type names start with a capital letter and have a capital letter for each new
-word, with no underscores: MyExcitingClass, MyExcitingEnum.
-
-The names of all types — classes, structs, type aliases, enums, and type
-template parameters — have the same naming convention. Type names should start
-with a capital letter and have a capital letter for each new word. No
-underscores. For example:
-
-```
-// classes and structs
-class UrlTable { ...
-class UrlTableTester { ...
-struct UrlTableProperties { ...
-
-// typedefs
-typedef hash_map<UrlTableProperties *, string> PropertiesMap;
-
-// using aliases
-using PropertiesMap = hash_map<UrlTableProperties *, string>;
-
-// enums
-enum UrlTableErrors { ...
-```
-
-## Variable Names
-
-The names of variables (including function parameters) and data members are all
-lowercase, with underscores between words. Data members of classes (but not
-structs) additionally have trailing underscores. For instance:
-`a_local_variable`, `a_struct_data_member`, `a_class_data_member_`.
-
-
-**Common Variable Names**
-
-For example:
-
-```
-string table_name;  // OK - uses underscore.
-string tablename;   // OK - all lowercase.
-
-string tableName;   // Bad - mixed case.
-
-```
-
-**Class Data Members**
-
-Data members of classes, both static and non-static, are named like ordinary
-nonmember variables, but with a trailing underscore.
-
-```
-class TableInfo {
-  ...
- private:
-  string table_name_;  // OK - underscore at end.
-  string tablename_;   // OK.
-  static Pool<TableInfo>* pool_;  // OK.
-};
-```
-
-**Struct Data Members**
-
-Data members of structs, both static and non-static, are named like ordinary
-nonmember variables. They do not have the trailing underscores that data
-members in classes have.
-
-
-```
-struct UrlTableProperties {
-  string name;
-  int num_entries;
-  static Pool<UrlTableProperties>* pool;
-};
-```
-
-See [Structs vs. Classes](#structs-vs-classes) for a discussion of when to use
-a struct versus a class.
-
-
-**Constant Names**
-
-Variables declared constexpr or const, and whose value is fixed for the
-duration of the program, are named with a leading "k" followed by mixed case.
-For example:
-
-```
-const int kDaysInAWeek = 7;
-
-```
-
-All such variables with static storage duration (i.e. statics and globals, see
-[Storage Duration](#storage-duration) for details) should be named this way.
-This convention is optional for variables of other storage classes, e.g.
-automatic variables, otherwise the usual variable naming rules apply.
-
-
-**Function Names**
-
-Regular functions have mixed case; accessors and mutators may be named like
-variables.
-
-Ordinarily, functions should start with a capital letter and have a capital
-letter for each new word (a.k.a.
-"[Camel Case](https://en.wikipedia.org/wiki/Camel_case)" or "Pascal case").
-Such names should not have underscores. Prefer to capitalize acronyms as single
-words (i.e. StartRpc(), not StartRPC()).
-
-
-**Namespace Names**
-
-Namespace names are all lower-case. Top-level namespace names are based on the
-project name . Avoid collisions between nested namespaces and well-known
-top-level namespaces.
-The name of a top-level namespace should usually be the name of the project or
-team whose code is contained in that namespace. The code in that namespace
-should usually be in a directory whose basename matches the namespace name (or
-subdirectories thereof).
-
-Keep in mind that the
-[rule against abbreviated names applies](#general-naming-rules) to namespaces
-just as much as variable names. Code inside the namespace seldom needs to
-mention the namespace name, so there's usually no particular need for
-abbreviation anyway.
-
-Avoid nested namespaces that match well-known top-level namespaces. Collisions
-between namespace names can lead to surprising build breaks because of name
-lookup rules. In particular, do not create any nested std namespaces. Prefer
-unique project identifiers (`websearch::index`, `websearch::index_util`) over
-collision-prone names like `websearch::util`.
-
-For internal namespaces, be wary of other code being added to the same internal
-namespace causing a collision (internal helpers within a team tend to be
-related and may lead to collisions). In such a situation, using the filename to
-make a unique internal name is helpful (`websearch::index::frobber_internal`
-for use in `frobber.h`)
-
-
-**Enumerator Names**
-
-Enumerators (for both scoped and unscoped enums) should be named either like
-[constants](#constant-names) or like [macros](#macro-names):
-either `kEnumName` or `ENUM_NAME`.
-
-Preferably, the individual enumerators should be named likeu
-[constants](#constant-names). However, it is also acceptable to name them like
-[macros](#marco-names). The enumeration name, `UrlTableErrors` (and
-`AlternateUrlTableErrors`), is a type, and therefore mixed case.
-
-```
-enum UrlTableErrors {
-  kOK = 0,
-  kErrorOutOfMemory,
-  kErrorMalformedInput,
-};
-enum AlternateUrlTableErrors {
-  OK = 0,
-  OUT_OF_MEMORY = 1,
-  MALFORMED_INPUT = 2,
-};
-```
-
-Until January 2009, the style was to name enum values like
-[macros](#macro-names). This caused problems with name collisions between enum
-values and macros. Hence, the change to prefer constant-style naming was put in
-place. New code should prefer constant-style naming if possible. However, there
-is no reason to change old code to use constant-style names, unless the old
-names are actually causing a compile-time problem.
-
-
-**Macro Names**
-
-You're not really going to [define a macro](#preprocessor-macros),
-are you? If you do, they're like this: `MY_MACRO_THAT_SCARES_SMALL_CHILDREN`.
-
-Please see the [description of macros](#preprocessor-macros); in general macros
-should not be used.  However, if they are absolutely needed, then they should
-be named with all capitals and underscores.
-
-```
-##define ROUND(x) ...
-##define PI_ROUNDED 3.0
-```
-
-
-**Exceptions to Naming Rules**
-
-If you are naming something that is analogous to an existing C or C++ entity
-then you can follow the existing naming convention scheme.
-
-- bigopen(): function name, follows form of open()
-- uint: typedef
-- bigpos: struct or class, follows form of pos
-- sparse_hash_map: STL-like entity; follows STL naming conventions
-- LONGLONG_MAX: a constant, as in INT_MAX
-
+TODO: Import (and update) naming rules from CVC4 wiki
 
 # Comments
 
