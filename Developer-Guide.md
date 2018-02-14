@@ -62,8 +62,13 @@ builds/bin/cvc4 is a wrapper script created by libtool instead of an actual
 binary. If you want to use gdb (or other tools) with the wrapper script you can
 use
 
-`libtool --mode=execute gdb builds/bin/cvc4`
-`libtool --mode=execute valgrind builds/bin/cvc4`
+```
+libtool --mode=execute gdb builds/bin/cvc4
+```
+
+```
+libtool --mode=execute valgrind builds/bin/cvc4
+```
 
 This also applies to the executables generated for the unit tests.
 
@@ -82,3 +87,23 @@ example, `TESTS="theory/theory_quantifiers_bv_instantiator_white
 theory/theory_bv_bvgauss_white"`. You will find the coverage report in the html
 directory in CVC4's root directory.
 
+## Communicating with the User
+
+All output should go through Debug, Warning, Notice, Chat, and Trace.
+
+Examples:
+```
+#include "util/output.h"
+CVC4::Debug("arith") << "foo!";                                                      // prints "foo!" if arith debugging is on
+CVC4::Warning() << "Equivalence classes didn't get merged.";                         // prints unless user gave -q or in SMT-COMP mode
+CVC4::Notice() << "Hi, so you don't get bored, here are some statistics: " << stats; // if user gives -v
+CVC4::Chat() << "I feel like doing some theory propagation.";                        // if user gives -vv
+CVC4::Trace("arith") << "<ralph>I'm now calling a function!</ralph>";                // if user gives -vvv
+```
+
+For non-debug/tracing builds, CVC4::Debug/Trace are a no-op respectively and
+everything will be inlined away.
+
+## Assertions
+
+TODO: Update after new assertions have been implemented.
