@@ -354,8 +354,6 @@ Prefer small and focused functions.
 
 ## Reference Arguments
 
-**This section will be open for discussion on Wednesday Nov. 15.**
-
 All parameters passed by reference must be labeled `const`.
 
 **Definition:**
