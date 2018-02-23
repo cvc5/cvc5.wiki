@@ -344,7 +344,7 @@ Do not alternate between sections.
 
 ## Parameter Ordering
 
-When defining a function, prefer the following order is: inputs, then outputs.
+When defining a function, prefer the following order: inputs, then outputs.
 
 
 ## Write Short Functions
