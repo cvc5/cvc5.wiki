@@ -472,9 +472,9 @@ Do not use C++ exceptions internally.
 Internal errors should be handled as such.
 Use assertions (`Assert`) for internal contracts.
 Use `AlwaysAssert` for serious errors in internal code that
-should never occur and requires to abort execution. Do not
-use `AlwaysAssert` in performance critical code,
-use them sparingly.
+should never occur and that require the execution to abort. Do not
+use `AlwaysAssert` in performance critical code;
+use it sparingly.
 
 Do not use `Assert(false)`. Use `Unrechable()` or an appropriate
 condition for the assertion instead.
