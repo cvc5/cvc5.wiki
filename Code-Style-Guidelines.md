@@ -579,7 +579,7 @@ and `const` variables.
 See also [Naming of Macros](#naming-macros).
 
 Exporting macros from headers (i.e. defining them in a header without
-`#undef`ing them before the end of the header) is extremely strongly
+`#undef`ing them before the end of the header) is strongly
 discouraged. If you do export a macro from a header, it must have a globally
 unique name. To achieve this, it must be named with a prefix consisting of your
 project's namespace name (but upper case).
