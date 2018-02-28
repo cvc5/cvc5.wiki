@@ -19,7 +19,7 @@ CVC4 has a wide variety of features including:
 
 * support for quantifiers through heuristic instantiation;
 * an interactive text-based interface;
-* a rich [C++ API](http://cvc4.cs.stanford.edu/cvc4-builds/documentation/public/latest/) for embedding in other systems;
+* a rich [C++ API](http://cvc4.cs.stanford.edu/downloads/builds/documentation/public/latest-unstable) for embedding in other systems;
 * model generation abilities;
 * source compatibility with much of the CVC3 API via a "compatibility library";
 * essentially no limit on its use for research or commercial purposes (see [license](https://github.com/CVC4/CVC4/blob/master/COPYING)).
