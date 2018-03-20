@@ -793,6 +793,11 @@ and its implementation in `foo_solver.cpp`.
 
 File extensions `.cpp` and `.h` are generally preferred.
 
+## Enums
+
+The names of enums are in CamelCase.
+Enumerators in enums are of the form `ALL_CAPS_WITH_UNDERSCORES`.
+
 # Comments
 
 Though a pain to write, comments are absolutely vital to keeping our code
