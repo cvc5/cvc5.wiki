@@ -827,4 +827,4 @@ a name, it is almost always your name that is given.
 # Formatting
 
 We use `clang-format` to format our code.
-See also [Developer Guide](./../Developer-Guide#formatting-with-clang-format).
+See also [Developer Guide](../Developer-Guide#formatting-with-clang-format).
