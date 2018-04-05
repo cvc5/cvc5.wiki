@@ -107,3 +107,19 @@ everything will be inlined away.
 ## Assertions
 
 TODO: Update after new assertions have been implemented.
+
+## Testing
+
+In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests.
+
+### Regression Tests
+
+See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details.
+
+### Unit Tests
+
+TODO: Explain details
+
+### System Tests
+
+TODO: Explain details
