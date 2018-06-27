@@ -28,8 +28,8 @@ namespaces).
 Example:
 
 ```
-##ifndef __CVC4__THEORY__BV__THEORY_BV_H
-##define __CVC4__THEORY__BV__THEORY_BV_H
+#ifndef __CVC4__THEORY__BV__THEORY_BV_H
+#define __CVC4__THEORY__BV__THEORY_BV_H
 
 namespace CVC4 {
 namespace theory {
@@ -39,7 +39,7 @@ namespace bv {
 } // namespace theory
 } // namespace CVC4
 
-##endif /* __CVC4__THEORY__BV__THEORY_BV_H */
+#endif /* __CVC4__THEORY__BV__THEORY_BV_H */
 ```
 
 For test classes. Unit test classes (under `test/unit/`) are implemented as
