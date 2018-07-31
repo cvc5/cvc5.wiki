@@ -311,6 +311,11 @@ this helps catch common errors. The specifiers serve as documentation; if no
 specifier is present, the reader has to check all ancestors of the class in
 question to determine if the function or destructor is virtual or not.
 
+Virtual functions without an implementation in the base class (a pure virtual
+function) must be annotated with the
+[pure-specifier](https://en.cppreference.com/w/cpp/language/abstract_class)
+`= 0`.
+
 ## Operator Overloading
 
 Overload operators judiciously. Define overloaded operators only if their
