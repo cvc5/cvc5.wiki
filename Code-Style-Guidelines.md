@@ -174,7 +174,8 @@ instead of
 
 ```
 namespace myproject {
-class FooBar {
+class FooBar
+{
  public:
   static void Function1();
   static void Function2();
@@ -217,7 +218,8 @@ time it goes out of scope.
 
 ```
 // Inefficient implementation:
-for (int i = 0; i < 1000000; ++i) {
+for (int i = 0; i < 1000000; ++i)
+{
   Foo f;  // My ctor and dtor get called 1000000 times each.
   f.DoSomething(i);
 }
@@ -228,7 +230,8 @@ loop:
 
 ```
 Foo f;  // My ctor and dtor get called once each.
-for (int i = 0; i < 1000000; ++i) {
+for (int i = 0; i < 1000000; ++i)
+{
   f.DoSomething(i);
 }
 ```
@@ -458,12 +461,18 @@ Decision trees based on type are a strong indication that your code is on the
 wrong track.
 
 ```
-if (typeid(*data) == typeid(D1)) {
+if (typeid(*data) == typeid(D1))
+{
   ...
-} else if (typeid(*data) == typeid(D2)) {
+}
+else if (typeid(*data) == typeid(D2))
+{
   ...
-} else if (typeid(*data) == typeid(D3)) {
-...
+}
+else if (typeid(*data) == typeid(D3))
+{
+  ...
+}
 ```
 
 Code such as this usually breaks when additional subclasses are added to the
@@ -579,7 +588,8 @@ Specific cases where `auto` is allowed or encouraged:
   particularly well paired with local `key` and `value` aliases for `.first`
   and `.second` (often const-ref).
   ```
-  for (const auto& item : some_map) {
+  for (const auto& item : some_map)
+  {
     const KeyType& key = item.first;
     const ValType& value = item.second;
     // The rest of the loop can now just refer to key and value,
@@ -594,7 +604,8 @@ Lambda expressions are a concise way of creating anonymous function objects.
 They're often useful when passing functions as arguments. For example:
 
 ```
-std::sort(v.begin(), v.end(), [](int x, int y) {
+std::sort(v.begin(), v.end(), [](int x, int y)
+{
   return Weight(x) < Weight(y);
 });
 ```
@@ -607,7 +618,8 @@ require each variable to be listed, as either a value or reference capture:
 int weight = 3;
 int sum = 0;
 // Captures `weight` by value and `sum` by reference.
-std::for_each(v.begin(), v.end(), [weight, &sum](int x) {
+std::for_each(v.begin(), v.end(), [weight, &sum](int x)
+{
   sum += weight * x;
 });
 ```
@@ -620,7 +632,8 @@ const std::vector<int> lookup_table = ...;
 std::vector<int> indices = ...;
 // Captures `lookup_table` by reference, sorts `indices` by the value
 // of the associated element in `lookup_table`.
-std::sort(indices.begin(), indices.end(), [&](int a, int b) {
+std::sort(indices.begin(), indices.end(), [&](int a, int b)
+{
   return lookup_table[a] < lookup_table[b];
 });
 ```
@@ -748,7 +761,8 @@ acceptable:
   typedefs (iterators for instance), you should match the STL style as closely
   as possible:
   ```
-  class Foo {
+  class Foo
+  {
     class Item;
     typedef Item*       iterator;
     typedef const Item* const_iterator;
