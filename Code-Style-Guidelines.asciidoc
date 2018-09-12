@@ -2,7 +2,7 @@
 :toc-title:
 :toclevels: 0
 
-This Style Guide is based on the https://google.github.io/styleguide/cppguide.html[Google C++ Style
+This Style Guide is based on the https://google.github.io/styleguide/cppguide.html[Google {cpp} Style
 Guide].
 
 # Table of Contents
@@ -35,6 +35,7 @@ namespaces).
 
 Example:
 
+[source,c++]
 ```
 #ifndef __CVC4__THEORY__BV__THEORY_BV_H
 #define __CVC4__THEORY__BV__THEORY_BV_H
@@ -79,10 +80,15 @@ For every function that violates that rule, add a justification as a comment.
 ## Names and Order of Includes
 
 Header files in CVC4 are to be declared as either private or public:
+
+[source,c++]
 ```
 #include "cvc4_private.h"
 ```
+
 or
+
+[source,c++]
 ```
 #include "cvc4_public.h"
 ```
@@ -91,15 +97,17 @@ All header files declared as public are part of the public API of CVC4
 and can not include private CVC4 header files.
 
 Use the following order for readability and to avoid hidden dependencies:
+
 . cvc4_public.h or cvc4_private.h (before the link:#the-define-guard[header guard]).
 . related header
 . C library headers
-. C++ library headers
+. {cpp} library headers
 . other libraries' headers
 . your project's headers
 
 For example, in `+src/smt/smt_engine_check_proof.cpp+`:
 
+[source,c++]
 ```
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -169,6 +177,7 @@ to instances of the class or the class's static data.
 
 For a header myproject/foo_bar.h, for example, write
 
+[source,c++]
 ```
 namespace myproject {
 namespace foo_bar {
@@ -180,6 +189,7 @@ void Function2();
 
 instead of
 
+[source,c++]
 ```
 namespace myproject {
 class FooBar
@@ -201,21 +211,25 @@ variables in the declaration.
 Declare variables as close to the first use as possible.
 Initialization should be used instead of declaration and assignment, e.g.:
 
+[source,c++]
 ```
 int i;
 i = f();      // Bad -- initialization separate from declaration.
 ```
 
+[source,c++]
 ```
 int j = g();  // Good -- declaration has initialization.
 ```
 
+[source,c++]
 ```
 std::vector<int> v;
 v.push_back(1);  // Bad -- Prefer initializing using brace initialization.
 v.push_back(2);
 ```
 
+[source,c++]
 ```
 std::vector<int> v = {1, 2};  // Good -- v starts initialized.
 ```
@@ -224,6 +238,7 @@ There is one caveat: if the variable is an object, its constructor is invoked
 every time it enters scope and is created, and its destructor is invoked every
 time it goes out of scope.
 
+[source,c++]
 ```
 // Inefficient implementation:
 for (int i = 0; i < 1000000; ++i)
@@ -236,6 +251,7 @@ for (int i = 0; i < 1000000; ++i)
 It may be more efficient to declare such a variable used in a loop outside that
 loop:
 
+[source,c++]
 ```
 Foo f;  // My ctor and dtor get called once each.
 for (int i = 0; i < 1000000; ++i)
@@ -252,7 +268,7 @@ should only be used sparely and their usage should be well justified. They
 cause hard-to-find bugs due to indeterminate order of construction and
 destruction.
 The order in which class constructors and initializers for static variables are
-called is only partially specified in C++ and can even change from build to
+called is only partially specified in {cpp} and can even change from build to
 build, which can cause bugs that are difficult to find.
 
 Likewise, global and static variables are destroyed when the program
@@ -313,7 +329,7 @@ Make your destructor `+virtual+` if necessary. If your class has virtual methods
 its destructor  should be virtual.
 
 Explicitly annotate overrides of virtual functions or virtual destructors with
-an `+override+` or (less frequently) `+final+` specifier.  Older (pre-C++11) code
+an `+override+` or (less frequently) `+final+` specifier.  Older (pre-{cpp}11) code
 will use the `+virtual+` keyword as an inferior alternative annotation. For
 clarity, use exactly one of `+override+`, `+final+`, or `+virtual+` when declaring an
 override.  Rationale: A function or destructor marked `+override+` or `+final+`
@@ -386,18 +402,18 @@ same value depending on when it was evaluated. (For example, don't write
 Prefer to have single, fixed owners for dynamically allocated objects.
 Prefer to transfer ownership with smart pointers.
 
-**"Ownership"** is a bookkeeping technique for managing dynamically allocated
+*"Ownership"*: is a bookkeeping technique for managing dynamically allocated
 memory (and other resources). The owner of a dynamically allocated object is an
 object or function that is responsible for ensuring that it is deleted when no
 longer needed. Ownership can sometimes be shared, in which case the last owner
 is typically responsible for deleting it. Even when ownership is not shared, it
 can be transferred from one piece of code to another.
 
-**"Smart" pointers** are classes that act like pointers, e.g. by overloading
+*"Smart" pointers*: are classes that act like pointers, e.g. by overloading
 the * and -> operators. Some smart pointer types can be used to automate
 ownership bookkeeping, to ensure these responsibilities are met.
 http://en.cppreference.com/w/cpp/memory/unique_ptr[std::unique_ptr] is a
-smart pointer type introduced in C++11, which expresses exclusive ownership of
+smart pointer type introduced in {cpp}11, which expresses exclusive ownership of
 a dynamically allocated object; the object is deleted when the std::unique_ptr
 goes out of scope. It cannot be copied, but can be moved to represent ownership
 transfer. http://en.cppreference.com/w/cpp/memory/shared_ptr[std::shared_ptr]
@@ -427,7 +443,7 @@ Never use std::auto_ptr. Instead, use std::unique_ptr.
 
 
 
-# Other C++ Features
+# Other {cpp} Features
 
 ## Friends
 
@@ -442,7 +458,7 @@ other classes solely through their public members.
 
 In the future we want CVC4 internals to be exception-free.
 
-Do not use C++ exceptions internally.
+Do not use {cpp} exceptions internally.
 Internal errors should be handled as such.
 Use assertions (`+Assert+`) for internal contracts.
 Use `+AlwaysAssert+` for serious errors in internal code that
@@ -456,7 +472,7 @@ condition for the assertion instead.
 Only guard the public API with exceptions.
 All exceptions should inherit from `+CVC4::Exception+`.
 
-Do not use throw specifiers since they are deprecated in C++11.
+Do not use throw specifiers since they are deprecated in {cpp}11.
 Document exceptions that can be thrown.
 
 
@@ -468,6 +484,7 @@ such as `+typeid+` or `+dynamic_cast+`.
 Decision trees based on type are a strong indication that your code is on the
 wrong track.
 
+[source,c++]
 ```
 if (typeid(*data) == typeid(D1))
 {
@@ -491,16 +508,16 @@ difficult to find and modify all the affected code segments.
 ## Casting
 
 
-C++ introduced a different cast system from C that distinguishes the types of
+{cpp} introduced a different cast system from C that distinguishes the types of
 cast operations.
 The problem with C casts is the ambiguity of the operation; sometimes you are
 doing a *conversion* (e.g., `+(int)3.5+`) and sometimes you are doing a
-*cast* (e.g., `+(int)"hello"+`). Brace initialization and C++ casts can
-often help avoid this ambiguity. Additionally, C++ casts are more visible when
+*cast* (e.g., `+(int)"hello"+`). Brace initialization and {cpp} casts can
+often help avoid this ambiguity. Additionally, {cpp} casts are more visible when
 searching for them.
 
 Do not use C-style casts. Instead,
-use C++-style casts like `+static_cast<float>(double_value)+`, or brace
+use {cpp}-style casts like `+static_cast<float>(double_value)+`, or brace
 initialization for conversion of arithmetic types like `int64 y = int64{1} <<
 42`.
 Do not use cast formats like `+int y = (int)x+` or `+int y = int(x)+` (but the
@@ -525,10 +542,10 @@ use of `+dynamic_cast+`.
 
 ## Preincrement and Predecrement
 
-Use prefix form (`+++i+`) of the increment and decrement operators with iterators
+Use prefix form (`{plus}{plus}i`) of the increment and decrement operators with iterators
 and other template objects.
-When the return value is ignored, the "pre" form (`+++i+`) is never less
-efficient than the "post" form (`+i+++`), and is often more efficient.
+When the return value is ignored, the "pre" form (`{plus}{plus}i`) is never less
+efficient than the "post" form (`i{plus}{plus}`), and is often more efficient.
 
 ## Use of const
 
@@ -581,20 +598,21 @@ list.
 
 Specific cases where `+auto+` is allowed or encouraged:
 
-- (Encouraged) For iterators and other long/cluttery type names, particularly
-  when the type is clear from context (calls to `+find+`, `+begin+`, or `+end+` for
-  instance).
-- (Allowed) When the type is clear from local context (in the same expression
-  or within a few lines).  Initialization of a pointer or smart pointer with
-  calls to `+new+` commonly falls into this category, as does use of `+auto+` in a
-  range-based loop over a container whose type is spelled out nearby.
-- (Allowed) When the type doesn't matter because it isn't being used for
-  anything other than equality comparison.
-- (Encouraged) When iterating over a map with a range-based loop (because it is
-  often assumed that the correct type is `+std::pair<KeyType, ValueType>+`
-  whereas it is actually `+std::pair<const KeyType, ValueType>+`). This is
-  particularly well paired with local `+key+` and `+value+` aliases for `+.first+`
-  and `+.second+` (often const-ref).
+- *(Encouraged)* For iterators and other long/cluttery type names, particularly
+when the type is clear from context (calls to `+find+`, `+begin+`, or `+end+` for
+instance).
+- *(Allowed)* When the type is clear from local context (in the same expression
+or within a few lines).  Initialization of a pointer or smart pointer with
+calls to `+new+` commonly falls into this category, as does use of `+auto+` in a
+range-based loop over a container whose type is spelled out nearby.
+- *(Allowed)* When the type doesn't matter because it isn't being used for
+anything other than equality comparison.
+- *(Encouraged)* When iterating over a map with a range-based loop (because it is
+often assumed that the correct type is `+std::pair<KeyType, ValueType>+`
+whereas it is actually `+std::pair<const KeyType, ValueType>+`). This is
+particularly well paired with local `+key+` and `+value+` aliases for `+.first+`
+and `+.second+` (often const-ref).
+[source,c++]
   ```
   for (const auto& item : some_map)
   {
@@ -611,6 +629,7 @@ Specific cases where `+auto+` is allowed or encouraged:
 Lambda expressions are a concise way of creating anonymous function objects.
 They're often useful when passing functions as arguments. For example:
 
+[source,c++]
 ```
 std::sort(v.begin(), v.end(), [](int x, int y)
 {
@@ -622,6 +641,7 @@ They further allow capturing variables from the enclosing scope either
 explicitly by name, or implicitly using a default capture. Explicit captures
 require each variable to be listed, as either a value or reference capture:
 
+[source,c++]
 ```
 int weight = 3;
 int sum = 0;
@@ -635,6 +655,7 @@ std::for_each(v.begin(), v.end(), [weight, &sum](int x)
 Default captures implicitly capture any variable referenced in the lambda body,
 including `+this+` if any members are used:
 
+[source,c++]
 ```
 const std::vector<int> lookup_table = ...;
 std::vector<int> indices = ...;
@@ -646,7 +667,7 @@ std::sort(indices.begin(), indices.end(), [&](int a, int b)
 });
 ```
 
-Lambdas were introduced in C++11 along with a set of utilities
+Lambdas were introduced in {cpp}11 along with a set of utilities
 for working with function objects, such as the polymorphic
 wrapper `+std::function+`.
 
@@ -670,7 +691,7 @@ Use lambda expressions where appropriate:
   // and the enclosing object could have been destroyed.
   ```
   prefer to write:
-
+  
   ```
   {
     Foo foo;
@@ -703,19 +724,21 @@ Template metaprogramming often leads to extremely poor compiler time error
 messages: even if an interface is simple, the complicated implementation
 details become visible when the user does something wrong.
 
-## C++11
+## {cpp}11
 
-We require a C++ compiler with C++11 support for CVC4 and we encourage the use
+We require a {cpp} compiler with {cpp}11 support for CVC4 and we encourage the use
 of libraries and language extensions.
 
 ## Nonstandard Extensions
 
-Nonstandard extensions to C++ may not be used unless there is a good reason.
+Nonstandard extensions to {cpp} may not be used unless there is a good reason.
 Instead of using the extensions directly, create a portability wrapper macro
 (with a `+CVC4_+` prefix) that is appropriately guarded for compilers that do not
 support the extension.
 
 Example:
+
+[source,c++]
 ```
 #ifdef __has_builtin
 #if __has_builtin(__builtin_expect)
@@ -735,6 +758,7 @@ documented.
 
 There are several ways to create names that are aliases of other entities:
 
+[source,c++]
 ```
 typedef Foo Bar;
 using Bar = Foo;
@@ -789,6 +813,8 @@ SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
 
 Data members are prefixed with `+d_+`, and are generally in lowerCamelCase
 after the prefix, e.g.,
+
+[source,c++]
 ```
 class Foo
 {
@@ -798,6 +824,8 @@ class Foo
 
 Static members are prefixed with `+s_+`, and in lowerCamelCase after the prefix,
 e.g.,
+
+[source,c++]
 ```
 class Foo
 {
@@ -843,6 +871,7 @@ to get more details upon request. A TODO/FIXME is not a commitment that the
 person referenced will fix the problem. Thus when you create a TODO/FIXME with
 a name, it is almost always your name that is given.
 
+[source,c++]
 ```
 // TODO(kl@gmail.com): Use a "*" here for concatenation operator.
 // TODO(Zeke) change this to use relations.
