@@ -1,16 +1,24 @@
-This Style Guide is based on the [Google C++ Style
-Guide](https://google.github.io/styleguide/cppguide.html).
+:toc: macro
+:toc-title:
+:toclevels: 0
+
+This Style Guide is based on the https://google.github.io/styleguide/cppguide.html[Google C++ Style
+Guide].
+
+# Table of Contents
+
+toc::[]
 
 # Header Files
 
 ## Self-Contained Headers
 
-All header files should be self-contained. A header should have [header
-guards](#the-define-guard) and include all other headers it needs.
+All header files should be self-contained. A header should have link:#the-define-guard[header
+guards] and include all other headers it needs.
 
 In general, header files should contain declarations only.
 The only exception to that rule are template functions and
-[functions that can be inlined](#inline-functions).
+link:#inline-functions[functions that can be inlined].
 
 A template that is explicitly instantiated for all relevant sets of template
 arguments, or that is a private implementation detail of a class, is allowed to
@@ -62,7 +70,7 @@ should be functions that are likely to
 be inlined by the compiler.
 Note that a function that is defined entirely inside a class, struct or union
 definition is
-[implicitly an inline function](http://en.cppreference.com/w/cpp/language/inline).
+http://en.cppreference.com/w/cpp/language/inline[implicitly an inline function].
 
 As a basic rule, do not define functions in the header if they have more than
 5 lines or contain loop or switch statements.
@@ -83,12 +91,12 @@ All header files declared as public are part of the public API of CVC4
 and can not include private CVC4 header files.
 
 Use the following order for readability and to avoid hidden dependencies:
-1. cvc4_public.h or cvc4_private.h (before the [header guard](#the-define-guard)).
-2. related header
-3. C library headers
-4. C++ library headers
-5. other libraries' headers
-6. your project's headers
+. cvc4_public.h or cvc4_private.h (before the link:#the-define-guard[header guard]).
+. related header
+. C library headers
+. C++ library headers
+. other libraries' headers
+. your project's headers
 
 For example, in `src/smt/smt_engine_check_proof.cpp`:
 
@@ -132,7 +140,7 @@ Generally, the sub-namespace follows the module (and thus the source directory)
 structure.
 The name of a sub-namespace should contain lowercase letters only,
 even for acronyms (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`).  
-See also [Naming of Namespaces](#naming-namespaces).
+See also <<naming-namespaces,Naming of Namespaces>>.
 
 Note that certain base types reside in namespace CVC4 directly instead of a
 sub-namespace despite belonging to a module.
@@ -140,7 +148,7 @@ These base types are user-visible classes (such as `CVC4::Exception`),
 core functionality classes, and utility classes from `src/util/`.
 
 Terminate namespaces with comments as shown in the
-[header guards example](#the-define-guard).
+link:#the-define-guard[header guards example].
 
 Always enclose functions and methods in the same namespace hierarchy that
 they've been declared in.
@@ -239,7 +247,7 @@ for (int i = 0; i < 1000000; ++i)
 ## Static and Global Variables
 
 Variables of class type with
-[static storage](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration)
+http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration[static storage]
 should only be used sparely and their usage should be well justified. They
 cause hard-to-find bugs due to indeterminate order of construction and
 destruction.
@@ -260,7 +268,7 @@ class.
 
 ## Naming
 
-See [Naming of Classes](#naming-classes).
+See <<naming-classes,Naming of Classes>>.
 
 ## Constructors
 
@@ -288,7 +296,7 @@ perform copies and moves.
 If a class requires a user-defined destructor, a user-defined copy constructor,
 a user-defined copy assignment operator, a user-defined move constructor,
 or a user-defined move assignment operator, you should implement all of
-them ([Rule of Five](http://en.cppreference.com/w/cpp/language/rule_of_three)).
+them (http://en.cppreference.com/w/cpp/language/rule_of_three)[Rule of Five]).
 
 ## Structs vs. Classes
 
@@ -316,7 +324,7 @@ question to determine if the function or destructor is virtual or not.
 
 Virtual functions without an implementation in the base class (a pure virtual
 function) must be annotated with the
-[pure-specifier](https://en.cppreference.com/w/cpp/language/abstract_class)
+https://en.cppreference.com/w/cpp/language/abstract_class[pure-specifier]
 `= 0`.
 
 ## Operator Overloading
@@ -335,12 +343,12 @@ cannot match the evaluation-order semantics of the built-in operators.
 Declarations of class members should be organized as follows.
 Members are declared in the following order:
 
-1. Friend declarations
-2. Types (typedefs and nested structs and classes)
-3. Constants
-4. Constructors, destructors, copy and move constructors and operators
-5. Methods (static go before non-static methods)
-6. Data members (static go before non-static data members)
+. Friend declarations
+. Types (typedefs and nested structs and classes)
+. Constants
+. Constructors, destructors, copy and move constructors and operators
+. Methods (static go before non-static methods)
+. Data members (static go before non-static data members)
 
 A class definition should start with a `public` section,
 followed by `protected`, then `private`.
@@ -388,11 +396,11 @@ can be transferred from one piece of code to another.
 **"Smart" pointers** are classes that act like pointers, e.g. by overloading
 the * and -> operators. Some smart pointer types can be used to automate
 ownership bookkeeping, to ensure these responsibilities are met.
-[std::unique_ptr](http://en.cppreference.com/w/cpp/memory/unique_ptr) is a
+http://en.cppreference.com/w/cpp/memory/unique_ptr[std::unique_ptr] is a
 smart pointer type introduced in C++11, which expresses exclusive ownership of
 a dynamically allocated object; the object is deleted when the std::unique_ptr
 goes out of scope. It cannot be copied, but can be moved to represent ownership
-transfer. [std::shared_ptr](http://en.cppreference.com/w/cpp/memory/shared_ptr)
+transfer. http://en.cppreference.com/w/cpp/memory/shared_ptr[std::shared_ptr]
 is a smart pointer type that expresses shared ownership of a dynamically
 allocated object. std::shared_ptrs can be copied; ownership of the object is
 shared among all copies, and the object is deleted when the last
@@ -507,12 +515,12 @@ latter is okay when invoking a constructor of a class type).
   to a subclass.  In this last case, you must be sure your object is actually
   an instance of the subclass.
 - Use `const_cast` to remove the `const` qualifier (see
-  [const](#use-of-const)).
+  link:#use-of-const[const]).
 - Use `reinterpret_cast` to do unsafe conversions of pointer types to and from
   integer and other pointer types. Use this only if you know what you are doing
   and you understand the aliasing issues.
 
-See the [RTTI section](#Run-Time_Type_Information__RTTI_) for guidance on the
+See the link:#run-time-type-information-rtti[RTTI section] for guidance on the
 use of `dynamic_cast`.
 
 ## Preincrement and Predecrement
@@ -548,7 +556,7 @@ like, when you need a guarantee on the size of an integer.
 
 Avoid defining macros, especially in headers; prefer inline functions, enums,
 and `const` variables.  
-See also [Naming of Macros](#naming-macros).
+See also <<naming-macros,Naming of Macros>>.
 
 Exporting macros from headers (i.e. defining them in a header without
 `#undef`ing them before the end of the header) is strongly
@@ -645,10 +653,9 @@ wrapper `std::function`.
 Use lambda expressions where appropriate:
 
 - Use lambda expressions where appropriate, with formatting as described
-  [below](#formatting-lambda-expressions).
+  link:#lambda-expressions[below].
 - Prefer explicit captures if the lambda may escape the current scope.  For
   example, instead of:
-
   ```
   {
     Foo foo;
@@ -656,13 +663,12 @@ Use lambda expressions where appropriate:
     executor->Schedule([&] { Frobnicate(foo); })
     ...
   }
-  // BAD! The fact that the lambda makes use of a reference to `foo` and
-  // possibly `this` (if `Frobnicate` is a member function) may not be
+  // BAD! The fact that the lambda makes use of a reference to 'foo' and
+  // possibly 'this' (if 'Frobnicate' is a member function) may not be
   // apparent on a cursory inspection. If the lambda is invoked after
-  // the function returns, that would be bad, because both `foo`
+  // the function returns, that would be bad, because both 'foo'
   // and the enclosing object could have been destroyed.
   ```
-
   prefer to write:
 
   ```
@@ -687,7 +693,7 @@ Use lambda expressions where appropriate:
   long, prefer to give the lambda a name, or to use a named function instead of
   a lambda.
 - Specify the return type of the lambda explicitly if that will make it more
-  obvious to readers, as with [`auto`](#auto).
+  obvious to readers, as with link:#auto[`auto`].
 
 ## Template metaprogramming
 
@@ -744,14 +750,14 @@ not restricted by this rule.
 
 # Naming
 
-## <a name="naming-namespaces"></a>Namespaces
+## [[naming-namespaces]]Namespaces
 
 The name of a namespace is uncapitalized (except for namespace `CVC4`),
 and acronyms are all in lowercase letters,
 e.g., `CVC4::smt`, `CVC4::main`, `CVC4::parser`.
 
 
-## <a name="naming-classes"></a>Classes
+## [[naming-classes]]Classes
 
 Classes, and type names in general, are in CamelCase. There are exceptions to
 this rule, however, where lower case names with embedded underscores are
@@ -799,7 +805,7 @@ class Foo
 };
 ```
 
-## <a name="naming-macros"></a>Macros
+## [[naming-macros]]Macros
 
 Preprocessor macro names are `ALWAYS_UPPERCASE`, and generally
 prefixed with `CVC4_` to avoid name clashes.
@@ -846,4 +852,4 @@ a name, it is almost always your name that is given.
 # Formatting
 
 We use `clang-format` to format our code.
-See also [Developer Guide](Developer-Guide#formatting-with-clang-format).
+See also link:Developer-Guide#formatting-with-clang-format[Developer Guide].
