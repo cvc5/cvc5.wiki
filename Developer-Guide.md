@@ -1,7 +1,7 @@
 # Contributing to CVC4 #
 
-Contributors to CVC4 are expected to create their own fork of the CVC4 repository.
-All changes that should be merged into master should be submitted and reviewed via pull requests. The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
+Contributors to CVC4 are expected to [create their own fork](https://help.github.com/articles/fork-a-repo/) of the CVC4 repository.
+All changes that should be merged into master should be submitted and reviewed via [pull requests](https://help.github.com/articles/creating-a-pull-request/). The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
 
 ## Pull Requests ##
 
@@ -114,9 +114,11 @@ In this section, we explain the three different types of tests we do in CVC4: re
 
 ### Regression Tests
 
-See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details.
+Regression tests consist of input files with expected outcomes, so they perform end-to-end testing. See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details.
 
 ### Unit Tests
+
+Unit tests test a small portion (a unit) of the code base. We use [CxxTest](https://cxxtest.com/) to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
 
 TODO: Explain details
 
