@@ -47,8 +47,10 @@ git clang-format HEAD~10 # Format the changes in the last ten commits
 ```
 
 For (neo)vim there is the
-(vim-clang-format)[https://github.com/rhysd/vim-clang-format] plugin for
-formatting files and blocks of code.
+[vim-clang-format](https://github.com/rhysd/vim-clang-format) plugin for
+formatting files and blocks of code. 
+For emacs there is the analogous 
+[clang-format.el](https://github.com/sonatard/clang-format).
 
 Clang-format uses a configuration file that describes the formatting style.
 Make sure that you use the `.clang-format` file in the CVC4 repository (this
