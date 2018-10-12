@@ -56,38 +56,17 @@ Clang-format uses a configuration file that describes the formatting style.
 Make sure that you use the `.clang-format` file in the CVC4 repository (this
 should happen automatically with `git clang-format`).
 
-## Debugging CVC4 ##
-
-### Libtool Wrapper Script ###
-By default CVC4 is built as a non-static binary. As a result the executable
-builds/bin/cvc4 is a wrapper script created by libtool instead of an actual
-binary. If you want to use gdb (or other tools) with the wrapper script you can
-use
-
-```
-libtool --mode=execute gdb builds/bin/cvc4
-```
-
-```
-libtool --mode=execute valgrind builds/bin/cvc4
-```
-
-This also applies to the executables generated for the unit tests.
-
-
-### Checking the Code Coverage of Units Tests ###
+### Checking the Code Coverage of Unit/System/Regression Tests ###
 If you want to check how many lines of code are covered by your unit tests you
 can configure and build CVC4 with
 
 ```
-./configure debug --enable-coverage
-TESTS="..." make -e lcov
+./configure.sh debug --coverage
+cd build
+make coverage -j16 ARGS="-R <REGEX>"
 ```
 
-`TESTS` can be a space separated list of unit tests you want to run.  For
-example, `TESTS="theory/theory_quantifiers_bv_instantiator_white
-theory/theory_bv_bvgauss_white"`. You will find the coverage report in the html
-directory in CVC4's root directory.
+`<REGEX>` is a regular expression that matches one or more unit/system/regression tests. You will find the coverage report in `build/coverage`.
 
 ## Communicating with the User
 
