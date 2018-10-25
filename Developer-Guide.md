@@ -68,6 +68,8 @@ make coverage -j16 ARGS="-R <REGEX>"
 
 `<REGEX>` is a regular expression that matches one or more unit/system/regression tests. You will find the coverage report in `build/coverage`.
 
+Nightly coverage reports are available [on our website](http://cvc4.cs.stanford.edu/downloads/builds/coverage/).
+
 ## Communicating with the User
 
 All output should go through Debug, Warning, Notice, Chat, and Trace.
@@ -105,8 +107,4 @@ TODO: Explain details
 
 ### System Tests
 
-TODO: Explain details
-
-### Coverage
-
-CVC4 can be configured to produce a coverage report (see `configure.sh --help` for details). Nightly coverage reports are available [on our website](http://cvc4.cs.stanford.edu/downloads/builds/coverage/).
+TODO: Explain details 
