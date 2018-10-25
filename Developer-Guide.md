@@ -106,3 +106,7 @@ TODO: Explain details
 ### System Tests
 
 TODO: Explain details
+
+### Coverage
+
+CVC4 can be configured to produce a coverage report (see `configure.sh --help` for details). Nightly coverage reports are available [on our website](http://cvc4.cs.stanford.edu/downloads/builds/coverage/).
