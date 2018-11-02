@@ -33,6 +33,8 @@ format of the symbol name should be
 `+__CVC4__<NAMESPACE>__...__<NAMESPACE>__<FILE>_H+` (two underscores between
 namespaces).
 
+Notice that the <FILE> section may have single underscores in it.
+
 Example:
 
 [source,c++]
