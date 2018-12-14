@@ -14,6 +14,7 @@ CVC4 currently has support for the following theories:
 * [[Strings|strings]]
 * [[Sets|finite sets]]
 * [[Separation Logic|separation logic]]
+* floating-point arithmetic
 
 CVC4 has a wide variety of features including:
 
@@ -21,7 +22,6 @@ CVC4 has a wide variety of features including:
 * an interactive text-based interface;
 * a rich [C++ API](http://cvc4.cs.stanford.edu/downloads/builds/documentation/public/latest-unstable) for embedding in other systems;
 * model generation abilities;
-* source compatibility with much of the CVC3 API via a "compatibility library";
 * essentially no limit on its use for research or commercial purposes (see [license](https://github.com/CVC4/CVC4/blob/master/COPYING)).
 
 
