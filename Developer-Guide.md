@@ -9,6 +9,7 @@ All changes that should be merged into master should be submitted and reviewed v
     * Travis workers on the main CVC4 repository are shared by everyone and should primarily be used for testing pull requests and `master`. You get separate Travis workers for testing branches on your fork, so it is highly encouraged that you use this for your own and the team's benefit.
     * If you made major changes, break down your changes into small chunks and submit a pull request for each chunk in order to make reviewing less painful.
     * It is recommended to not commit work in progress. You should always create pull requests for self-contained finished chunks. New features that are too big for one pull request should be split into smaller (self-contained) pull requests.
+    * If your pull request implements a new feature or major change, it should also update the [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS) file.
 2. Create a pull request via GitHub and select at least one reviewer.
     * one reviewer for minor changes
     * two or more reviewers for everything that is not a minor change
