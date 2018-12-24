@@ -358,20 +358,21 @@ cannot match the evaluation-order semantics of the built-in operators.
 
 ## Declaration Order
 
-Declarations of class members should be organized as follows.
-Members are declared in the following order:
+Class definitions should be organized as follows:
 
-. Friend declarations
+A class definition should start with any friend declarations, followed by a `+public+` section,
+then `+protected+`, then `+private+`.
+Omit sections that would be empty.
+Do not alternate between sections.
+
+Within a section, class members should be ordered as follows:
+
 . Types (typedefs and nested structs and classes)
 . Constants
 . Constructors, destructors, copy and move constructors and operators
 . Methods (static go before non-static methods)
 . Data members (static go before non-static data members)
 
-A class definition should start with a `+public+` section,
-followed by `+protected+`, then `+private+`.
-Omit sections that would be empty.
-Do not alternate between sections.
 
 
 # Functions
