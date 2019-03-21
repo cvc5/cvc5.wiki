@@ -33,6 +33,12 @@ TODO: add more
 
 ## Formatting with clang-format
 
+To set-up the `git clang-format` plugin, follow these steps:
+* Download the `git-clang-format` script from [here](https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/git-clang-format)
+* Make it executable (`chmod +x git-clang-format`)
+* Put it somewhere in your path
+* Check that `git clang-format -h` works (notice there's no dash after `git`)
+
 Before committing, you can run:
 
 ```
