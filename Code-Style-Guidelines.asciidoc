@@ -30,7 +30,7 @@ Do not use the `+using namespace+` directive in header files.
 
 All header files should have #define guards to prevent multiple inclusion. The
 format of the symbol name should be
-`+__CVC4__<NAMESPACE>__...__<NAMESPACE>__<FILE>_H+` (two underscores between
+`+CVC4__<NAMESPACE>__...__<NAMESPACE>__<FILE>_H+` (two underscores between
 namespaces).
 
 Notice that the <FILE> section may have single underscores in it.
@@ -39,8 +39,8 @@ Example:
 
 [source,c++]
 ```
-#ifndef __CVC4__THEORY__BV__THEORY_BV_H
-#define __CVC4__THEORY__BV__THEORY_BV_H
+#ifndef CVC4__THEORY__BV__THEORY_BV_H
+#define CVC4__THEORY__BV__THEORY_BV_H
 
 namespace CVC4 {
 namespace theory {
@@ -50,7 +50,7 @@ namespace bv {
 } // namespace theory
 } // namespace CVC4
 
-#endif /* __CVC4__THEORY__BV__THEORY_BV_H */
+#endif /* CVC4__THEORY__BV__THEORY_BV_H */
 ```
 
 For test classes. Unit test classes (under `+test/unit/+`) are implemented as
