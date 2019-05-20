@@ -676,8 +676,6 @@ wrapper `+std::function+`.
 
 Use lambda expressions where appropriate:
 
-- Use lambda expressions where appropriate, with formatting as described
-  link:#lambda-expressions[below].
 - Prefer explicit captures if the lambda may escape the current scope.  For
   example, instead of:
   ```
