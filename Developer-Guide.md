@@ -26,10 +26,8 @@ All changes that should be merged into master should be submitted and reviewed v
 
 ## Coding Style Guidelines ##
 
-- Each `TODO`/`FIXME` *must* link to a GitHub issue.
-- Traversing expressions *must not* be done recursively if the data structure can be deeply nested. Recursion *should* be justified by a comment in the code and avoided if possible.
-
-TODO: add more
+See details here:
+https://github.com/CVC4/CVC4/wiki/Code-Style-Guidelines
 
 ## Formatting with clang-format
 
