@@ -1,11 +1,3 @@
-:toc: macro
-:toc-title:
-:toclevels: 1
-
-# Table of Contents
-
-toc::[]
-
 ## Contributing to CVC4 #
 
 Contributors to CVC4 are expected to [create their own fork](https://help.github.com/articles/fork-a-repo/) of the CVC4 repository.
