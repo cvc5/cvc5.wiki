@@ -1,4 +1,12 @@
-# Contributing to CVC4 #
+:toc: macro
+:toc-title:
+:toclevels: 1
+
+# Table of Contents
+
+toc::[]
+
+## Contributing to CVC4 #
 
 Contributors to CVC4 are expected to [create their own fork](https://help.github.com/articles/fork-a-repo/) of the CVC4 repository.
 All changes that should be merged into master should be submitted and reviewed via [pull requests](https://help.github.com/articles/creating-a-pull-request/). The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
@@ -113,3 +121,60 @@ TODO: Explain details
 ### System Tests
 
 TODO: Explain details 
+
+
+## Source Code Tree
+
+* [`cmake`](https://github.com/CVC4/CVC4/tree/master/cmake)
+  CMake configurations and finder modules for building CVC4.
+* [`contrib`](https://github.com/CVC4/CVC4/tree/master/contrib)
+  Maintainer scripts and other things that aren't directly part of CVC4.
+* [`doc`](https://github.com/CVC4/CVC4/tree/master/doc)
+  Files to generate API documentation and man pages.
+* [`examples`](https://github.com/CVC4/CVC4/tree/master/examples)
+  Examples on how to use CVC4's API in different languages.
+* [`licenses`](https://github.com/CVC4/CVC4/tree/master/licenses)
+  Additional licenses of CVC4's dependencies.
+* [`proofs/signatures`](https://github.com/CVC4/CVC4/tree/master/)
+  CVC4's LFSC signatures.
+* [`src`](https://github.com/CVC4/CVC4/tree/master/src)
+  + [`api`](https://github.com/CVC4/CVC4/tree/master/src/api)
+    Public API.
+  + [`base`](https://github.com/CVC4/CVC4/tree/master/src/base)
+    Assertion/check macros and other base utilities.
+  + [`bindings`](https://github.com/CVC4/CVC4/tree/master/src/bindings)
+    Language bindings.
+  + [`context`](https://github.com/CVC4/CVC4/tree/master/src/context)
+    Context-dependent data structures.
+  + [`decision`](https://github.com/CVC4/CVC4/tree/master/src/decision)
+    Decision engine and decision strategies.
+  + [`expr`](https://github.com/CVC4/CVC4/tree/master/src/expr)
+    Expression and node manager module.
+  + [`include`](https://github.com/CVC4/CVC4/tree/master/src/include)
+    Systemwide includes.
+  + [`lib`](https://github.com/CVC4/CVC4/tree/master/src/lib)
+    Replacement functions for some library functions not available on all platforms.
+  + [`main`](https://github.com/CVC4/CVC4/tree/master/src/main)
+    Source for the main CVC4 binary.
+  + [`options`](https://github.com/CVC4/CVC4/tree/master/src/options)
+    Options module.
+  + [`parser`](https://github.com/CVC4/CVC4/tree/master/src/parser)
+    Parsers for supported CVC4 input formats.
+  + [`preprocessing`](https://github.com/CVC4/CVC4/tree/master/src/preprocessing)
+    Preprocessing passes.
+  + [`printer`](https://github.com/CVC4/CVC4/tree/master/src/printer)
+    Printers for supported CVC4 output formats.
+  + [`proof`](https://github.com/CVC4/CVC4/tree/master/src/proof)
+    Proof manager and related data structures.
+  + [`prop`](https://github.com/CVC4/CVC4/tree/master/src/prop)
+    Propositional engine and SAT solvers.
+  + [`smt`](https://github.com/CVC4/CVC4/tree/master/src/smt)
+    SMT engine, model, and commands.
+  + [`smt_util`](https://github.com/CVC4/CVC4/tree/master/src/smt_util)
+    SMT specific utility classes.
+  + [`theory`](https://github.com/CVC4/CVC4/tree/master/src/theory)
+    Theory engine and all theory solvers.
+  + [`util`](https://github.com/CVC4/CVC4/tree/master/src/util)
+    Utility classes.
+* [`test`](https://github.com/CVC4/CVC4/tree/master/test)
+  Unit/system/regression tests.
