@@ -178,3 +178,154 @@ Every non-exceptional line of code should be covered by our tests. To generate c
     Utility classes.
 * [`test`](https://github.com/CVC4/CVC4/tree/master/test)
   Unit/system/regression tests.
+
+## CVC4 Build System
+
+CVC4's build system uses [CMake](https://cmake.org) and provides the following
+pre-defined build profiles:
+
+- [competition](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigCompetition.cmake)
+	Maximally optimized, assertions and tracing disabled, muzzled.
+- [debug](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigDebug.cmake)
+	Unoptimized, debug symbols, assertions, and tracing enabled.
+- [production](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigProduction.cmake) (**default**)
+	Optimized, assertions and tracing disabled.
+- [testing](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigTesting.cmake)
+	Optimized debug build.
+
+The default build profile is **production**, which you will get if you just
+run `./configure.sh`. To choose a different build profile use:
+
+```
+./configure.sh <profile>
+```
+
+You can customize a build with the options provided via `./configure.sh -h`.
+For example,
+to compile a debug build with profiling support enabled use:
+
+```
+./configure.sh debug --profiling
+```
+
+### Working with Multiple Build Profiles
+
+You can configure multiple CVC4 builds to be built in separate build
+directories. By default `./configure.sh` creates a directory `build`,
+with `./configure.sh --name=<build-directory>` you can create a build directory
+with name `<build-directory>`.
+
+### Determining the Build Type from a Binary
+
+You can determine the build type of a CVC4 binary with the `--show-config`
+command-line option.
+For example, the following command shows the config of a production build.
+
+```
+$ build/bin/cvc4 --show-config
+This is CVC4 version 1.8-prerelease [git master 923abd70]
+compiled with GCC version 9.1.0
+on Sep 30 2019 13:48:47
+
+Copyright (c) 2009-2019 by the authors and their institutional
+affiliations listed at http://cvc4.cs.stanford.edu/authors
+
+CVC4 is open-source and is covered by the BSD license (modified).
+
+THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
+USE AT YOUR OWN RISK.
+
+CVC4 incorporates code from ANTLR3 (http://www.antlr.org).
+See licenses/antlr3-LICENSE for copyright and licensing information.
+
+This version of CVC4 is linked against the following third party
+libraries covered by the LGPLv3 license.
+See licenses/lgpl-3.0.txt for more information.
+
+  GMP - Gnu Multi Precision Arithmetic Library
+  See http://gmplib.org for copyright information.
+
+See the file COPYING (distributed with the source code, and with
+all binaries) for the full CVC4 copyright, licensing, and (lack of)
+warranty information.
+
+version       : 1.8-prerelease
+scm           : git [master 923abd70]
+
+library       : 1.8.0
+
+debug code    : no
+statistics    : yes
+replay        : no
+tracing       : no
+dumping       : yes
+muzzled       : no
+assertions    : no
+proof         : yes
+coverage      : no
+profiling     : no
+asan          : no
+competition   : no
+
+abc           : no
+cln           : no
+glpk          : no
+cadical       : no
+cryptominisat : no
+drat2er       : no
+gmp           : yes
+lfsc          : no
+readline      : no
+symfpu        : no
+
+```
+
+#### Shared vs. Statically Linked Binaries
+
+To see if the binary is statically linked, or not, use the `ldd` command:
+
+```
+$ ldd bin/cvc4 
+        linux-vdso.so.1 (0x00007ffc878b9000)
+        libcvc4parser.so.6 => /home/cvc4/build/src/parser/libcvc4parser.so.6 (0x00007ff924e4c000)
+        libcvc4.so.6 => /home/cvc4/build/src/libcvc4.so.6 (0x00007ff923b1b000)
+        libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007ff923a5e000)
+        libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007ff923876000)
+        libm.so.6 => /usr/lib/libm.so.6 (0x00007ff923730000)
+        libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007ff923716000)
+        libc.so.6 => /usr/lib/libc.so.6 (0x00007ff923551000)
+        /lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007ff925119000)
+```
+
+The above output is from a dynamically linked CVC4 binary, which is dynamically
+linked against the CVC4 libraries `libcvc4parser.so.6` and `libcvc4.so.6`.
+This is the default behavior of the build system.
+
+If the CVC4 libraries are missing from the list, the binary was statically
+linked against the CVC4 libraries and dynamically linked against system
+libraries.
+This can be achieved by configuring with
+`./configure.sh --static --no-static-binary`.
+
+```
+$ ldd bin/cvc4 
+        linux-vdso.so.1 (0x00007ffc61043000)
+        libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007fe252538000)
+        libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007fe252350000)
+        libm.so.6 => /usr/lib/libm.so.6 (0x00007fe25220a000)
+        libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007fe2521f0000)
+        libc.so.6 => /usr/lib/libc.so.6 (0x00007fe25202d000)
+        /lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007fe253ae2000)
+```
+
+If you want a fully static binary, which is also statically link against system
+libraries use: `./configure.sh --static`.
+
+```
+$ ldd bin/cvc4 
+        not a dynamic executable
+
+```
+
+Note that on some platforms compiling a fully static binary may be difficult
+or not possible. In these cases use the `--no-static-binary` configure option.
