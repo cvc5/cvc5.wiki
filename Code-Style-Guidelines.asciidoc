@@ -584,15 +584,50 @@ like, when you need a guarantee on the size of an integer.
 
 ## Preprocessor Macros
 
-Avoid defining macros, especially in headers; prefer inline functions, enums,
-and `+const+` variables.
+- Avoid defining macros, especially in headers; prefer inline functions, enums,
+and `const` variables. +
 See also <<naming-macros,Naming of Macros>>.
 
-Exporting macros from headers (i.e. defining them in a header without
-`+#undef+`ing them before the end of the header) is strongly
-discouraged. If you do export a macro from a header, it must have a globally
-unique name. To achieve this, it must be named with a prefix consisting of your
+- Exporting macros from headers (i.e. defining them in a header without
+`#undef` ing them before the end of the header) is strongly
+discouraged. If you do export a macro from a header, it must have a *globally
+unique name*. To achieve this, it must be named with a prefix consisting of your
 project's namespace name (but upper case).
+
+- Macros that expand to multiple statements should use the `do { ... } while(0)`.
+For example, a macro `CVC4_FOO` that generates the statements `S1; S2;` should be defined using
+```
+#define CVC4_FOO do { S1; S2; } while(0)
+```
+Note that there is no semicolon after `+while(0)+`.
+
+- Since macro parameters may be expressions with side effects, they should not be used multiple times in a definition.
+
+- Remember these aren't hygienic macros! You can capture names:
+```
+  #define ADD(c, a, b) { int x = a, y = b; c = x + y; }
+
+  int main() {
+    int x = 5;
+    // print out the value x + x ^ 2 (should be 30)
+    int z;
+    ADD(z, x, x * x);
+    printf("%d\n", z); // does NOT print 30  :-(
+  }
+```
+The usual way to combat this problem is to prefix the names in the macro with underscores:
+```
+  #define ADD(c, a, b) { int __x = a, __y = b; c = x + y; }
+```
+Though it's best to use longer names and perhaps to mix in the name of the macro as well, to avoid any possible clash.
+
+- Except when you're playing clever/stupid tricks with macro expansion, you should guard against unwitting order-of-operations surprises by parenthesizing arguments when expanded in macro bodies:
+```
+  #define ADD(c, a, b) { int __add_x = (a), __add_y = (b); (c) = x + y; }
+```
+This approximates (in this case) macro-call-by-value.
+
+- There is an exception to the ALWAYS_UPPERCASE rule for CVC4::Assert() and friends.
 
 ## 0 and nullptr/NULL
 
@@ -848,6 +883,35 @@ class Foo
 
 Preprocessor macro names are `+ALWAYS_UPPERCASE+`, and generally
 prefixed with `+CVC4_+` to avoid name clashes.
+
+### Binary Macros
+A binary macro is a symbol that has two states. There are two kinds of binary macros:    
+
+- A macro that is either "defined" or "undefined." +
+These macros should have names that are nouns or noun phrases. The   should not be defined to have a value—their definition should be empty. For example:        
+```
+#define CVC4_DEBUG
+```
+They can be tested using the `+#ifdef+` directive:
+```
+ #ifdef DEBUG
+ /* ... */
+ #endif /* DEBUG */
+```
+
+- A macro that has one of the values 0 or 1. +
+These macros should have names that are verbs or verb phrases. For example:
+```
+ #define USE_MINISAT 1
+```
+They should be tested using if statements rather than preprocessor directives:
+```
+ if(USE_MINISAT) {
+   /* do something with minisat */
+ } else {
+   /* some non-minisat default behavior */
+ }
+```
 
 ## Files and Directories
 
