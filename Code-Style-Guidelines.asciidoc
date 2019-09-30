@@ -585,7 +585,7 @@ like, when you need a guarantee on the size of an integer.
 ## Preprocessor Macros
 
 - Avoid defining macros, especially in headers; prefer inline functions, enums,
-and `const` variables. +
+and `const` variables.
 See also <<naming-macros,Naming of Macros>>.
 
 - Exporting macros from headers (i.e. defining them in a header without
