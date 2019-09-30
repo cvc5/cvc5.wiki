@@ -445,7 +445,16 @@ immutable (i.e. std::shared_ptr<const Foo>). If you do use shared ownership,
 
 Never use std::auto_ptr. Instead, use std::unique_ptr.
 
+# Datastructures
 
+## Stack
+
+A common pattern for iteratively traversing over node structures in CVC4 is in a DFS (pre-order or post-order) fashion. This requires using a stack to keep track of the nodes to be visited.
+
+The STL provides the `std::stack` data structure, which http://www.cplusplus.com/reference/stack/stack/[by default uses `std::deque`] as container, and optionally supports `std::vector` as underlying container type.
+For performance reasons, for this use case we **always** want `std::vector` as container type and strongly discourage to use `std::deque` as the underlying container.
+
+To make this more transparent, we prefer to use `std::vector<T>` instead of `std::stack<T, std::vector<T>>` as stack data structure.
 
 # Other {cpp} Features
 
@@ -470,7 +479,7 @@ should never occur and that require the execution to abort. Do not
 use `+AlwaysAssert+` in performance critical code;
 use it sparingly.
 
-Do not use `+Assert(false)+`. Use `+Unrechable()+` or an appropriate
+Do not use `+Assert(false)+`. Use `+Unreachable()+` or an appropriate
 condition for the assertion instead.
 
 Only guard the public API with exceptions.
