@@ -102,13 +102,13 @@ In this section, we explain the three different types of tests we do in CVC4: re
 
 ### Regression Tests
 
-Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details on the format, the organization, and how to add new regressions.
+Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. All the regression tests are located in `test/regression/`. See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
 ### Unit Tests
 
 Unit tests a small portion (a unit) of the code base. We use [CxxTest](https://cxxtest.com/) to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
 
-All the unit tests are in `test/unit`. There are two unit tests for modules:
+All the unit tests are located in `test/unit/`. There are two unit tests for modules:
 
 - those written by the main author of the module/piece of functionality (white-box)
 - those written by another group member to test the exported interface of the module (black-box)
@@ -117,7 +117,7 @@ TODO: Explain details
 
 ### System Tests
 
-TODO: Explain details 
+System, or API, testing is a form of regression testing on CVC4 libraries rather than the driver. Rather than `.cvc` and `.smt2` instances as input, a system test is a source file that is built and linked against the cvc4 libraries and uses its API, bypassing the usual CVC4 driver. These tests are located under `test/system/`. 
 
 ## Coverage Testing
 
