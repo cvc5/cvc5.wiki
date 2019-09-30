@@ -74,7 +74,7 @@ be inlined by the compiler.
 Note that a function that is defined entirely inside a class, struct or union
 definition is
 http://en.cppreference.com/w/cpp/language/inline[implicitly an inline function].
-Do not use the [`inline` specifier](https://en.cppreference.com/w/cpp/language/inline) unless you have a good reason to do so. The specifier does not force the compiler to inline a function but changes the linkage behavior.
+Do not use the https://en.cppreference.com/w/cpp/language/inline[`inline` specifier] unless you have a good reason to do so. The specifier does not force the compiler to inline a function but changes the linkage behavior.
 
 As a basic rule, do not define functions in the header if they have more than
 5 lines or contain loop or switch statements.
