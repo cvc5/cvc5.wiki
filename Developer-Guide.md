@@ -98,11 +98,11 @@ TODO: Update after new assertions have been implemented.
 
 ## Testing
 
-In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests.
+In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the [INSTALL](https://github.com/CVC4/CVC4/blob/master/INSTALL.md#testing-cvc4) guide.
 
 ### Regression Tests
 
-Regression tests consist of input files with expected outcomes, so they perform end-to-end testing. See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details.
+Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
 ### Unit Tests
 
