@@ -106,7 +106,12 @@ Regression tests consist of input files with expected outcomes, so they perform 
 
 ### Unit Tests
 
-Unit tests test a small portion (a unit) of the code base. We use [CxxTest](https://cxxtest.com/) to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
+Unit tests a small portion (a unit) of the code base. We use [CxxTest](https://cxxtest.com/) to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
+
+All the unit tests are in `test/unit`. There are two unit tests for modules:
+
+- those written by the main author of the module/piece of functionality (white-box)
+- those written by another group member to test the exported interface of the module (black-box)
 
 TODO: Explain details
 
@@ -114,6 +119,9 @@ TODO: Explain details
 
 TODO: Explain details 
 
+## Coverage Testing
+
+Every non-exceptional line of code should be covered by our tests. To generate code coverage information using [gcov](https://gcc.gnu.org/onlinedocs/gcc/Gcov.html), configure CVC4 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
 
 ## Source Code Tree
 
