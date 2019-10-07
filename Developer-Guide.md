@@ -94,7 +94,55 @@ everything will be inlined away.
 
 ## Assertions
 
-TODO: Update after new assertions have been implemented.
+Use assertions for pre- and postconditions, invariants and any other assumption you require to hold true for a given piece of code. Use plenty, but in a meaningful way.
+
+Assertions are by default enabled in `debug` builds. You can additionally turn them on with `--assertions` and off with `--no-assertions` at configure time.
+
+CVC4 provides the following special macros for assertions:
+
+- **Assert**  
+Use as you would use `assert` from `<cassert>`.
+A `CVC4::AssertionException` is thrown if it fails. When assertions are turned off, this is a no-op and everything is inlined away.
+```
+ #include "util/assert.h"
+ CVC4::Assert(condition); // asserts condition is true
+ CVC4::Assert(condition, "error message on fail"); // asserts condition is true, custom error message
+```
+
+- **Unreachable**  
+Use to indicate that code is intended to be unreachable.
+This macro is always checked, even when assertions are disabled.
+It will throw a `CVC4::UnreachableCodeException` (a subclass of `CVC4::AssertionException`):
+```
+ #include "util/assert.h"
+ CVC4::Unreachable(); // flags (supposedly) unreachable code; fails even under --no-assertions
+ CVC4::Unreachable("error message"); // custom error message
+```
+
+- **AlwaysAssert**  
+Use for strong assertions that will *always* be checked, even when assertions are disabled.
+Use very sparingly, and only if the performance overhead is negligible.
+It will throw a `CVC4::AssertionException` (same as `Assert()`).
+```
+ #include "util/assert.h"
+ CVC4::AlwaysAssert(condition);
+ CVC4::AlwaysAssert(condition, "error message");
+```
+
+- **Unhandled**  
+Use to indicate that a particular case is unhandled, e.g., in a switch statement that was designed to handle all cases.
+This macro is always checked, even when assertions are disabled.
+Ideally, we don't want any occurrences of this macro. If used, then only in combination with a corresponding issue that addresses this unhandled case.
+It will throw a `CVC4::UnhandledCaseException` (a subclass of `CVC4::UnreachableCodeException`):
+```
+ #include "util/assert.h"
+ CVC4::Unhandled(); // flags an unhandled case; fails even under --disable-assertions
+ CVC4::Unhandled(the_case); // same but prints out the_case that's unhandled as well (which should be whatever is in the switch)
+ CVC4::Unhandled("error message"); // custom error message
+ CVC4::Unhandled(the_case, "error message"); // custom error message with the_case that is unhandled
+```
+
+
 
 ## Testing
 
@@ -329,65 +377,3 @@ $ ldd bin/cvc4
 
 Note that on some platforms compiling a fully static binary may be difficult
 or not possible. In these cases use the `--no-static-binary` configure option.
-
-## Creating releases
-
-1. Update copyright headers
-
-    Run
-	```contrib/update-copyright.pl``` 
-	which will update directories `src/`, `examples/` and `test/` 
-    
-2. Update files which refer to the version
-
-    * Update copyright year in [Configuration::copyright()](https://github.com/CVC4/CVC4/blob/master/src/base/configuration.cpp)
-    * Update "CVC4 prerelease version 1.x" to "CVC4 release version 1.x" in
-      [INSTALL.md](https://github.com/CVC4/CVC4/blob/master/INSTALL.md)
-      
-      Note that after release it must be updated again to "CVC4 prerelease version
-      1.(x+1)"
-      
-    * Update [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS)
-    
-3. Update file library version 
-
-    * Increment by 1 the value of `CVC4_SOVERSION` in
-      [CMakeLists.txt](https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt). For
-      version 1.7 its value is 6.
-    
-    * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file. 
-    
-      After the release that should be reverted and the `CVC4_MINOR` number should be
-      bumped.
-      
-4. Publish sources and binary on the webpage
-
-     Note that the commands below should run on barrett1, which has all required
-     libraries are installed.
-  
-    * Run nightly script to create release binaries
-    
-      ```./nightly.sh -b "win64-opt x86_64-linux-static-opt" -j 8 -e no -f -r 0 dest pub```
-    
-      Flags such that it generates no email, only windows and linux build, only
-      regress 0. 
-      
-      - Note that you must use `-r 0` *only if* nightlies passed and TRIVIAL changes
-      were made.
-    
-      - Also note that the nightly script will only work if you are authorized to
-        use docker (necessary for the windows build).
-    
-    * Go to [https://github.com/CVC4/CVC4/releases](https://github.com/CVC4/CVC4/releases), create release tag.
-      - win64 and x86_64-linux binaries should be added as assets for the release
-      - Add "changes since" from [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS) to the description of the release
-    
-    * Copy x86_64-linux binary to
-      `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/x86_64-linux-opt/cvc4-<version>-x86_64-linux-opt`
-    
-    * Copy win64 binary to
-      `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/win/cvc4-<version>-x86_64-linux-opt`
-    
-    * Make links in Download webpage to point to github tarball of release
-    
-    
