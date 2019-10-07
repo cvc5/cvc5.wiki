@@ -329,3 +329,65 @@ $ ldd bin/cvc4
 
 Note that on some platforms compiling a fully static binary may be difficult
 or not possible. In these cases use the `--no-static-binary` configure option.
+
+## Creating releases
+
+1. Update copyright headers
+
+    Run
+	```contrib/update-copyright.pl``` 
+	which will update directories `src/`, `examples/` and `test/` 
+    
+2. Update files which refer to the version
+
+    * Update copyright year in [Configuration::copyright()](https://github.com/CVC4/CVC4/blob/master/src/base/configuration.cpp)
+    * Update "CVC4 prerelease version 1.x" to "CVC4 release version 1.x" in
+      [INSTALL.md](https://github.com/CVC4/CVC4/blob/master/INSTALL.md)
+      
+      Note that after release it must be updated again to "CVC4 prerelease version
+      1.(x+1)"
+      
+    * Update [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS)
+    
+3. Update file library version 
+
+    * Increment by 1 the value of `CVC4_SOVERSION` in
+      [CMakeLists.txt](https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt). For
+      version 1.7 its value is 6.
+    
+    * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file. 
+    
+      After the release that should be reverted and the `CVC4_MINOR` number should be
+      bumped.
+      
+4. Publish sources and binary on the webpage
+
+     Note that the commands below should run on barrett1, which has all required
+     libraries are installed.
+  
+    * Run nightly script to create release binaries
+    
+      ```./nightly.sh -b "win64-opt x86_64-linux-static-opt" -j 8 -e no -f -r 0 dest pub```
+    
+      Flags such that it generates no email, only windows and linux build, only
+      regress 0. 
+      
+      - Note that you must use `-r 0` *only if* nightlies passed and TRIVIAL changes
+      were made.
+    
+      - Also note that the nightly script will only work if you are authorized to
+        use docker (necessary for the windows build).
+    
+    * Go to [https://github.com/CVC4/CVC4/releases](https://github.com/CVC4/CVC4/releases), create release tag.
+      - win64 and x86_64-linux binaries should be added as assets for the release
+      - Add "changes since" from [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS) to the description of the release
+    
+    * Copy x86_64-linux binary to
+      `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/x86_64-linux-opt/cvc4-<version>-x86_64-linux-opt`
+    
+    * Copy win64 binary to
+      `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/win/cvc4-<version>-x86_64-linux-opt`
+    
+    * Make links in Download webpage to point to github tarball of release
+    
+    
