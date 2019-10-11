@@ -102,7 +102,7 @@ CVC4 provides the following special macros for assertions:
 
 - **Assert**  
 Use as you would use `assert` from `<cassert>`.
-A `CVC4::AssertionException` is thrown if it fails. When assertions are turned off, this is a no-op and everything is inlined away.
+A `CVC4::AssertionException` is thrown if it fails. When assertions are turned off, this is a no-op and everything is optimized away.
 ```
  #include "util/assert.h"
  CVC4::Assert(condition); // asserts condition is true
