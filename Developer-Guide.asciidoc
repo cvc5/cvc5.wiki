@@ -109,7 +109,7 @@ Assertions are by default enabled in `debug` builds. You can additionally turn t
 
 CVC4 provides the following special macros for assertions:
 
-- **Assert**  
+- **Assert**  +
 Use as you would use `assert` from `<cassert>`.
 A `CVC4::AssertionException` is thrown if it fails. When assertions are turned off, this is a no-op and everything is optimized away.
 ```
@@ -118,7 +118,7 @@ A `CVC4::AssertionException` is thrown if it fails. When assertions are turned o
  CVC4::Assert(condition, "error message on fail"); // asserts condition is true, custom error message
 ```
 
-- **Unreachable**  
+- **Unreachable**  +
 Use to indicate that code is intended to be unreachable.
 This macro is always checked, even when assertions are disabled.
 It will throw a `CVC4::UnreachableCodeException` (a subclass of `CVC4::AssertionException`):
@@ -128,7 +128,7 @@ It will throw a `CVC4::UnreachableCodeException` (a subclass of `CVC4::Assertion
  CVC4::Unreachable("error message"); // custom error message
 ```
 
-- **AlwaysAssert**  
+- **AlwaysAssert**  +
 Use for strong assertions that will *always* be checked, even when assertions are disabled.
 Use very sparingly, and only if the performance overhead is negligible.
 It will throw a `CVC4::AssertionException` (same as `Assert()`).
@@ -138,7 +138,7 @@ It will throw a `CVC4::AssertionException` (same as `Assert()`).
  CVC4::AlwaysAssert(condition, "error message");
 ```
 
-- **Unhandled**  
+- **Unhandled**  +
 Use to indicate that a particular case is unhandled, e.g., in a switch statement that was designed to handle all cases.
 This macro is always checked, even when assertions are disabled.
 Ideally, we don't want any occurrences of this macro. If used, then only in combination with a corresponding issue that addresses this unhandled case.
