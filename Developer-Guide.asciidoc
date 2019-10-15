@@ -190,43 +190,43 @@ Every non-exceptional line of code should be covered by our tests. To generate c
 * https://github.com/CVC4/CVC4/tree/master/[`proofs/signatures`]
   CVC4's LFSC signatures.
 * https://github.com/CVC4/CVC4/tree/master/src[`src`]
-  + https://github.com/CVC4/CVC4/tree/master/src/api[`api`]
+  - https://github.com/CVC4/CVC4/tree/master/src/api[`api`]
     Public API.
-  + https://github.com/CVC4/CVC4/tree/master/src/base[`base`]
+  - https://github.com/CVC4/CVC4/tree/master/src/base[`base`]
     Assertion/check macros and other base utilities.
-  + https://github.com/CVC4/CVC4/tree/master/src/bindings[`bindings`]
+  - https://github.com/CVC4/CVC4/tree/master/src/bindings[`bindings`]
     Language bindings.
-  + https://github.com/CVC4/CVC4/tree/master/src/context[`context`]
+  - https://github.com/CVC4/CVC4/tree/master/src/context[`context`]
     Context-dependent data structures.
-  + https://github.com/CVC4/CVC4/tree/master/src/decision[`decision`]
+  - https://github.com/CVC4/CVC4/tree/master/src/decision[`decision`]
     Decision engine and decision strategies.
-  + https://github.com/CVC4/CVC4/tree/master/src/expr[`expr`]
+  - https://github.com/CVC4/CVC4/tree/master/src/expr[`expr`]
     Expression and node manager module.
-  + https://github.com/CVC4/CVC4/tree/master/src/include[`include`]
+  - https://github.com/CVC4/CVC4/tree/master/src/include[`include`]
     Systemwide includes.
-  + https://github.com/CVC4/CVC4/tree/master/src/lib[`lib`]
+  - https://github.com/CVC4/CVC4/tree/master/src/lib[`lib`]
     Replacement functions for some library functions not available on all platforms.
-  + https://github.com/CVC4/CVC4/tree/master/src/main[`main`]
+  - https://github.com/CVC4/CVC4/tree/master/src/main[`main`]
     Source for the main CVC4 binary.
-  + https://github.com/CVC4/CVC4/tree/master/src/options[`options`]
+  - https://github.com/CVC4/CVC4/tree/master/src/options[`options`]
     Options module.
-  + https://github.com/CVC4/CVC4/tree/master/src/parser[`parser`]
+  - https://github.com/CVC4/CVC4/tree/master/src/parser[`parser`]
     Parsers for supported CVC4 input formats.
-  + https://github.com/CVC4/CVC4/tree/master/src/preprocessing[`preprocessing`]
+  - https://github.com/CVC4/CVC4/tree/master/src/preprocessing[`preprocessing`]
     Preprocessing passes.
-  + https://github.com/CVC4/CVC4/tree/master/src/printer[`printer`]
+  - https://github.com/CVC4/CVC4/tree/master/src/printer[`printer`]
     Printers for supported CVC4 output formats.
-  + https://github.com/CVC4/CVC4/tree/master/src/proof[`proof`]
+  - https://github.com/CVC4/CVC4/tree/master/src/proof[`proof`]
     Proof manager and related data structures.
-  + https://github.com/CVC4/CVC4/tree/master/src/prop[`prop`]
+  - https://github.com/CVC4/CVC4/tree/master/src/prop[`prop`]
     Propositional engine and SAT solvers.
-  + https://github.com/CVC4/CVC4/tree/master/src/smt[`smt`]
+  - https://github.com/CVC4/CVC4/tree/master/src/smt[`smt`]
     SMT engine, model, and commands.
-  + https://github.com/CVC4/CVC4/tree/master/src/smt_util[`smt_util`]
+  - https://github.com/CVC4/CVC4/tree/master/src/smt_util[`smt_util`]
     SMT specific utility classes.
-  + https://github.com/CVC4/CVC4/tree/master/src/theory[`theory`]
+  - https://github.com/CVC4/CVC4/tree/master/src/theory[`theory`]
     Theory engine and all theory solvers.
-  + https://github.com/CVC4/CVC4/tree/master/src/util[`util`]
+  - https://github.com/CVC4/CVC4/tree/master/src/util[`util`]
     Utility classes.
 * https://github.com/CVC4/CVC4/tree/master/test[`test`]
   Unit/system/regression tests.
@@ -384,62 +384,57 @@ or not possible. In these cases use the `--no-static-binary` configure option.
 
 ## Creating releases
 
-1. Update copyright headers
+1. **Update copyright headers**
 
-    Run
-	```contrib/update-copyright.pl``` 
-	which will update directories `src/`, `examples/` and `test/` 
-    
-2. Update files which refer to the version
+    Run `contrib/update-copyright.pl`, which will update directories
+    `src/`, `examples/` and `test/`.
+
+2. **Update files which refer to the version**
 
     * Update copyright year in https://github.com/CVC4/CVC4/blob/master/src/base/configuration.cpp[Configuration::copyright()]
     * Update "CVC4 prerelease version 1.x" to "CVC4 release version 1.x" in
       https://github.com/CVC4/CVC4/blob/master/INSTALL.md[INSTALL.md]
-      
+
       Note that after release it must be updated again to "CVC4 prerelease version
       1.(x+1)"
-      
+
     * Update https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS]
-    
-3. Update file library version 
+
+3. **Update file library version**
 
     * Increment by 1 the value of `CVC4_SOVERSION` in
       https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt[CMakeLists.txt]. For
       version 1.7 its value is 6.
-    
+
     * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file. 
-    
+
       After the release that should be reverted and the `CVC4_MINOR` number should be
       bumped.
-      
-4. Publish sources and binary on the webpage
+
+4. **Publish sources and binary on the webpage**
 
      Note that the commands below should run on barrett1, which has all required
      libraries are installed.
-  
+
     * Run nightly script to create release binaries
-    
+
       ```./nightly.sh -b "win64-opt x86_64-linux-static-opt" -j 8 -e no -f -r 0 dest pub```
-    
+
       Flags such that it generates no email, only windows and linux build, only
-      regress 0. 
-      
+      regress 0.
+
       - Note that you must use `-r 0` *only if* nightlies passed and TRIVIAL changes
       were made.
-    
+
       - Also note that the nightly script will only work if you are authorized to
         use docker (necessary for the windows build).
-    
+
     * Go to https://github.com/CVC4/CVC4/releases, create release tag.
       - win64 and x86_64-linux binaries should be added as assets for the release
       - Add "changes since" from https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS] to the description of the release
-    
+
     * Copy x86_64-linux binary to
       `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/x86_64-linux-opt/cvc4-<version>-x86_64-linux-opt`
-    
+
     * Copy win64 binary to
       `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/win/cvc4-<version>-x86_64-linux-opt`
-    
-    * Make links in Download webpage to point to github tarball of release
-    
-    
