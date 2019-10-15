@@ -2,6 +2,10 @@
 :toc-title:
 :toclevels: 0
 
+# Table of Contents
+
+toc::[]
+
 ## Contributing to CVC4
 
 Contributors to CVC4 are expected to https://help.github.com/articles/fork-a-repo/[create their own fork] of the CVC4 repository.
