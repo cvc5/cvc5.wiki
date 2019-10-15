@@ -6,12 +6,12 @@
 
 toc::[]
 
-## Contributing to CVC4
+# Contributing to CVC4
 
 Contributors to CVC4 are expected to https://help.github.com/articles/fork-a-repo/[create their own fork] of the CVC4 repository.
 All changes that should be merged into master should be submitted and reviewed via https://help.github.com/articles/creating-a-pull-request/[pull requests]. The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
 
-## Pull Requests ##
+# Pull Requests
 
 1. All changes to be merged should reside on a branch of *your* fork.
     * Travis workers on the main CVC4 repository are shared by everyone and should primarily be used for testing pull requests and `master`. You get separate Travis workers for testing branches on your fork, so it is highly encouraged that you use this for your own and the team's benefit.
@@ -32,12 +32,12 @@ All changes that should be merged into master should be submitted and reviewed v
         - if the intermediate commits are not of general interest, do a squash commit
     * In most cases, Github should automatically add the pull request number (`#<number>`) to the title of the commit. Do not remove the number and add it if it is missing (useful for debugging/documentation purposes).
 
-## Coding Style Guidelines
+# Coding Style Guidelines
 
 See details here:
 https://github.com/CVC4/CVC4/wiki/Code-Style-Guidelines
 
-## Formatting with clang-format
+# Formatting with clang-format
 
 To set-up the `git clang-format` plugin, follow these steps:
 * Download the `git-clang-format` script from https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/git-clang-format[here]
@@ -69,7 +69,8 @@ Clang-format uses a configuration file that describes the formatting style.
 Make sure that you use the `.clang-format` file in the CVC4 repository (this
 should happen automatically with `git clang-format`).
 
-### Checking the Code Coverage of Unit/System/Regression Tests ###
+## Checking the Code Coverage of Unit/System/Regression Tests
+
 If you want to check how many lines of code are covered by your unit tests you
 can configure and build CVC4 with
 
@@ -83,7 +84,7 @@ make coverage -j16 ARGS="-R <REGEX>"
 
 Nightly coverage reports are available http://cvc4.cs.stanford.edu/downloads/builds/coverage/[on our website].
 
-## Communicating with the User
+# Communicating with the User
 
 All output should go through Debug, Warning, Notice, Chat, and Trace.
 
@@ -100,7 +101,7 @@ CVC4::Trace("arith") << "<ralph>I'm now calling a function!</ralph>";           
 For non-debug/tracing builds, CVC4::Debug/Trace are a no-op respectively and
 everything will be inlined away.
 
-## Assertions
+# Assertions
 
 Use assertions for pre- and postconditions, invariants and any other assumption you require to hold true for a given piece of code. Use plenty, but in a meaningful way.
 
@@ -152,15 +153,15 @@ It will throw a `CVC4::UnhandledCaseException` (a subclass of `CVC4::Unreachable
 
 
 
-## Testing
+# Testing
 
 In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the https://github.com/CVC4/CVC4/blob/master/INSTALL.md#testing-cvc4[INSTALL] guide.
 
-### Regression Tests
+## Regression Tests
 
 Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. All the regression tests are located in `test/regression/`. See the https://github.com/CVC4/CVC4/blob/master/test/regress/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
-### Unit Tests
+## Unit Tests
 
 Unit tests a small portion (a unit) of the code base. We use https://cxxtest.com/[CxxTest] to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
 
@@ -171,7 +172,7 @@ All the unit tests are located in `test/unit/`. There are two unit tests for mod
 
 TODO: Explain details
 
-### System Tests
+## System Tests
 
 System, or API, testing is a form of regression testing on CVC4 libraries rather than the driver. Rather than `.cvc` and `.smt2` instances as input, a system test is a source file that is built and linked against the cvc4 libraries and uses its API, bypassing the usual CVC4 driver. These tests are located under `test/system/`. 
 
@@ -179,7 +180,7 @@ System, or API, testing is a form of regression testing on CVC4 libraries rather
 
 Every non-exceptional line of code should be covered by our tests. To generate code coverage information using https://gcc.gnu.org/onlinedocs/gcc/Gcov.html[gcov], configure CVC4 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
 
-## Source Code Tree
+# Source Code Tree
 
 * https://github.com/CVC4/CVC4/tree/master/cmake[`cmake`]
   CMake configurations and finder modules for building CVC4.
@@ -235,7 +236,7 @@ Every non-exceptional line of code should be covered by our tests. To generate c
 * https://github.com/CVC4/CVC4/tree/master/test[`test`]
   Unit/system/regression tests.
 
-## CVC4 Build System
+# CVC4 Build System
 
 CVC4's build system uses https://cmake.org[CMake] and provides the following
 pre-defined build profiles:
@@ -264,14 +265,14 @@ to compile a debug build with profiling support enabled use:
 ./configure.sh debug --profiling
 ```
 
-### Working with Multiple Build Profiles
+## Working with Multiple Build Profiles
 
 You can configure multiple CVC4 builds to be built in separate build
 directories. By default `./configure.sh` creates a directory `build`,
 with `./configure.sh --name=<build-directory>` you can create a build directory
 with name `<build-directory>`.
 
-### Determining the Build Type from a Binary
+## Determining the Build Type from a Binary
 
 You can determine the build type of a CVC4 binary with the `--show-config`
 command-line option.
@@ -336,7 +337,7 @@ symfpu        : no
 
 ```
 
-#### Shared vs. Statically Linked Binaries
+## Shared vs. Statically Linked Binaries
 
 To see if the binary is statically linked, or not, use the `ldd` command:
 
@@ -386,7 +387,7 @@ $ ldd bin/cvc4
 Note that on some platforms compiling a fully static binary may be difficult
 or not possible. In these cases use the `--no-static-binary` configure option.
 
-## Creating releases
+# Creating releases
 
 1. **Update copyright headers**
 
