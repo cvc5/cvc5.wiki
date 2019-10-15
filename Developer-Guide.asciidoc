@@ -4,8 +4,8 @@
 
 ## Contributing to CVC4
 
-Contributors to CVC4 are expected to [create their own fork](https://help.github.com/articles/fork-a-repo/) of the CVC4 repository.
-All changes that should be merged into master should be submitted and reviewed via [pull requests](https://help.github.com/articles/creating-a-pull-request/). The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
+Contributors to CVC4 are expected to https://help.github.com/articles/fork-a-repo/[create their own fork] of the CVC4 repository.
+All changes that should be merged into master should be submitted and reviewed via https://help.github.com/articles/creating-a-pull-request/[pull requests]. The only exception to that rule are very minor changes (e.g., typos in comments) by developers with write access which may be pushed directly onto master after all Travis builds succeeded.
 
 ## Pull Requests ##
 
@@ -13,7 +13,7 @@ All changes that should be merged into master should be submitted and reviewed v
     * Travis workers on the main CVC4 repository are shared by everyone and should primarily be used for testing pull requests and `master`. You get separate Travis workers for testing branches on your fork, so it is highly encouraged that you use this for your own and the team's benefit.
     * If you made major changes, break down your changes into small chunks and submit a pull request for each chunk in order to make reviewing less painful.
     * It is recommended to not commit work in progress. You should always create pull requests for self-contained finished chunks. New features that are too big for one pull request should be split into smaller (self-contained) pull requests.
-    * If your pull request implements a new feature or major change, it should also update the [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS) file.
+    * If your pull request implements a new feature or major change, it should also update the https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS] file.
 2. Create a pull request via GitHub and select at least one reviewer.
     * one reviewer for minor changes
     * two or more reviewers for everything that is not a minor change
@@ -36,7 +36,7 @@ https://github.com/CVC4/CVC4/wiki/Code-Style-Guidelines
 ## Formatting with clang-format
 
 To set-up the `git clang-format` plugin, follow these steps:
-* Download the `git-clang-format` script from [here](https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/git-clang-format)
+* Download the `git-clang-format` script from https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/git-clang-format[here]
 * Make it executable (`chmod +x git-clang-format`)
 * Put it somewhere in your path
 * Check that `git clang-format -h` works (notice there's no dash after `git`)
@@ -56,10 +56,10 @@ git clang-format HEAD~10 # Format the changes in the last ten commits
 ```
 
 For (neo)vim there is the
-[vim-clang-format](https://github.com/rhysd/vim-clang-format) plugin for
+https://github.com/rhysd/vim-clang-format[vim-clang-format] plugin for
 formatting files and blocks of code. 
 For emacs there is the analogous 
-[clang-format.el](https://github.com/sonatard/clang-format).
+https://github.com/sonatard/clang-format[clang-format.el].
 
 Clang-format uses a configuration file that describes the formatting style.
 Make sure that you use the `.clang-format` file in the CVC4 repository (this
@@ -77,7 +77,7 @@ make coverage -j16 ARGS="-R <REGEX>"
 
 `<REGEX>` is a regular expression that matches one or more unit/system/regression tests. You will find the coverage report in `build/coverage`.
 
-Nightly coverage reports are available [on our website](http://cvc4.cs.stanford.edu/downloads/builds/coverage/).
+Nightly coverage reports are available http://cvc4.cs.stanford.edu/downloads/builds/coverage/[on our website].
 
 ## Communicating with the User
 
@@ -150,15 +150,15 @@ It will throw a `CVC4::UnhandledCaseException` (a subclass of `CVC4::Unreachable
 
 ## Testing
 
-In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the [INSTALL](https://github.com/CVC4/CVC4/blob/master/INSTALL.md#testing-cvc4) guide.
+In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the https://github.com/CVC4/CVC4/blob/master/INSTALL.md#testing-cvc4[INSTALL] guide.
 
 ### Regression Tests
 
-Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. All the regression tests are located in `test/regression/`. See the [README](https://github.com/CVC4/CVC4/blob/master/test/regress/README.md) in the corresponding directory for details on the format, the organization, and how to add new regressions.
+Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. All the regression tests are located in `test/regression/`. See the https://github.com/CVC4/CVC4/blob/master/test/regress/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
 ### Unit Tests
 
-Unit tests a small portion (a unit) of the code base. We use [CxxTest](https://cxxtest.com/) to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
+Unit tests a small portion (a unit) of the code base. We use https://cxxtest.com/[CxxTest] to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
 
 All the unit tests are located in `test/unit/`. There are two unit tests for modules:
 
@@ -173,76 +173,76 @@ System, or API, testing is a form of regression testing on CVC4 libraries rather
 
 ## Coverage Testing
 
-Every non-exceptional line of code should be covered by our tests. To generate code coverage information using [gcov](https://gcc.gnu.org/onlinedocs/gcc/Gcov.html), configure CVC4 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
+Every non-exceptional line of code should be covered by our tests. To generate code coverage information using https://gcc.gnu.org/onlinedocs/gcc/Gcov.html[gcov], configure CVC4 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
 
 ## Source Code Tree
 
-* [`cmake`](https://github.com/CVC4/CVC4/tree/master/cmake)
+* https://github.com/CVC4/CVC4/tree/master/cmake[`cmake`]
   CMake configurations and finder modules for building CVC4.
-* [`contrib`](https://github.com/CVC4/CVC4/tree/master/contrib)
+* https://github.com/CVC4/CVC4/tree/master/contrib[`contrib`]
   Maintainer scripts and other things that aren't directly part of CVC4.
-* [`doc`](https://github.com/CVC4/CVC4/tree/master/doc)
+* https://github.com/CVC4/CVC4/tree/master/doc[`doc`]
   Files to generate API documentation and man pages.
-* [`examples`](https://github.com/CVC4/CVC4/tree/master/examples)
+* https://github.com/CVC4/CVC4/tree/master/examples[`examples`]
   Examples on how to use CVC4's API in different languages.
-* [`licenses`](https://github.com/CVC4/CVC4/tree/master/licenses)
+* https://github.com/CVC4/CVC4/tree/master/licenses[`licenses`]
   Additional licenses of CVC4's dependencies.
-* [`proofs/signatures`](https://github.com/CVC4/CVC4/tree/master/)
+* https://github.com/CVC4/CVC4/tree/master/[`proofs/signatures`]
   CVC4's LFSC signatures.
-* [`src`](https://github.com/CVC4/CVC4/tree/master/src)
-  + [`api`](https://github.com/CVC4/CVC4/tree/master/src/api)
+* https://github.com/CVC4/CVC4/tree/master/src[`src`]
+  + https://github.com/CVC4/CVC4/tree/master/src/api[`api`]
     Public API.
-  + [`base`](https://github.com/CVC4/CVC4/tree/master/src/base)
+  + https://github.com/CVC4/CVC4/tree/master/src/base[`base`]
     Assertion/check macros and other base utilities.
-  + [`bindings`](https://github.com/CVC4/CVC4/tree/master/src/bindings)
+  + https://github.com/CVC4/CVC4/tree/master/src/bindings[`bindings`]
     Language bindings.
-  + [`context`](https://github.com/CVC4/CVC4/tree/master/src/context)
+  + https://github.com/CVC4/CVC4/tree/master/src/context[`context`]
     Context-dependent data structures.
-  + [`decision`](https://github.com/CVC4/CVC4/tree/master/src/decision)
+  + https://github.com/CVC4/CVC4/tree/master/src/decision[`decision`]
     Decision engine and decision strategies.
-  + [`expr`](https://github.com/CVC4/CVC4/tree/master/src/expr)
+  + https://github.com/CVC4/CVC4/tree/master/src/expr[`expr`]
     Expression and node manager module.
-  + [`include`](https://github.com/CVC4/CVC4/tree/master/src/include)
+  + https://github.com/CVC4/CVC4/tree/master/src/include[`include`]
     Systemwide includes.
-  + [`lib`](https://github.com/CVC4/CVC4/tree/master/src/lib)
+  + https://github.com/CVC4/CVC4/tree/master/src/lib[`lib`]
     Replacement functions for some library functions not available on all platforms.
-  + [`main`](https://github.com/CVC4/CVC4/tree/master/src/main)
+  + https://github.com/CVC4/CVC4/tree/master/src/main[`main`]
     Source for the main CVC4 binary.
-  + [`options`](https://github.com/CVC4/CVC4/tree/master/src/options)
+  + https://github.com/CVC4/CVC4/tree/master/src/options[`options`]
     Options module.
-  + [`parser`](https://github.com/CVC4/CVC4/tree/master/src/parser)
+  + https://github.com/CVC4/CVC4/tree/master/src/parser[`parser`]
     Parsers for supported CVC4 input formats.
-  + [`preprocessing`](https://github.com/CVC4/CVC4/tree/master/src/preprocessing)
+  + https://github.com/CVC4/CVC4/tree/master/src/preprocessing[`preprocessing`]
     Preprocessing passes.
-  + [`printer`](https://github.com/CVC4/CVC4/tree/master/src/printer)
+  + https://github.com/CVC4/CVC4/tree/master/src/printer[`printer`]
     Printers for supported CVC4 output formats.
-  + [`proof`](https://github.com/CVC4/CVC4/tree/master/src/proof)
+  + https://github.com/CVC4/CVC4/tree/master/src/proof[`proof`]
     Proof manager and related data structures.
-  + [`prop`](https://github.com/CVC4/CVC4/tree/master/src/prop)
+  + https://github.com/CVC4/CVC4/tree/master/src/prop[`prop`]
     Propositional engine and SAT solvers.
-  + [`smt`](https://github.com/CVC4/CVC4/tree/master/src/smt)
+  + https://github.com/CVC4/CVC4/tree/master/src/smt[`smt`]
     SMT engine, model, and commands.
-  + [`smt_util`](https://github.com/CVC4/CVC4/tree/master/src/smt_util)
+  + https://github.com/CVC4/CVC4/tree/master/src/smt_util[`smt_util`]
     SMT specific utility classes.
-  + [`theory`](https://github.com/CVC4/CVC4/tree/master/src/theory)
+  + https://github.com/CVC4/CVC4/tree/master/src/theory[`theory`]
     Theory engine and all theory solvers.
-  + [`util`](https://github.com/CVC4/CVC4/tree/master/src/util)
+  + https://github.com/CVC4/CVC4/tree/master/src/util[`util`]
     Utility classes.
-* [`test`](https://github.com/CVC4/CVC4/tree/master/test)
+* https://github.com/CVC4/CVC4/tree/master/test[`test`]
   Unit/system/regression tests.
 
 ## CVC4 Build System
 
-CVC4's build system uses [CMake](https://cmake.org) and provides the following
+CVC4's build system uses https://cmake.org[CMake] and provides the following
 pre-defined build profiles:
 
-- [competition](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigCompetition.cmake)
+- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigCompetition.cmake[competition]
 	Maximally optimized, assertions and tracing disabled, muzzled.
-- [debug](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigDebug.cmake)
+- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigDebug.cmake[debug]
 	Unoptimized, debug symbols, assertions, and tracing enabled.
-- [production](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigProduction.cmake) (**default**)
+- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigProduction.cmake[production] (**default**)
 	Optimized, assertions and tracing disabled.
-- [testing](https://github.com/CVC4/CVC4/blob/master/cmake/ConfigTesting.cmake)
+- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigTesting.cmake[testing]
 	Optimized debug build.
 
 The default build profile is **production**, which you will get if you just
@@ -392,19 +392,19 @@ or not possible. In these cases use the `--no-static-binary` configure option.
     
 2. Update files which refer to the version
 
-    * Update copyright year in [Configuration::copyright()](https://github.com/CVC4/CVC4/blob/master/src/base/configuration.cpp)
+    * Update copyright year in https://github.com/CVC4/CVC4/blob/master/src/base/configuration.cpp[Configuration::copyright()]
     * Update "CVC4 prerelease version 1.x" to "CVC4 release version 1.x" in
-      [INSTALL.md](https://github.com/CVC4/CVC4/blob/master/INSTALL.md)
+      https://github.com/CVC4/CVC4/blob/master/INSTALL.md[INSTALL.md]
       
       Note that after release it must be updated again to "CVC4 prerelease version
       1.(x+1)"
       
-    * Update [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS)
+    * Update https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS]
     
 3. Update file library version 
 
     * Increment by 1 the value of `CVC4_SOVERSION` in
-      [CMakeLists.txt](https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt). For
+      https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt[CMakeLists.txt]. For
       version 1.7 its value is 6.
     
     * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file. 
@@ -430,9 +430,9 @@ or not possible. In these cases use the `--no-static-binary` configure option.
       - Also note that the nightly script will only work if you are authorized to
         use docker (necessary for the windows build).
     
-    * Go to [https://github.com/CVC4/CVC4/releases](https://github.com/CVC4/CVC4/releases), create release tag.
+    * Go to https://github.com/CVC4/CVC4/releases, create release tag.
       - win64 and x86_64-linux binaries should be added as assets for the release
-      - Add "changes since" from [NEWS](https://github.com/CVC4/CVC4/blob/master/NEWS) to the description of the release
+      - Add "changes since" from https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS] to the description of the release
     
     * Copy x86_64-linux binary to
       `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/x86_64-linux-opt/cvc4-<version>-x86_64-linux-opt`
