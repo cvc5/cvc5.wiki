@@ -148,9 +148,10 @@ a header file (and it's corresponding source file).
 
 The copyright header section of the header file contains two sections intended
 to be filled in with documentation:
-- `\brief [[ Add one-line brief description here ]]`  +
+
+* `\brief [[ Add one-line brief description here ]]`  +
   This section is for a brief, one-line overview of the header file.
-- `[[ Add lengthier description here ]]`  +
+* `[[ Add lengthier description here ]]`  +
   This section should contain a sufficiently detailed overview of the header
   file.
 
