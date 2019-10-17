@@ -141,6 +141,35 @@ However, any includes present in the related header do not need to be included
 again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
 
 
+## Documentation
+
+We use script `contrib/update-copyright.pl` to update the copyright headers of
+a header file (and it's corresponding source file).
+
+The copyright header section of the header file contains two sections intended
+to be filled in with documentation:
+- `\brief [[ Add one-line brief description here ]]`  +
+  This section is for a brief, one-line overview of the header file.
+- `[[ Add lengthier description here ]]`  +
+  This section should contain a sufficiently detailed overview of the header
+  file.
+
+You can run the update script on a single file or source directories.
+It will update all files with suffix `.c` `.cc` `.cpp` `.C` `.h` `.hh` `.hpp`
+`.H` `.y` `.yy` `.ypp` `.Y` `.l` `.ll` `.lpp` `.L` `.g` (and those with suffix
+`.in`, e.g., `.cpp.in`).
+
+```
+# update single file
+$ ./contrib/update-copyright.pl path/to/file
+
+# update all files
+$ ./contrib/update-copyright.pl src
+
+# default: update all files in src and test
+$ ./contrib/update-copyright.pl
+```
+
 # Scoping
 
 ## Namespaces
