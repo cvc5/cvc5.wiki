@@ -234,7 +234,14 @@ Every non-exceptional line of code should be covered by our tests. To generate c
   - https://github.com/CVC4/CVC4/tree/master/src/util[`util`]
     Utility classes.
 * https://github.com/CVC4/CVC4/tree/master/test[`test`]
-  Unit/system/regression tests.
+  - https://github.com/CVC4/CVC4/tree/master/test/unit[`unit`]
+    Unit tests.
+  - https://github.com/CVC4/CVC4/tree/master/test/unit[`system`]
+    System tests
+  - https://github.com/CVC4/CVC4/tree/master/test/regress[`regress`]
+    Regression tests;
+  - https://github.com/CVC4/CVC4/tree/master/test/java[`java`]
+    Java API tests.
 
 ## CVC4 Build System
 
