@@ -452,4 +452,112 @@ or not possible. In these cases use the `--no-static-binary` configure option.
 
 ## ANTLR3
 
-CVC4's parser is currently using ANTLR3, which some package managers do not offer. To get ANTLR3, use the `contrib/get-antlr-3.4` script for native compilation and the `contrib/get-win-dependencies` when cross-compiling CVC4 for Windows. CMake should automatically find the dependency after that.
+CVC4's parser is currently using ANTLR3, which some package managers do not
+offer. To get ANTLR3, use the `contrib/get-antlr-3.4` script for native
+compilation and the `contrib/get-win-dependencies` when cross-compiling CVC4
+for Windows. CMake should automatically find the dependency after that.
+
+## Working with Contexts
+
+Contexts are a particularly complicated part of the machinery of CVC4, and much
+of CVC4's work hinges on them.
+
+The class "Context" is an abstraction for a rollback-able memory. One can
+create a `Context`:
+
+```
+Context c;
+```
+
+and some objects in it (use the `CDO<>` wrapper to make a simple, rollback-able
+object, using a pointer to the `Context` as the constructor argument):
+
+```
+CDO<int> i(&c);
+CDO<int> j(&c);
+i = 4;
+j = 3;
+```
+
+One then "pushes a scope" on the `Context`:
+
+```
+c.push();
+```
+
+Further edits to `i` and `j` are then rolled back with `pop()`:
+
+```
+i = 10000;
+j = -5;
+assert(i == 10000 && j == -5); // succeeds
+
+c.pop();
+
+assert(i == 4 && j == 3); // also succeeds
+```
+
+Types wrapped by `CDO<>` simply employ a copy-on-write policy if the current
+scope is greater than that in which the object was last updated. Rollbacks are
+eager (when `pop()` is called). `CDO<>` just uses the underlying type's copy
+constructor. Sometimes you want something more involved, in which case you
+write your own class that extends the class `ContextObj` and provides save and
+restore functionality. Make sure to read the invariants in
+https://github.com/CVC4/CVC4/blob/master/src/context/context.h[context.h]
+carefully!
+
+### Gotchas
+
+Here are some important gotchas to keep in mind:
+
+1. Your `ContextObj` subclass must call `destroy()` from its destructor. This
+ensures that, if prematurely destructed (that is, before the `Context` goes
+away), your object is properly unregistered from the `Context`.
+2. Be careful if you allocate in an alternative memory manager (see below).
+3. FIXME add more gotchas
+
+### Using ContextObj That Aren't Allocated in Usual Heap Memory
+
+You need to be careful; even at a high scope level, all objects registered for
+backtracking with a `Context` are inserted at scope zero. This means your
+program will crash if you delete the associated memory too soon. Now re-read
+that sentence. If you create a `CDO<int>` (with `new`) at scope level 10, and
+delete it upon backtracking to scope level 9, the `CDO<int>` destructor
+properly unregisters itself from the `Context`. However, if you allocate it in
+a memory manager (such as the `ContextMemoryManager`) that doesn't guarantee
+that the destructor is called, your program will crash (perhaps much later),
+because the object is still registered at scope level 0 (and thus a bad pointer
+appears on a list). You may prefer to create a `CDO<int*>` rather than a
+`CDO<int>*`, which solves the issue (you can prematurely delete the `int*`
+without incident). But that may leak memory, so there are additional
+constructors in `ContextObj` and `CDO<>` (those starting with a `bool`
+argument) that specifically "register" the object at the current scope level.
+They aren't registered at scope level 0, so the problem doesn't occur. However,
+you have to be careful.
+
+But why allocate `ContextObj` instances with the `ContextMemoryManager` if it's
+so complicated? There's a big advantage: you don't have to track the lifetime
+of the `ContextObj`. The object simply ceases to exist when the `Context` is
+popped. Thus you can create an object in context memory, and if you stow
+pointers to it only in context memory as well, all is cleaned up for you when
+the scope pops. Here's a list of gotchas:
+
+1. For data structures intended solely to be allocated in context memory,
+privately declare (but don't define) an `operator new(size_t)` and destructor
+(as currently in the
+https://github.com/CVC4/CVC4/blob/master/src/theory/example/ecdata.h[Link
+class]).
+2. For data structures that may or may not be allocated in context memory, and
+are designed to be that way (especially if they contain `ContextObj`
+instances), they should be heavily documented---especially the destructor,
+since it may or may not be called.
+3. There's also an issue for generic code---some class `Foo<T>` might be
+allocated in context memory, and that might normally be fine, but if `T` is a
+`ContextObj` this requires certain care.
+4. Note that certain care is required for `ContextObj` inside of data
+structures. If the (enclosing) data structure can be allocated in
+`ContextMemoryManager` ("CMM"), that means the (enclosed) `ContextObj` can be,
+even if it was not designed to be allocated in that way. In many instances, it
+may be required that data structures enclosing `ContextObj` be parameterized
+with a similar `bool allocatedInCMM` argument as the special constructor in
+this class (and pass it on to all `ContextObj` instances).
