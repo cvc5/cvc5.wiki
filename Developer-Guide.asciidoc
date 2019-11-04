@@ -450,3 +450,7 @@ or not possible. In these cases use the `--no-static-binary` configure option.
 
     * Copy win64 binary to
       `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/win/cvc4-<version>-x86_64-linux-opt`
+
+## ANTLR3
+
+CVC4's parser is currently using ANTLR3, which some package managers do not offer. To get ANTLR3, use the `contrib/get-antlr-3.4` script for native compilation and the `contrib/get-win-dependencies` when cross-compiling CVC4 for Windows. CMake should automatically find the dependency after that.
