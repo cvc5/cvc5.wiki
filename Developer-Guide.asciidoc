@@ -180,7 +180,7 @@ There are three kinds of unit tests:
   author of the tested class) to test the internal functions and invariants of
   a class implementation. If the implementation details of a class change, one
   or more tests will likely change too.
-  - By convention, white tests are named `*_white.h`. For example, for the
+  * By convention, white tests are named `*_white.h`. For example, for the
     `Node` class, which is in the `CVC4::expr` namespace, the test is under the
     `expr/` directory in `node_white.h`.
 - **black-box tests** test the system from a _black-box_ point of view: they
@@ -190,10 +190,10 @@ There are three kinds of unit tests:
   a class. If the implementation details of a class change, the tests do not
   change; if the external interface of a class change, the test should be
   updated.
-  - By convention, black tests are named `*_black.h`. For example, for the
+  * By convention, black tests are named `*_black.h`. For example, for the
     `Node` class, which is in the `CVC4::expr` namespace, the test is under the
     `expr/` directory in `node_black.h`.
-  - a subcategory of black tests are API tests; these test the system from a
+  * a subcategory of black tests are API tests; these test the system from a
     public point of view: they have access only the public API of the CVC4
     libraries---the exported symbols of various libraries. Usual C++ access
     restrictions apply, as do the usual linking procedures against the library.
@@ -263,7 +263,7 @@ void testSomething()
 }
 ```
 
-http://cxxtest.sourceforge.net/guide.html[The users' guide is here for your reference.]
+http://cxxtest.com/guide.html[The users' guide is here for your reference.]
 
 #### Debugging Unit Tests
 
