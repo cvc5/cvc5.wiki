@@ -24,9 +24,10 @@ See the [CVC4 tool paper](http://dl.acm.org/citation.cfm?id=2032319).
   - Bitvectors is implemented primarily via a lazy schema for bitblasting. See [Anders Franzen's thesis chapter 3](http://eprints-phd.biblio.unitn.it/345/).
 * **Combination**
   - Theory combination is based on the care graph framework described in both [Being careful about theory combination](http://cs.nyu.edu/~dejan/papers/jovanovic-fmsd2012.pdf) and [Sharing is Caring: Combination of Theories](http://cs.nyu.edu/~dejan/papers/jovanovic-frocos2011.pdf).
-* **Datatypes**
+* [**Datatypes**](https://github.com/CVC4/CVC4/wiki/Datatypes)
   - CVC4 implements [An Abstract Decision Procedure for a Theory of Inductive Data Types](http://homepage.cs.uiowa.edu/~tinelli/papers/BarST-JSAT-07.pdf).
-  - This procedure has been extended to incorporate coinductive datatypes [http://homepage.cs.uiowa.edu/~ajreynol/cade15.pdf].
+  - This procedure has been extended to incorporate [coinductive datatypes](http://homepage.cs.uiowa.edu/~ajreynol/cade15.pdf).
+  - The datatypes decision procedure is optimized via the use of [shared selectors](http://cs.uiowa.edu/~ajreynol/ijcar18.pdf).
 * **Quantifiers**
   - E-matching and conflict-based quantifier instantiation [http://homepage.cs.uiowa.edu/~ajreynol/fmcad14.pdf].
   - Finite model finding [http://homepage.cs.uiowa.edu/~ajreynol/thesis.pdf].
