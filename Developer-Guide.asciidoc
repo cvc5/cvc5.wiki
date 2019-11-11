@@ -162,14 +162,176 @@ Regression tests consist of input files and expected outcomes, so they perform e
 
 ### Unit Tests
 
-Unit tests a small portion (a unit) of the code base. We use https://cxxtest.com/[CxxTest] to implement the unit tests. To run the unit tests, CxxTest needs to be installed on the machine.
+Unit tests a small portion (a unit) of the code base. We use
+https://cxxtest.com/[CxxTest] to implement the unit tests. To run the unit
+tests, CxxTest needs to be installed on the machine.
 
-All the unit tests are located in `test/unit/`. There are two unit tests for modules:
+All the unit tests are located in `test/unit/`. For instructions on how to run
+the unit tests, refer to the
+https://github.com/CVC4/CVC4/blob/master/INSTALL.md[INSTALL] guide.
 
-- those written by the main author of the module/piece of functionality (white-box)
-- those written by another group member to test the exported interface of the module (black-box)
+#### Types of Unit Tests
 
-TODO: Explain details
+There are three kinds of unit tests:
+
+- **white-box tests** test the system from a _white-box_ point of view: they
+  have access to the private functionality of classes (that is, usual C++
+  access restrictions _do not_ apply), and they are written (typically by the
+  author of the tested class) to test the internal functions and invariants of
+  a class implementation. If the implementation details of a class change, one
+  or more tests will likely change too.
+  - By convention, white tests are named `*_white.h`. For example, for the
+    `Node` class, which is in the `CVC4::expr` namespace, the test is under the
+    `expr/` directory in `node_white.h`.
+- **black-box tests** test the system from a _black-box_ point of view: they
+  have access only to the public functionality of classes (that is, usual C++
+  access restrictions _do_ apply), and they are written (typically not by the
+  author of the tested class) to test the external interface and invariants of
+  a class. If the implementation details of a class change, the tests do not
+  change; if the external interface of a class change, the test should be
+  updated.
+  - By convention, black tests are named `*_black.h`. For example, for the
+    `Node` class, which is in the `CVC4::expr` namespace, the test is under the
+    `expr/` directory in `node_black.h`.
+  - a subcategory of black tests are API tests; these test the system from a
+    public point of view: they have access only the public API of the CVC4
+    libraries---the exported symbols of various libraries. Usual C++ access
+    restrictions apply, as do the usual linking procedures against the library.
+    Essentially, these public tests are black tests that test the public
+    functionality of a public class. It is useful to separate them from the
+    black tests in order to test that the exported symbols of a library are
+    adequate (**TODO**: not currently enforced). API tests are in the
+    `test/unit/api` folder.
+
+#### Adding Unit Tests
+
+To add a new test, create a test header file under `test/unit` (in a the
+subdirectory of the corresponding CVC4 module) and add it to the
+`CMakeLists.txt` file in the corresponding subdirectory. If your test is a
+white-box test (it calls private functionality of the tested class directly and
+was written knowing the implementation details), its name should include
+`White`, e.g., `NodeWhite`, and it should be in a file like
+`test/unit/expr/node_white.h`, and you should add it using
+`cvc4_add_unit_test_white` in `test/unit/expr/CMakeLists.txt`. If your test is
+a black-box test (it calls only the public functionality of the tested class
+and was written knowing the interface only), its name should include `Black`,
+e.g., `NodeBlack`, and it should be in a file like
+`test/unit/expr/node_black.h`, and you should add it using
+`cvc4_add_unit_test_black` in `test/unit/expr/CMakeLists.txt`. If your test is
+an API test (it calls only the public functionality of the tested class, which
+is exported in the public-facing interface of the library), its name should be
+in the `test/unit/api` folder, e.g., ExprPublic, and it should be in a file
+like `test/unit/api/solver_black.h`, and you should add it using
+`cvc4_add_unit_test_black` in `test/unit/api/CMakeLists.txt`.
+
+If you add your test using `cvc4_add_unit_test_black` or
+`cvc4_add_unit_test_white` to the `CMakeLists.txt` file in the same directory
+as the unit test and you're using the GNU C++ compiler, it will be compiled and
+linked correctly: that is, if it's a white-box test, the compiler will ignore
+access restrictions; if it's a black-box test, it can still access hidden
+symbols; and if it's a public test, it must only access the public-facing,
+exported symbols of the appropriate library.
+
+#### Test Implementations
+
+Your test methods are named `test*`, e.g., `testNull()`. They return `void` and
+take no arguments.
+
+There are numerous testing assertions you can make inside your testing code.
+For example:
+
+```
+TS_ASSERT(1 + 1 > 1);
+TS_ASSERT_EQUALS(1 + 1, 2);
+```
+
+There's also a `TS_FAIL()` that fails unconditionally:
+
+```
+void testSomething()
+{
+  TS_FAIL("I don't know how to test this!");
+}
+```
+
+...and a `TS_WARN()`:
+
+```
+void testSomething()
+{
+  TS_WARN("TODO: This test still needs to be written!");
+}
+```
+
+http://cxxtest.sourceforge.net/guide.html[The users' guide is here for your reference.]
+
+#### Debugging Unit Tests
+
+In order to run, CxxTest takes a header file, generates from that a new cpp
+file, and then then compiles the cpp file into a binary. The binaries for the
+unit tests live in the builds directory. If a unit test had the path
+
+```
+cvc4/test/unit/foo/bar.h
+```
+
+then the binary will have the path `<build dir>/test/unit/foo/bar` and the
+CxxTest cpp file will have the path `<build dir>/src/test/unit/foo/bar.cpp`.
+
+If you have compiled CVC4 in debug mode, then the unit tests binaries can be
+run in gdb.
+
+Tests are executed in the order that they appear in the header file. Moving a
+broken test to the top of the class definition (temporarily) makes it execute
+before the other tests. This is a useful trick for making debugging with gdb
+easier.
+
+To recompile all of the tests, you can run `make check`. If you just run make
+after changing the source of CVC4 or a unit test, the test will not be
+recompiled.
+
+#### Compile-time errors in unit tests
+
+The most common errors with unit tests are duplicating method names, improper
+copy-'n'-paste between tests, etc.
+
+If you get strange errors, make sure you called your test class something
+unique (e.g., `ExprBlack` for black-box tests on `Expr`). If you get an error
+that looks like this:
+
+```
+expr/expr_black.cpp:20: error: expected initializer before ‘suite_ExprBlack’
+expr/expr_black.cpp:23: error: ‘suite_ExprBlack’ was not declared in this scope
+expr/expr_black.cpp: In member function ‘virtual void TestDescription_ExprBlack_testDefaultCtor::runTest()’:
+expr/expr_black.cpp:28: error: ‘suite_ExprBlack’ was not declared in this scope
+expr/expr_black.cpp: In member function ‘virtual void TestDescription_ExprBlack_testCtors::runTest()’:
+expr/expr_black.cpp:34: error: ‘suite_ExprBlack’ was not declared in this scope
+...etc...
+```
+
+...then you're missing a closing semicolon at the end of your test class
+definition. (They're easy to forget.)
+
+Note: Commenting out unit tests may
+http://cxxtest.com/guide.html#_test_discovery_options[not work as expected].
+
+#### Test rebuilding
+
+https://github.com/CVC4/CVC4/issues/264[Bugzilla bug #44] states:
+
+> As our unit-test database is growing the time to compile all the tests is
+> getting increasingly unbearable, specially as every change in the source
+> spawns recompilation of all tests. I know it might be impossible, but I would
+> be wonderful if we could get around this somehow.
+
+Fortunately, the answer is yes, this rebuilding can be avoided.
+
+But it must be stressed that before any commit, you should always let the build
+tree rebuild, relink, and rerun all tests!
+
+To rebuild a single unit test, use `make <unit test>`, e.g. `make
+map_util_black` and then run it either by calling the binary of the test or
+using `ctest`.
 
 ### System Tests
 
