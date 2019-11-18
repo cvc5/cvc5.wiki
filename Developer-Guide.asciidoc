@@ -43,7 +43,7 @@ all Travis builds succeeded.
      one or two approving code reviews are required:
      - `simple` and `moderate`: Require *one* approving code review.
      - `complex`: Require *two* approving code reviews.
-   * The level of priority indicates how urgent the changes of a pull request
+   * The level of *priority* indicates how urgently the changes of a pull request
      need to get into master:
      - `major`: Urgent changes/fixes that take precedence over pull requests
                 marked as `normal`.
