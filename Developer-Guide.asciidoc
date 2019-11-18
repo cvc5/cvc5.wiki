@@ -555,6 +555,13 @@ $ ldd bin/cvc4
 Note that on some platforms compiling a fully static binary may be difficult
 or not possible. In these cases use the `--no-static-binary` configure option.
 
+### Adding Source and Header Files
+
+When you create new source and header files make sure to add them via
+`git add ...` and add them to the corresponding `CMakeLists.txt` file. If the
+file you create is in a directory with a `CMakeLists.txt` add it to this file,
+otherwise in most of the cases you want to add it to `src/CMakeLists.txt`.
+
 ## Exporting Library Symbols
 
 If supported by the compiler, libcvc4 hides all symbols by default (with
