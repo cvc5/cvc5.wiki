@@ -48,17 +48,25 @@ all Travis builds succeeded.
      - `major`: Urgent changes/fixes that take precedence over pull requests
                 marked as `normal`.
      - `minor`: Not urgent, `normal` pull requests take precedence over `minor`.
-3. You need approval for your pull request from one (`simple`, `moderate`) or
+3. You need *approval* for your pull request from one (`simple`, `moderate`) or
    two (`complex`) reviewers before you can merge your pull request.
-4. Commits pushed to the pull request should only contain fixes and changes related to reviewer comments.
+4. Commits pushed to the pull request *should only contain fixes and changes
+   related to reviewer comments*.
     * We require that pull requests are up-to-date with `master` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `master` using `git pull origin master` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
-5. Merging pull requests to master. This step can be done on the GitHub page of your pull request.
+5. *Merging pull requests to master.* +
+   This step can be done on the GitHub page of your pull request.
     * Merging is only possible after Travis has succeeded.
-    * Authors of a pull request are expected to perform the merge if they have write access to the repository (reviewers should not merge pull requests of developers that have privileges to do that themselves).
-    * Creating merge commits for pull requests is discouraged (we prefer a linear history) and therefore disabled via the GitHub interface.
+    * Authors of a pull request are expected to perform the merge if they have
+      write access to the repository (reviewers should not merge pull requests
+      of developers that have privileges to do that themselves).
+    * Creating merge commits for pull requests is not allowed (we prefer a
+      linear history) and therefore disabled via the GitHub interface.
     * Squash commits are preferred over rebase commits.
-        - if the intermediate commits are not of general interest, do a squash commit
-    * In most cases, Github should automatically add the pull request number (`#<number>`) to the title of the commit. Do not remove the number and add it if it is missing (useful for debugging/documentation purposes).
+        - if the intermediate commits are not of general interest,
+          do a squash commit
+    * In most cases, Github should automatically add the pull request number
+      (`#<number>`) to the title of the commit. Do not remove the number and
+      add it if it is missing (useful for debugging/documentation purposes).
 
 ## Coding Style Guidelines
 
