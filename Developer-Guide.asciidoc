@@ -38,13 +38,13 @@ all Travis builds succeeded.
    Label pull requests with respect to their
    *complexity* (`simple`, `moderate`, `complex`)
     and *priority* (`normal`, `minor`, `major`). +
-   The level of *complexity* indicates the complexity of the code changes
-   (and as a consequence, the reviewing task), and based on the complexity,
-   one or two approving code reviews are required:
+   * The level of *complexity* indicates the complexity of the code changes
+     (and as a consequence, the reviewing task), and based on the complexity,
+     one or two approving code reviews are required:
      * `simple` and `moderate`: Require *one* approving code review.
      * `complex`: Require *two* approving code reviews.
-   The level of priority indicates how urgent the changes of a pull request
-   need to get into master:
+   * The level of priority indicates how urgent the changes of a pull request
+     need to get into master:
      * `major`: Urgent changes/fixes that take precedence over pull requests
                 marked as `normal`.
      * `minor`: Not urgent, `normal` pull requests take precedence over `minor`.
