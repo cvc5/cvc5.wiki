@@ -555,7 +555,29 @@ $ ldd bin/cvc4
 Note that on some platforms compiling a fully static binary may be difficult
 or not possible. In these cases use the `--no-static-binary` configure option.
 
-## Creating releases
+## Exporting Library Symbols
+
+If supported by the compiler, libcvc4 hides all symbols by default (with
+`-fvisibility-hidden`). This permits more aggressive optimization of the
+library.  Those symbols intended to be the public interface to CVC4, however,
+must be explicitly exported.  Public symbols are marked with CVC4_PUBLIC, e.g.,
+```
+ class CVC4_PUBLIC Sort
+{
+  ...
+};
+
+
+std::ostream& operator<<(std::ostream& out, const Sort& s) CVC4_PUBLIC;
+```
+
+Exception classes should all be marked CVC4_PUBLIC, because they might end up
+in user code (external to libcvc4) and their type_info information must be
+available to the catch block in user code.
+
+See http://gcc.gnu.org/wiki/Visibility for more information on visibility.
+
+## Creating Releases
 
 1. **Update copyright headers**
 
