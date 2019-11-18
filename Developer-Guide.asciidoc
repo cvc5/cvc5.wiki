@@ -61,9 +61,8 @@ all Travis builds succeeded.
       of developers that have privileges to do that themselves).
     * Creating merge commits for pull requests is not allowed (we prefer a
       linear history) and therefore disabled via the GitHub interface.
-    * Squash commits are preferred over rebase commits.
-        - if the intermediate commits are not of general interest,
-          do a squash commit
+    * Squash commits are preferred over rebase commits. If the intermediate
+      commits are not of general interest, do a squash commit
     * In most cases, Github should automatically add the pull request number
       (`#<number>`) to the title of the commit. Do not remove the number and
       add it if it is missing (useful for debugging/documentation purposes).
