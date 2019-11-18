@@ -48,7 +48,8 @@ all Travis builds succeeded.
      - `major`: Urgent changes/fixes that take precedence over pull requests
                 marked as `normal`.
      - `minor`: Not urgent, `normal` pull requests take precedence over `minor`.
-3. You need approval for your pull request from one (minor changes) or two (more than minor changes) reviewers before you can merge your pull request.
+3. You need approval for your pull request from one (`simple`, `moderate`) or
+   two (`complex`) reviewers before you can merge your pull request.
 4. Commits pushed to the pull request should only contain fixes and changes related to reviewer comments.
     * We require that pull requests are up-to-date with `master` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `master` using `git pull origin master` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
 5. Merging pull requests to master. This step can be done on the GitHub page of your pull request.
