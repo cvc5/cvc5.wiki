@@ -34,10 +34,10 @@ all Travis builds succeeded.
       smaller (self-contained) pull requests.
     * If your pull request implements a new feature or major change, it should
       also *update the https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS] file*.
-2. Create a pull request via GitHub and select *at least one reviewer*.
+2. Create a pull request via GitHub and select *at least one reviewer*. +
    Label pull requests with respect to their
    *complexity* (`simple`, `moderate`, `complex`)
-    and *priority* (`normal`, `minor`, `major`).
+    and *priority* (`normal`, `minor`, `major`). +
    The level of *complexity* indicates the complexity of the code changes
    (and as a consequence, the reviewing task), and based on the complexity,
    one or two approving code reviews are required:
