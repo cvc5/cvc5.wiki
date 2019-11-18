@@ -20,8 +20,8 @@ all Travis builds succeeded.
 ## Pull Requests
 
 1. All changes to be merged should reside on a branch of **your fork** of CVC4.
-    * Travis workers on the main CVC4 repository are shared by everyone and
-      should primarily be used for testing pull requests and `master`.
+    * Travis workers on the main CVC4 repository are *shared by everyone* and
+      should **primarily** be used for testing **pull requests and `master`**.
       You get separate Travis workers for testing branches on your fork,
       so it is highly encouraged that you use this to not congenst the
       Travis queue of the main repository.
