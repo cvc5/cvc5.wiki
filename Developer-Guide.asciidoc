@@ -104,10 +104,12 @@ Clang-format uses a configuration file that describes the formatting style.
 Make sure that you use the `.clang-format` file in the CVC4 repository (this
 should happen automatically with `git clang-format`).
 
-### Checking the Code Coverage of Unit/System/Regression Tests
 
-If you want to check how many lines of code are covered by your unit tests you
-can configure and build CVC4 with
+## Profiling Code
+
+### Code Coverage of Unit/System/Regression Tests
+
+Configure CVC4 with
 
 ```
 ./configure.sh debug --coverage
@@ -115,9 +117,34 @@ cd build
 make coverage -j16 ARGS="-R <REGEX>"
 ```
 
-`<REGEX>` is a regular expression that matches one or more unit/system/regression tests. You will find the coverage report in `build/coverage`.
+`<REGEX>` is a regular expression that matches one or more
+unit/system/regression tests. You will find the coverage report in
+`build/coverage`.
 
 Nightly coverage reports are available http://cvc4.cs.stanford.edu/downloads/builds/coverage/[on our website].
+
+
+### Profiling with `perf`
+
+Configure CVC4 with
+
+```
+./configure.sh debug
+```
+
+and execute with
+
+```
+perf record -g path/to/cvc4 ...
+```
+
+`perf` generates a `perf.data` file in the current working directory.
+You can generate the report with
+
+```
+perf report
+```
+
 
 ## Communicating with the User
 
