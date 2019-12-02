@@ -671,6 +671,7 @@ See http://gcc.gnu.org/wiki/Visibility for more information on visibility.
       version 1.7 its value is 6.
 
       For more information on shared libary compatibility see
+
       - http://sources.redhat.com/autobook/autobook/autobook_91.html
       - http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html
 
