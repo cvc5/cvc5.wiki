@@ -650,8 +650,8 @@ See http://gcc.gnu.org/wiki/Visibility for more information on visibility.
 
 1. **Update copyright headers**
 
-    Run `contrib/update-copyright.pl`, which will update directories
-    `src/`, `examples/` and `test/`.
+   Run `contrib/update-copyright.pl`, which will update directories
+   `src/`, `examples/` and `test/`.
 
 2. **Update files which refer to the version**
 
@@ -669,26 +669,23 @@ See http://gcc.gnu.org/wiki/Visibility for more information on visibility.
     * Increment by 1 the value of `CVC4_SOVERSION` in
       https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt[CMakeLists.txt]. For
       version 1.7 its value is 6.
-
-      For more information on shared libary compatibility see
+      For more information on shared libary compatibility see:
 
       - http://sources.redhat.com/autobook/autobook/autobook_91.html
       - http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html
 
-    * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file. 
-
+    * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file.
       After the release that should be reverted and the `CVC4_MINOR` number should be
       bumped.
 
 4. **Publish sources and binary on the webpage**
 
-     Note that the commands below should run on barrett1, which has all required
-     libraries are installed.
+   Note that the commands below should run on barrett1, which has all required
+   libraries are installed.
 
     * Run nightly script to create release binaries
 
       ```./nightly.sh -b "win64-opt x86_64-linux-static-opt" -j 8 -e no -f -r 0 dest pub```
-
       Flags such that it generates no email, only windows and linux build, only
       regress 0.
 
