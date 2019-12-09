@@ -19,6 +19,8 @@ all Travis builds succeeded.
 
 ## Pull Requests
 
+### How to make a contribution to CVC4
+
 1. All changes to be merged should reside on a branch of *your fork* of CVC4.
     * Travis workers on the main CVC4 repository are *shared by everyone* and
       should *primarily* be used for testing *pull requests and `master`*.
@@ -66,6 +68,35 @@ all Travis builds succeeded.
     * In most cases, Github should automatically add the pull request number
       (`#<number>`) to the title of the commit. Do not remove the number and
       add it if it is missing (useful for debugging/documentation purposes).
+
+
+### Guidelines for Reviewing Pull Requests
+
+1. PRs labeled as `major` should be reviewed *ASAP* (= within 2 days, ideally).
+
+2. PRs should not sit around unattended for *months* -- start working on it
+   incrementally and submit review chunks.
+   
+3. PRs that are *huge and can not be split up easily* can be reviewed *file by
+   file* -- GitHub supports this quite well already, you can mark files as
+   viewed and such.
+
+4. Try to *split up* huge PRs if possible -- it will speed up the reviewing
+   process.
+
+5. Feel free to *bug* people *regularly* if you're waiting for reviews, but don't
+   forget that all of us only have so much time to dedicate to reviews per day
+   (this also relates to item 4, the smaller the PRs, the faster the
+    turnaround).
+
+6. Review as thoroughly as *possible and reasonable* -- it is not required that
+   you understand every piece of code you review (semantically, not
+   syntactically). it is great if you do, but if it takes you weeks to achieve
+   that it might be not worth it.
+
+
+### How to Break Up Large Code Reviews
+
 
 ## Coding Style Guidelines
 
