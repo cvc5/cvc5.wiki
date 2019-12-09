@@ -80,11 +80,11 @@ https://www.thedroidsonroids.com/blog/splitting-pull-request  +
 
 To quote from the second article above:
 ```
-First things first. It’s the author’s responsibility to make the code review
-easy. The reviewers can’t spend as much time as you did digging into the context
-of the problem. Therefore, you need to present the code changes in a friendly
-form. Delivering your PR in small portions is one of the ways to do it, but
-doesn’t exhaust the list.
+First things first. It’s the author’s responsibility to make the code
+review easy. The reviewers can’t spend as much time as you did digging
+into the context of the problem. Therefore, you need to present the
+code changes in a friendly form. Delivering your PR in small portions
+is one of the ways to do it, but doesn’t exhaust the list.
 ```
 
 #### New Features or Functionality
