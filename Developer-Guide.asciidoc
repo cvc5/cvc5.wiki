@@ -72,32 +72,74 @@ all Travis builds succeeded.
 
 ### How to Break Up Large Code Reviews
 
-There are some good ideas on internet posts, like these:
-https://alexgaynor.net/2015/dec/29/shrinking-code-review/
-https://www.thedroidsonroids.com/blog/splitting-pull-request
+There are some good ideas on internet posts, like these:  +
+https://alexgaynor.net/2015/dec/29/shrinking-code-review/  +
+https://www.thedroidsonroids.com/blog/splitting-pull-request  +
 
-It is the developer’s responsibility to make a PR easy to review.
+*It is the developer’s responsibility to make a PR easy to review.*
+
 To quote from the second article above:
-First things first. It’s the author’s responsibility to make the code review easy. The reviewers can’t spend as much time as you did digging into the context of the problem. Therefore, you need to present the code changes in a friendly form. Delivering your PR in small portions is one of the ways to do it, but doesn’t exhaust the list.
-New Features or Functionality
+```
+First things first. It’s the author’s responsibility to make the code review
+easy. The reviewers can’t spend as much time as you did digging into the context
+of the problem. Therefore, you need to present the code changes in a friendly
+form. Delivering your PR in small portions is one of the ways to do it, but
+doesn’t exhaust the list.
+```
 
-First, develop the code using your own working copy.  Don’t worry much about code review size at this stage - just worry about getting a coherent chunk of code implemented and working.
-The key idea is to separate step 1 from the code review process.  Once you have a chunk of code you are happy with, you’ll need to split it into several code review chunks.  Ideally, no chunk is more than 100 lines of code.  50 is even better.  This also gives you a chance now to focus on making sure your code is well-documented and well-tested as you check it in.
-First, check in any support code needed for your new code: new files; changes to makefiles; new options, etc.  At this point, the files don’t contain code (or maybe contain just stubs) and the options aren’t used anywhere in the code.
-Second, check in .h files with interfaces and documentation.  The .cpp files contain stubs - they still don’t do anything
-Now, for each method in the .h file, add an implementation.  It’s OK to implement more than one method in a single PR, but only if the number of lines is still 50-100.  Now is the time to also *IMPORTANT* add unit tests for each new method.
-Finally, once all of the methods are implemented, you can “turn on” the new code by adding calls to it in the existing code.
+#### New Features or Functionality
 
-Note that by following this process, a single logical “chunk” of code from the point of view of your work might be broken up into many small pull requests.  It takes more effort for the developer of course, but the result is code that is better documented, better tested, and better reviewed.
+1. First, develop the code using your own working copy.  Don’t worry much about
+   code review size at this stage - just worry about getting a coherent chunk of
+   code implemented and working.
+
+2. The key idea is to separate step 1 from the code review process.  Once you
+   have a chunk of code you are happy with, you’ll need to split it into several
+   code review chunks.  Ideally, no chunk is more than 100 lines of code.  50 is
+   even better.  This also gives you a chance now to focus on making sure your
+   code is well-documented and well-tested as you check it in.
+
+3. First, check in any support code needed for your new code: new files;
+   changes to makefiles; new options, etc.  At this point, the files don’t
+   contain code (or maybe contain just stubs) and the options aren’t used
+   anywhere in the code.
+
+4. Second, check in .h files with interfaces and documentation.  The .cpp files
+   contain stubs - they still don’t do anything
+
+5.  Now, for each method in the .h file, add an implementation.  It’s OK to
+    implement more than one method in a single PR, but only if the number of
+    lines is still 50-100.  Now is the time to also *IMPORTANT* add unit tests
+    for each new method.
+
+6.  Finally, once all of the methods are implemented, you can “turn on” the new
+    code by adding calls to it in the existing code.
+
+Note that by following this process, a single logical "chunk" of code from the
+point of view of your work might be broken up into many small pull requests.
+It takes more effort for the developer of course, but the result is code that
+is better documented, better tested, and better reviewed.
 
 #### Refactoring
 
-Now, let’s say you’re refactoring something and it touches lots of code.  How do you break this up?  Here are some ideas.
+Now, let’s say you’re refactoring something and it touches lots of code.  How
+do you break this up?  Here are some ideas.
 
-First, focus on the method or methods that need to be refactored, i.e. the code where the main functionality change occurs.  It’s OK to make a temporary, separate version of these methods so that they can be tested and reviewed before they are integrated with the main code.
-Make sure you update the unit tests and documentation for the refactored methods.  At this point, you still have both the old and the refactored methods in the code base.
-Submit a PR that switches from the old code to the refactored code.  It’s OK if this touches tons of files, because conceptually it’s just a search and replace, so this PR can be big - but it should not do *anything* besides switching over.
-Finally, remove the old code and tests.
+1. First, focus on the method or methods that need to be refactored, i.e., the
+   code where the main functionality change occurs.  It’s OK to make a
+   temporary, separate version of these methods so that they can be tested and
+   reviewed before they are integrated with the main code.
+
+2. Make sure you update the unit tests and documentation for the refactored
+   methods.  At this point, you still have both the old and the refactored
+   methods in the code base.
+
+3.  Submit a PR that switches from the old code to the refactored code.  It’s
+    OK if this touches tons of files, because conceptually it’s just a search
+    and replace, so this PR can be big - but it should not do *anything* besides
+    switching over.
+
+4.  Finally, remove the old code and tests.
 
 
 ### Guidelines for Reviewing Pull Requests
@@ -108,7 +150,7 @@ Finally, remove the old code and tests.
    incrementally and submit review chunks.
    
 3. PRs that are *huge and can not be split up easily* can be reviewed *file by
-   file* -- GitHub supports this quite well already, you can mark files as
+   file*. GitHub supports this quite well already, you can mark files as
    viewed and such.
 
 4. Try to *split up* huge PRs if possible -- it will speed up the reviewing
