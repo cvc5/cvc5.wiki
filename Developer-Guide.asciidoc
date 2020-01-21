@@ -168,7 +168,7 @@ do you break this up?  Here are some ideas.
 
 ## Architecture
 
-You can find notes on the architecture of CVC4 [here](doc/cvc4-architecture-notes.pdf "Architecture Notes")
+You can find notes on the architecture of CVC4 at https://github.com/CVC4/CVC4/wiki/doc/cvc4-architecture-notes.pdf 
 
 ## Coding Style Guidelines
 
