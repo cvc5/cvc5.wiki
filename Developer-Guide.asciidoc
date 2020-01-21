@@ -166,6 +166,9 @@ do you break this up?  Here are some ideas.
    syntactically). it is great if you do, but if it takes you weeks to achieve
    that it might be not worth it.
 
+## Architecture
+
+You can find notes on the architecture of CVC4 [here](doc/cvc4-architecture-notes.pdf)
 
 ## Coding Style Guidelines
 
