@@ -65,9 +65,27 @@ all Travis builds succeeded.
       linear history) and therefore disabled via the GitHub interface.
     * Squash commits are preferred over rebase commits. If the intermediate
       commits are not of general interest, do a squash commit
-    * In most cases, Github should automatically add the pull request number
+    * In most cases, GitHub should automatically add the pull request number
       (`#<number>`) to the title of the commit. Do not remove the number and
       add it if it is missing (useful for debugging/documentation purposes).
+
+### Merging Pull Requests
+
+* Use the pull request description as commit message if the description is more
+  detailed than the commit message. Do **not** use the automatically generated
+  commit message for squashed commits that contain all commit titles (this is
+  not descriptive at all).
+
+* **External Contributors**: Make sure that the signed-off line is part of the
+  commit message. We require external contributors to squash all commits and
+  sign-off the commit. These PRs should be usually ready to merge without
+  modifying any commit message.
+
+* GitHub automatically adds a `Co-authored by: ...` line to the commit message as
+  soon as anyone other than the original author committed to the PR. This also
+  includes branch updates from master. Only include the `Co-authored by: ...`
+  lines if the co-author contributed to the PR via suggestions or commits, but
+  not via updating the branch.
 
 
 ### How to Break Up Large Code Reviews
