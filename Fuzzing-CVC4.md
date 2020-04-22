@@ -21,7 +21,6 @@ While CVC4 is used in production environments, it is also a research project. As
 - `--show-config`
 - `--stats`
 - `--strict-parsing`
-- `--tear-down-incremental=N`
 - `--tlimit-per=MS`
 - `--tlimit=MS`
 - `--statistics`
@@ -133,6 +132,7 @@ While CVC4 is used in production environments, it is also a research project. As
 - `--sygus-out=MODE`
 - `--sygus-pbe`
 - `--sygus-unif-pi=MODE`
+- `--tear-down-incremental=N`
 - `--term-db-mode=MODE`
 - `--trigger-sel=MODE`
 - `--uf-ho`
