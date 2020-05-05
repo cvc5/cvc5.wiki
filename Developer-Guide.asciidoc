@@ -801,8 +801,8 @@ Note that after release it must be updated again to "CVC4 prerelease version
   * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file.
     After the release that should be reverted and the `CVC4_MINOR` number should be
     bumped.
-
-4. **Publish sources and binary on the webpage**
+4. **Update AUTHORS and THANKS files**
+5. **Publish sources and binary on the webpage**
 +
 Note that the commands below should run on barrett1, which has all required
 libraries are installed.
