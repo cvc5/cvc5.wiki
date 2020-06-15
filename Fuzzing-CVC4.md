@@ -11,7 +11,7 @@ For fuzzing bugs, we have the following guidelines:
    2. solution soundness bugs (sat instead of unsat);
    3. model bugs (i.e. bad models);
    4. all other bugs.
-4. Please make sure that submitted SMT-LIB files are as small as possible.  We recommend using a delta-debugger (such as [ddSMT](http://fmv.jku.at/ddsmt/)) if possible.
+4. Please make sure that submitted SMT-LIB files are as small as possible.  We recommend using a delta-debugger (such as [ddSMT](https://github.com/aniemetz/ddSMT)) if possible.
 5. Please do your best to not submit duplicates and also double-check that bugs fail on the latest [nightly build](https://cvc4.github.io/downloads.html) of CVC4 before submitting.
 
 This may take some effort on the fuzzing team's part in order to curate, retest, and submit the weekly bugs.  Issues take significant effort to investigate and fix, so this is a way that fuzzing efforts can help without overwhelming our developers.
