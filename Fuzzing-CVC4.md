@@ -5,7 +5,7 @@ We are very committed to making sure that the core use model of CVC4 (i.e. witho
 For fuzzing bugs, we have the following guidelines:
 
 1. Each fuzzer team may submit up to 3 bugs per week on the CVC4 issue tracker.
-2. Please follow the guidelines below regarding the CVC4 options that can be used for fuzzing.
+2. Please follow the guidelines below regarding the CVC4 configurations and options that can be used for fuzzing.
 3. Suggestions for prioritizing bug reports:
    1. refutational soundness bugs (unsat instead of sat);
    2. solution soundness bugs (sat instead of unsat);
@@ -15,6 +15,10 @@ For fuzzing bugs, we have the following guidelines:
 5. Please do your best to not submit duplicates and also double-check that bugs fail on the latest [nightly build](https://cvc4.github.io/downloads.html) of CVC4 before submitting.
 
 This may take some effort on the fuzzing team's part in order to curate, retest, and submit the weekly bugs.  Issues take significant effort to investigate and fix, so this is a way that fuzzing efforts can help without overwhelming our developers.
+
+# Configurations
+
+In general, all CVC4 configurations can be used for fuzzing purposes. To achieve good throughput, a production build with assertions (`./configure.sh production --assertions`) is a good start. This configuration enables compiler optimizations but keeps all debug assertions. Configuring CVC4 with ASan/UBSan support (`--asan`/`--ubsan`) is a good way to find bugs related to memory management/undefined behavior. **Note:** When using ASan, the build currently _must_ be configured with `--no-proofs` because there are known memory leaks when enabling proofs (tracked [here](https://github.com/CVC4/cvc4-projects/issues/65)).
 
 # Options
 
