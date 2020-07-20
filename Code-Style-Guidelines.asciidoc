@@ -293,6 +293,17 @@ for (int i = 0; i < 1000000; ++i)
 }
 ```
 
+## Loop Conditions
+
+Do not call functions in loop condition checks unless the result of the
+function changes during the lifetime of the loop.
+[source,c++]
+```
+std::vector<int> foo;
+for (size_t i = 0; i < foo.size(); ++i) {}              // Bad
+for (size_t i = 0, size = foo.size(); i < size; ++i) {} // Good
+```
+
 ## Static and Global Variables
 
 Variables of class type with
