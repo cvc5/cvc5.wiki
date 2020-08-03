@@ -18,7 +18,11 @@ This may take some effort on the fuzzing team's part in order to curate, retest,
 
 # Configurations
 
-In general, all CVC4 configurations can be used for fuzzing purposes. To achieve good throughput, a production build with assertions (`./configure.sh production --assertions`) is a good start. This configuration enables compiler optimizations but keeps all debug assertions. Configuring CVC4 with ASan/UBSan support (`--asan`/`--ubsan`) is a good way to find bugs related to memory management/undefined behavior. **Note:** When using ASan, the build currently _must_ be configured with `--no-proofs` because there are known memory leaks when enabling proofs (tracked [here](https://github.com/CVC4/cvc4-projects/issues/65)).
+In general, all CVC4 configurations can be used for fuzzing purposes. To achieve good throughput, a production build with assertions (`./configure.sh production --assertions`) is a good start. This configuration enables compiler optimizations but keeps all debug assertions. Configuring CVC4 with ASan/UBSan support (`--asan`/`--ubsan`) is a good way to find bugs related to memory management/undefined behavior.
+
+**Note:** When using ASan, the build currently _must_ be configured with `--no-proofs` because there are known memory leaks when enabling proofs (tracked [here](https://github.com/CVC4/cvc4-projects/issues/65)).
+
+**Note:** Before reporting performance bugs, please make sure that the problems persist with a production build. Non-production builds are not optimized for performance, so performance rarely matters except in particularly egregious cases. If you found such a bug, please explain why you think this should be fixed.
 
 # Options
 
