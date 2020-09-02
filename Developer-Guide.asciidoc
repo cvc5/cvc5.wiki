@@ -87,8 +87,14 @@ all GitHub Actions builds succeeded.
   lines if the co-author contributed to the PR via suggestions or commits, but
   not via updating the branch.
 
-* When clearing the queue of approved PRs, merge in order of submission, oldest first.
-  PRs labeled as `major` take precedence over ones labeled as `normal` and `minor`.
+* When clearing the queue of approved PRs
+  - **Do not merge** PRs labeled as `do not merge`, even if they are approved.
+    Typically, this label is added when there's minor fixes that need to be
+    applied by the author before the PR is ready to merge. The author is
+    responsible for indicating that everything has been addressed by removing
+    this label.
+  - Merge in order of submission, oldest first.
+  - PRs labeled as `major` take precedence over ones labeled as `normal` and `minor`.
   
 
 
