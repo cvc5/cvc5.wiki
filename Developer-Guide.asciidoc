@@ -87,6 +87,10 @@ all GitHub Actions builds succeeded.
   lines if the co-author contributed to the PR via suggestions or commits, but
   not via updating the branch.
 
+* When clearing the queue of approved PRs, merge in order of submission, oldest first.
+  PRs labeled as `major` take precedence over ones labeled as `normal` and `minor`.
+  
+
 
 ### How to Break Up Large Code Reviews
 
