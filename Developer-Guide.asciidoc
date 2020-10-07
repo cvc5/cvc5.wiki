@@ -55,7 +55,12 @@ all GitHub Actions builds succeeded.
 4. Commits pushed to the pull request *should only contain fixes and changes
    related to reviewer comments*.
     * We require that pull requests are up-to-date with `master` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `master` using `git pull origin master` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
-5. *Merging pull requests to master.* +
+5. If reviewers make non-trivial code suggestions, you might want to consider
+   to acknowledge them for that by adding a
+   `Co-authored-by REVIEWER_NAME <REVIEWER EMAIL>` the description of the PR.
+   This line will then be included in the description of the commit when it is
+   merged back to master.
+6. *Merging pull requests to master.* +
    This step can be done on the GitHub page of your pull request.
     * Merging is only possible after GitHub Actions has succeeded.
     * Authors of a pull request are expected to perform the merge if they have
@@ -86,6 +91,10 @@ all GitHub Actions builds succeeded.
   includes branch updates from master. Only include the `Co-authored by: ...`
   lines if the co-author contributed to the PR via suggestions or commits, but
   not via updating the branch.
+
+* Make sure to include `Co-authored by: ...` lines that have been included in
+  the description of the PR by the PR author to acknowledge contributions from
+  reviewers.
 
 * When clearing the queue of approved PRs
   - **Do not merge** PRs labeled as `do not merge`, even if they are approved.
