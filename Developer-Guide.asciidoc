@@ -57,7 +57,7 @@ all GitHub Actions builds succeeded.
     * We require that pull requests are up-to-date with `master` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `master` using `git pull origin master` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
 5. If reviewers make non-trivial code suggestions, you might want to consider
    to acknowledge them for that by adding a
-   `Co-authored-by REVIEWER_NAME <REVIEWER EMAIL>` to the description of the PR.
+   `Co-authored-by: REVIEWER_NAME <REVIEWER EMAIL>` to the description of the PR.
    This line will then be included in the description of the commit when it is
    merged back to master.
 6. *Merging pull requests to master.* +
