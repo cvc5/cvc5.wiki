@@ -821,7 +821,8 @@ Note that after release it must be updated again to "CVC4 prerelease version
     After the release that should be reverted and the `CVC4_MINOR` number should be
     bumped.
 4. **Update AUTHORS and THANKS files**
-5. **Publish sources and binary on the webpage**
+5. **Check list of publications on the website for completeness**
+6. **Publish sources and binary on the webpage**
 +
 Note that the commands below should run on barrett1, which has all required
 libraries are installed.
@@ -848,6 +849,7 @@ regress 0.
 
   * Copy win64 binary to
     `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/win/cvc4-<version>-win64-opt.exe`
+
 
 ## ANTLR3
 
