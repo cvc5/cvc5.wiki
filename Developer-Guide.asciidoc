@@ -354,6 +354,111 @@ This macro aborts when executed.
  CVC4::Unhandled() << "error message"; // custom error message
 ```
 
+## Dealing with expressions (Nodes and TNodes)
+
+### TL;DR
+1. **Use `Node` to store nodes in containers or member variables.**
+2. **Make functions take `TNode` and return `Node`.**
+
+Expressions (or nodes) in CVC4 are generally represented by `Node` or `TNode` objects. They both reference `NodeValue` that is actually stored in a `NodeManager`, but differ in that `Node` maintains a reference count while `TNode` does not.
+In standard C++ terms, we conceptually have `Node = std::shared_ptr<NodeValue>` and `TNode = std::weak_ptr<NodeValue>`.
+
+### Why the separation between `Node`, `TNode`, and `NodeValue`?
+
+The `NodeValue` type is not to be used by anyone except `Node`, `TNode` and `NodeManager`. While nodes are conceptually immutable (and `Node` and `TNode` enforce this), `NodeValue` is mutable and thus not suited to be used directly, even internally within the CVC4 library. Furthermore, `Node` and `TNode` both implement a minimum of sanity checking (at least in assertions-enabled builds) to ensure that they are used correctly: never referencing a `NodeValue` with zero reference count, for example.
+
+Under the hood, one template type (the `NodeTemplate<>`) implements both `Node` and `TNode` (`Node` and `TNode` are typedefs to instantiations of the `NodeTemplate<>` template with reference-counting turned on and off). Thus, `Node` and `TNode` provide the same interface and can be exchanged easily without compiler troubles (if it is safe to do so, of course).
+
+The `Node` type maintains reference counts, and thus ensures proper lifetimes for all nodes. When a `Node` object is created pointing to a `NodeValue`, it increases the reference count on that `NodeValue`.  When the `Node` is destructed (or points away), it decrements the reference count. As soon as the reference count is zero, the respective `NodeValue` is eligible for reclamation by the `NodeManager`: it will soon be deallocated and can no longer be used.
+
+The `TNode` does not maintain reference counts, which avoid some overhead which can be significant in certain scenarios. However, it is also prone to issues when the underlying `NodeValue` is deallocated while a `TNode` is still being used.
+
+### When should one use `Node` and when should one use `TNode`?
+
+Most importantly: **If in doubt, use `Node`**.
+Using `Node` is always safe, using `TNode` instead can provide some performance benefits. Hence, the question actually is: *When is it safe to use `TNode`?*
+
+Whether a `TNode` can be used depends on some `Node` keeping the underlying `NodeValue` alive. As long as this is ensured, using `TNode` is safe. Some typical examples for safe and unsafe usage of `TNode` are listed below. 
+
+#### Function calls
+One main use case for `TNode` are function arguments. Most of the time, it is safe to pass a `Node` to a function that expects a `TNode` argument. As the `Node` `n` lives in a scope above the function `f`, it outlives the function scope of `f` and thus can be safely referred to by a `TNode` `tn`.
+```
+Node f(TNode tn) { return tn.notNode(); }
+void foo() {
+  Node n = ...;
+  Node not_n = f(n);
+}
+```
+
+Note that this reasoning is not universal: if `f` can modify `n` (directly or indirectly), the `TNode` `tn` may not be safe to use.
+This can be the case if `n` lives in some container that is passed to `f` as well, or `f` is a member function with access to the member variable `n`.
+```
+Node f(TNode tn, std::vector<Node>& v) { v.clear(); return tn.notNode(); }
+void foo() {
+  std::vector<Node> vn = ...;
+  Node not_n = f(vn[0], vn);
+}
+```
+```
+class A {
+  Node f(TNode tn) { n = ...; return tn.notNode(); }
+  void foo() {
+    Node not_n = f(n);
+  }
+  Node n;
+}
+```
+It may be tempting to reuse the argument `tn`, as the variable "is already there", for example to do some preprocessing on the argument. However, `preprocess` most likely returns a `Node` which has no remaining reference once it is stored in a `TNode`. Instead, the result of `preprocess` should be stored in a new `Node` variable and used from there.
+```
+Node f(TNode tn) {
+  tn = preprocess(tn);
+  return tn.notNode();
+}
+void foo() {
+  Node n = ...;
+  Node not_n = f(n);
+}
+```
+
+#### Data structures (containers or class members)
+As soon as we store nodes in data structures that have a long lifetime, it becomes difficult to argue with scopes. Thus, `TNode` should generally **not** be used to store nodes in data structures. In the following example, nodes stored in `v` may not be safe as `n` goes out of scope as soon as `f` returns and whether there is another `Node` pointing to the same node is not clear. We should thus use `std::vector<Node>` instead.
+```
+class A {
+  void f(Node n) { v.emplace_back(n); }
+  std::vector<TNode> v;
+};
+```
+`TNode` can be used in containers if another container (controlled by the same entity) ensures the existence of `Node` objects for all `TNode` instances. This is the case, for example, for certain additional caches and lookups: `all` holds references for all nodes passed to `A` by `add`. The additional containers `processed` and `simplified` only hold a subset of these and thus `TNode` is sufficient. Note that we need `Node` again for the `key` type of `simplified` as we store *new* nodes there.
+```
+class A {
+  void add(TNode tn) { all.emplace_back(tn); }
+  void process() {
+    for (const auto& n: all) {
+      if (processed.find(n) != processed.end()) {
+        processed.insert(s);
+        Node s = simplify(n);
+        if (s != n) {
+          simplified.emplace(n, s);
+        }
+      }
+    }
+  }
+  std::vector<Node> all;
+  std::set<TNode> processed;
+  std::map<TNode,Node> simplified;
+};
+```
+
+### Node re-construction
+Several properties, in particular relative ordering as per standard comparison operators, of nodes depend on their id, which is dynamically chosen upon node construction. Hence, if a node is deallocated and then reconstructed, it is not necessarily the same. Similarly, `TNode` objects do not become "safe again" when a node is re-constructed. Note that in reality, a re-created node oftentimes *does* have the same underlying `NodeValue`, since zero-reference-count nodes are not immediately reclaimed (they are in the so-called `zombie` state, and they are reclaimed in bulk when there are enough zombies).  But because they are immediately `eligible` for reclamation, you cannot rely on this.
+This also implies that it is not sufficient that "a corresponding `Node` exists every time a `TNode` is used", but we need to ensure that "a corresponding `Node` exists continuously as long as a `TNode` is used".
+
+### Node references as function arguments
+A common practice is to take function arguments as `const&` to avoid (oftentimes expensive copy operations).
+Albeit not being trivially copyable (in the strict standard C++ sense of `std::is_trivially_copyable`), copying a `TNode` is almost certainly simplified to a single register assignment when compiler optimization is enabled. Using a reference (which copies a pointer to the referenced node internally) can thus not be expected to be any faster, but may instead pose problems for caching: while accessing a function argument `TNode tn` only accesses the current stack frame (where `tn` lives) and the `NodeValue` in the `NodeManager`, when using references we may need to additionally access the place where the referenced `TNode` lives.
+
+### Move semantics
+While move semantics (`&&`, `std::move`) can be greatly beneficial, their benefit depends on the possibility to make a move more efficient than a copy. Given that the special "null value" (`Node()`) is reference counted as well, every new `Node` requires increasing some reference count. Using `Node(Node&& n)` instead of `Node(const Node& n)` could merely change which reference counts are changed when, but not change their overall number. We thus do not offer move semantics and thereby keep the interface (slightly) simpler.
 
 
 ## Testing
