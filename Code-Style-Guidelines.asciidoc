@@ -982,16 +982,14 @@ may be you!
 
 ## TODO/FIXME Comments
 
-Use TODO/FIXME comments for code that is temporary, a short-term solution, or
-good-enough but not perfect.
+Use TODO/FIXME comments for code that is temporary, a short-term solution, or good-enough but not perfect. Every TODO/FIXME should mention a related Github issue number. If there is no related issue, an issue should be created.
 
-TODO/FIXMEs should include the string TODO/FIXME in all caps, followed by the
-name, e-mail address, bug ID, or other identifier of the person or issue with
-the best context about the problem referenced by the TODO/FIXME. The main
+TODO/FIXMEs should include the string TODO/FIXME in all caps, 
+followed by the aforementioned issue ID. The main
 purpose is to have a consistent TODO/FIXME that can be searched to find out how
 to get more details upon request. A TODO/FIXME is not a commitment that the
 person referenced will fix the problem. Thus when you create a TODO/FIXME with
-a name, it is almost always your name that is given.
+a name, it is almost always your name that is given. 
 
 [source,c++]
 ```
