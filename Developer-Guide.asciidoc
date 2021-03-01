@@ -246,6 +246,27 @@ Clang-format uses a configuration file that describes the formatting style.
 Make sure that you use the `.clang-format` file in the CVC4 repository (this
 should happen automatically with `git clang-format`).
 
+## Clean up includes with include-what-you-use (iwyu)
+https://github.com/include-what-you-use/include-what-you-use[iwyu] is a tool based on llvm/clang that analyzes your code and recommends changes to which other files are included. In particular, it detects types that can be forward declared allowing includes to be removed from header files. This can be one way to significantly reduce compilation time.
+
+iwyu is a bit tricky to compile, as it is tied to a specific llvm/clang version. If you can, simply use a packaged version (e.g., https://packages.ubuntu.com/search?keywords=iwyu&searchon=names&suite=all&section=all[ubuntu], https://aur.archlinux.org/packages/include-what-you-use/[arch], https://formulae.brew.sh/formula/include-what-you-use[homebrew]).
+While iwyu can be integrated with cmake, this is hard to get right as well. What is usually much more reliable is using iwyu with the compilation database that cmake generates.
+
+### Use iwyu with the compilation database
+This approach allows to run iwyu on a single source file, and iwyu will print suggestions for this source file and the header file of the same name. First figure out the location of the C++ standard library shipped with clang, for example `/usr/lib/llvm-10/lib/clang/10.0.0/include` (this is probably not necessary on MacOS) and select a source file to analyze, for example `src/expr/node.cpp`.
+Then use `iwyu_tool` as follows:
+```
+iwyu_tool -p <build-dir> <source-file> -- -Xiwyu --cxx17ns -I<stdlib-dir>
+```
+Assuming your current working directory is the build directory (i.e., `build-dir=.`) you can use it as follows:
+```
+iwyu_tool -p . ../src/expr/node.cpp -- -Xiwyu --cxx17ns -I/usr/lib/llvm-10/lib/clang/10.0.0/include/
+```
+Both `iwyu_tool` and `iwyu` itself have some options, for example `-Xiwyu --cxx17ns` instructs `iwyu` to use the new notation for nested namespaces when suggesting forward declarations. Other interesting options: `--check-also` allows to check for includes in other header files as well; `--keep` should ignore certain includes, though it seems to be broken.
+
+Note that iwyu is not perfect: it may suggest to remove headers that can not be removed; it may suggest to forward declare types where this is not possible; it may suggest to replace includes by others where it does not make sense.
+You should thus check every change manually!
+
 
 ## Profiling Code
 
