@@ -42,13 +42,13 @@ Example:
 #ifndef CVC4__THEORY__BV__THEORY_BV_H
 #define CVC4__THEORY__BV__THEORY_BV_H
 
-namespace CVC4 {
+namespace cvc5 {
 namespace theory {
 namespace bv {
 ...
 } // namespace bv
 } // namespace theory
-} // namespace CVC4
+} // namespace cvc5
 
 #endif /* CVC4__THEORY__BV__THEORY_BV_H */
 ```
@@ -82,7 +82,7 @@ For every function that violates that rule, add a justification as a comment.
 
 ## Names and Order of Includes
 
-Header files in CVC4 are to be declared as either private or public:
+Header files in cvc5 are to be declared as either private or public:
 
 [source,c++]
 ```
@@ -96,8 +96,8 @@ or
 #include "cvc4_public.h"
 ```
 
-All header files declared as public are part of the public API of CVC4
-and can not include private CVC4 header files.
+All header files declared as public are part of the public API of cvc5
+and can not include private cvc5 header files.
 
 Use the following order for readability and to avoid hidden dependencies:
 
@@ -127,9 +127,9 @@ For example, in `src/smt/smt_engine_check_proof.cpp`:
 #include "util/statistics_registry.h"
 
 ...
-namespace CVC4 {
+namespace cvc5 {
 ...
-} // namespace CVC4
+} // namespace cvc5
 ```
 
 Within each section the includes should be ordered *alphabetically*. Note that
@@ -176,16 +176,16 @@ $ ./contrib/update-copyright.pl
 ## Namespaces
 
 
-Everything in CVC4 should reside in the CVC4 namespace or a sub-namespace.      
+Everything in cvc5 should reside in the cvc5 namespace or a sub-namespace.      
 Generally, the sub-namespace follows the module (and thus the source directory)
 structure.
 The name of a sub-namespace should contain lowercase letters only,
-even for acronyms (e.g. `CVC4::smt`, `CVC4::main`, `CVC4::parser`)
+even for acronyms (e.g. `cvc5::smt`, `cvc5::main`, `cvc5::parser`)
 See also <<naming-namespaces,Naming of Namespaces>>.
 
-Note that certain base types reside in namespace CVC4 directly instead of a
+Note that certain base types reside in namespace cvc5 directly instead of a
 sub-namespace despite belonging to a module.
-These base types are user-visible classes (such as `CVC4::Exception`),
+These base types are user-visible classes (such as `cvc5::Exception`),
 core functionality classes, and utility classes from `src/util/`.
 
 Terminate namespaces with comments as shown in the
@@ -490,7 +490,7 @@ Never use std::auto_ptr. Instead, use std::unique_ptr.
 
 ## Stack
 
-A common pattern for iteratively traversing over node structures in CVC4 is in a DFS (pre-order or post-order) fashion. This requires using a stack to keep track of the nodes to be visited.
+A common pattern for iteratively traversing over node structures in cvc5 is in a DFS (pre-order or post-order) fashion. This requires using a stack to keep track of the nodes to be visited.
 
 The STL provides the `std::stack` data structure, which http://www.cplusplus.com/reference/stack/stack/[by default uses `std::deque`] as container, and optionally supports `std::vector` as underlying container type.
 For performance reasons, for this use case we **always** want `std::vector` as container type and strongly discourage to use `std::deque` as the underlying container.
@@ -510,7 +510,7 @@ other classes solely through their public members.
 
 ## Exceptions
 
-In the future we want CVC4 internals to be exception-free.
+In the future we want cvc5 internals to be exception-free.
 
 Do not use {cpp} exceptions internally.
 Internal errors should be handled as such.
@@ -524,7 +524,7 @@ Do not use `Assert(false)`. Use `Unreachable()` or an appropriate
 condition for the assertion instead.
 
 Only guard the public API with exceptions.
-All exceptions should inherit from `CVC4::Exception`.
+All exceptions should inherit from `cvc5::Exception`.
 
 Do not use throw specifiers since they are deprecated in {cpp}11.
 Document exceptions that can be thrown.
@@ -672,7 +672,7 @@ expanded in macro bodies:
 ```
 This (in this case) approximates macro-call-by-value.
 
-- There is an exception to the ALWAYS_UPPERCASE rule for `CVC4::Assert()` and
+- There is an exception to the ALWAYS_UPPERCASE rule for `cvc5::Assert()` and
 friends.
 
 
@@ -819,7 +819,7 @@ details become visible when the user does something wrong.
 
 ## {cpp}11
 
-We require a {cpp} compiler with {cpp}11 support for CVC4 and we encourage the use
+We require a {cpp} compiler with {cpp}11 support for cvc5 and we encourage the use
 of libraries and language extensions.
 
 ## Nonstandard Extensions
@@ -869,9 +869,9 @@ not restricted by this rule.
 
 ## [[naming-namespaces]]Namespaces
 
-The name of a namespace is uncapitalized (except for namespace `CVC4`),
+The name of a namespace is uncapitalized,
 and acronyms are all in lowercase letters,
-e.g., `CVC4::smt`, `CVC4::main`, `CVC4::parser`.
+e.g., `cvc5::smt`, `cvc5::main`, `cvc5::parser`.
 
 
 ## [[naming-classes]]Classes
@@ -892,13 +892,13 @@ acceptable:
   };
   ```
   for low-level exception types (similar to STL's `bad_alloc`).
-  However, for derived classes of `CVC4::Exception`, the names should be
+  However, for derived classes of `cvc5::Exception`, the names should be
   CamelCase.
 - Low-level unions and structs may be in a similar lower case form, e.g.,
   `low_level_struct`.
 
-Note that acronyms (SMT, CVC4) inside type names should generally be lowercase
-after the first letter, such as in `CVC4::SmtEngine`. This is preferred to
+Note that acronyms (SMT, cvc5) inside type names should generally be lowercase
+after the first letter, such as in `cvc5::SmtEngine`. This is preferred to
 SMTEngine or SMT_Engine, but use judgment on a case-by-case basis.
 
 
