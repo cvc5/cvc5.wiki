@@ -6,11 +6,11 @@
 
 toc::[]
 
-## Contributing to CVC4
+## Contributing to cvc5
 
-Contributors to CVC4 are expected to
+Contributors to cvc5 are expected to
 https://help.github.com/articles/fork-a-repo/[create their own fork]
-of the CVC4 repository.  All changes that should be merged into master should be
+of the cvc5 repository.  All changes that should be merged into master should be
 submitted and reviewed via
 https://help.github.com/articles/creating-a-pull-request/[pull requests].
 The only exception to that rule are very minor changes (e.g., typos in comments)
@@ -21,8 +21,8 @@ all GitHub Actions builds succeeded.
 
 ### How to Submit a Pull Request
 
-1. All changes to be merged should reside on a branch of *your fork* of CVC4.
-    * GitHub Actions workers on the main CVC4 repository are *shared by everyone* and
+1. All changes to be merged should reside on a branch of *your fork* of cvc5.
+    * GitHub Actions workers on the main cvc5 repository are *shared by everyone* and
       should *primarily* be used for testing *pull requests and `master`*.
       You get separate GitHub Actions workers for testing branches on your fork,
       so it is highly encouraged that you use this to not congenst the
@@ -35,7 +35,7 @@ all GitHub Actions builds succeeded.
       New features that are too big for one pull request should be split into
       smaller (self-contained) pull requests.
     * If your pull request implements a new feature or major change, it should
-      also *update the https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS] file*.
+      also *update the https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS] file*.
 2. Create a pull request via GitHub and select *at least one reviewer*. +
    Label pull requests with respect to their
    *complexity* (`simple`, `moderate`, `complex`)
@@ -205,12 +205,12 @@ do you break this up?  Here are some ideas.
 
 ## Architecture
 
-You can find notes on the architecture of CVC4 at https://github.com/CVC4/CVC4/wiki/doc/cvc4-architecture-notes.pdf 
+You can find notes on the architecture of cvc5 at https://github.com/cvc5/cvc5/wiki/doc/cvc4-architecture-notes.pdf
 
 ## Coding Style Guidelines
 
 See details here:
-https://github.com/CVC4/CVC4/wiki/Code-Style-Guidelines
+https://github.com/cvc5/cvc5/wiki/Code-Style-Guidelines
 
 ## Formatting with clang-format
 
@@ -243,7 +243,7 @@ For emacs there is the analogous
 https://github.com/sonatard/clang-format[clang-format.el].
 
 Clang-format uses a configuration file that describes the formatting style.
-Make sure that you use the `.clang-format` file in the CVC4 repository (this
+Make sure that you use the `.clang-format` file in the cvc5 repository (this
 should happen automatically with `git clang-format`).
 
 ## Clean up includes with include-what-you-use (iwyu)
@@ -272,7 +272,7 @@ You should thus check every change manually!
 
 ### Code Coverage of Unit/System/Regression Tests
 
-Configure CVC4 with
+Configure cvc5 with
 
 ```
 ./configure.sh debug --coverage
@@ -289,7 +289,7 @@ Nightly coverage reports are available http://cvc4.cs.stanford.edu/downloads/bui
 
 ### Profiling with `perf`
 
-Configure CVC4 with
+Configure cvc5 with
 
 ```
 ./configure.sh debug
@@ -298,7 +298,7 @@ Configure CVC4 with
 and execute with
 
 ```
-perf record -g path/to/cvc4 ...
+perf record -g path/to/cvc5 ...
 ```
 
 `perf` generates a `perf.data` file in the current working directory.
@@ -316,14 +316,14 @@ All output should go through Debug, Warning, Notice, Chat, and Trace.
 Examples:
 ```
 #include "util/output.h"
-CVC4::Debug("arith") << "foo!";                                                      // prints "foo!" if arith debugging is on
-CVC4::Warning() << "Equivalence classes didn't get merged.";                         // prints unless user gave -q or in SMT-COMP mode
-CVC4::Notice() << "Hi, so you don't get bored, here are some statistics: " << stats; // if user gives -v
-CVC4::Chat() << "I feel like doing some theory propagation.";                        // if user gives -vv
-CVC4::Trace("arith") << "<ralph>I'm now calling a function!</ralph>";                // if user gives -vvv
+cvc5::Debug("arith") << "foo!";                                                      // prints "foo!" if arith debugging is on
+cvc5::Warning() << "Equivalence classes didn't get merged.";                         // prints unless user gave -q or in SMT-COMP mode
+cvc5::Notice() << "Hi, so you don't get bored, here are some statistics: " << stats; // if user gives -v
+cvc5::Chat() << "I feel like doing some theory propagation.";                        // if user gives -vv
+cvc5::Trace("arith") << "<ralph>I'm now calling a function!</ralph>";                // if user gives -vvv
 ```
 
-For non-debug/tracing builds, CVC4::Debug/Trace are a no-op respectively and
+For non-debug/tracing builds, cvc5::Debug/Trace are a no-op respectively and
 everything will be inlined away.
 
 ## Assertions
@@ -332,7 +332,7 @@ Use assertions for pre- and postconditions, invariants and any other assumption 
 
 Assertions are by default enabled in `debug` builds. You can additionally turn them on with `--assertions` and off with `--no-assertions` at configure time.
 
-CVC4 provides the following special macros for assertions:
+cvc5 provides the following special macros for assertions:
 
 - **Assert**  +
 Use as you would use `assert` from `<cassert>`.
@@ -340,8 +340,8 @@ Aborts if the asserted condition fails.
 When assertions are turned off, this is a no-op and everything is optimized away.
 ```
  #include "util/assert.h"
- CVC4::Assert(condition); // asserts that condition is true
- CVC4::Assert(condition) << "error message on fail"; // asserts that condition is true with custom error message
+ cvc5::Assert(condition); // asserts that condition is true
+ cvc5::Assert(condition) << "error message on fail"; // asserts that condition is true with custom error message
 ```
 
 - **AlwaysAssert**  +
@@ -350,8 +350,8 @@ Use very sparingly, and only if the performance overhead is negligible.
 Aborts if the asserted condition fails (same as `Assert()`).
 ```
  #include "util/assert.h"
- CVC4::AlwaysAssert(condition);
- CVC4::AlwaysAssert(condition) << "error message";
+ cvc5::AlwaysAssert(condition);
+ cvc5::AlwaysAssert(condition) << "error message";
 ```
 
 - **Unreachable**  +
@@ -360,8 +360,8 @@ This macro is always checked, even when assertions are disabled.
 This macro aborts when executed.
 ```
  #include "util/assert.h"
- CVC4::Unreachable(); // flags (supposedly) unreachable code; fails even under --no-assertions
- CVC4::Unreachable() << "error message"; // custom error message
+ cvc5::Unreachable(); // flags (supposedly) unreachable code; fails even under --no-assertions
+ cvc5::Unreachable() << "error message"; // custom error message
 ```
 
 - **Unhandled**  +
@@ -371,8 +371,8 @@ Ideally, we don't want any occurrences of this macro. If used, then only in comb
 This macro aborts when executed.
 ```
  #include "util/assert.h"
- CVC4::Unhandled(); // flags an unhandled case; fails even under --disable-assertions
- CVC4::Unhandled() << "error message"; // custom error message
+ cvc5::Unhandled(); // flags an unhandled case; fails even under --disable-assertions
+ cvc5::Unhandled() << "error message"; // custom error message
 ```
 
 ## Dealing with expressions (Nodes and TNodes)
@@ -381,12 +381,12 @@ This macro aborts when executed.
 1. **Use `Node` to store nodes in containers or member variables.**
 2. **Make functions take `TNode` and return `Node`.**
 
-Expressions (or nodes) in CVC4 are generally represented by `Node` or `TNode` objects. They both reference `NodeValue` that is actually stored in a `NodeManager`, but differ in that `Node` maintains a reference count while `TNode` does not.
+Expressions (or nodes) in cvc5 are generally represented by `Node` or `TNode` objects. They both reference `NodeValue` that is actually stored in a `NodeManager`, but differ in that `Node` maintains a reference count while `TNode` does not.
 In standard C++ terms, we conceptually have `Node = std::shared_ptr<NodeValue>` and `TNode = std::weak_ptr<NodeValue>`.
 
 ### Why the separation between `Node`, `TNode`, and `NodeValue`?
 
-The `NodeValue` type is not to be used by anyone except `Node`, `TNode` and `NodeManager`. While nodes are conceptually immutable (and `Node` and `TNode` enforce this), `NodeValue` is mutable and thus not suited to be used directly, even internally within the CVC4 library. Furthermore, `Node` and `TNode` both implement a minimum of sanity checking (at least in assertions-enabled builds) to ensure that they are used correctly: never referencing a `NodeValue` with zero reference count, for example.
+The `NodeValue` type is not to be used by anyone except `Node`, `TNode` and `NodeManager`. While nodes are conceptually immutable (and `Node` and `TNode` enforce this), `NodeValue` is mutable and thus not suited to be used directly, even internally within the cvc5 library. Furthermore, `Node` and `TNode` both implement a minimum of sanity checking (at least in assertions-enabled builds) to ensure that they are used correctly: never referencing a `NodeValue` with zero reference count, for example.
 
 Under the hood, one template type (the `NodeTemplate<>`) implements both `Node` and `TNode` (`Node` and `TNode` are typedefs to instantiations of the `NodeTemplate<>` template with reference-counting turned on and off). Thus, `Node` and `TNode` provide the same interface and can be exchanged easily without compiler troubles (if it is safe to do so, of course).
 
@@ -484,11 +484,11 @@ While move semantics (`&&`, `std::move`) can be greatly beneficial, their benefi
 
 ## Testing
 
-In this section, we explain the three different types of tests we do in CVC4: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the https://github.com/CVC4/CVC4/blob/master/INSTALL.md#testing-cvc4[INSTALL] guide.
+In this section, we explain the three different types of tests we do in cvc5: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the https://github.com/cvc5/cvc5/blob/master/INSTALL.md#testing-cvc5[INSTALL] guide.
 
 ### Regression Tests
 
-Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the CVC4 binary. All the regression tests are located in `test/regression/`. See the https://github.com/CVC4/CVC4/blob/master/test/regress/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
+Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the cvc5 binary. All the regression tests are located in `test/regression/`. See the https://github.com/cvc5/cvc5/blob/master/test/regress/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
 ### Unit Tests
 
@@ -498,7 +498,7 @@ tests, CxxTest needs to be installed on the machine.
 
 All the unit tests are located in `test/unit/`. For instructions on how to run
 the unit tests, refer to the
-https://github.com/CVC4/CVC4/blob/master/INSTALL.md[INSTALL] guide.
+https://github.com/cvc5/cvc5/blob/master/INSTALL.md[INSTALL] guide.
 
 #### Types of Unit Tests
 
@@ -511,7 +511,7 @@ There are three kinds of unit tests:
   a class implementation. If the implementation details of a class change, one
   or more tests will likely change too.
   * By convention, white tests are named `*_white.h`. For example, for the
-    `Node` class, which is in the `CVC4::expr` namespace, the test is under the
+    `Node` class, which is in the `cvc5::expr` namespace, the test is under the
     `expr/` directory in `node_white.h`.
 - **black-box tests** test the system from a _black-box_ point of view: they
   have access only to the public functionality of classes (that is, usual C++
@@ -521,10 +521,10 @@ There are three kinds of unit tests:
   change; if the external interface of a class change, the test should be
   updated.
   * By convention, black tests are named `*_black.h`. For example, for the
-    `Node` class, which is in the `CVC4::expr` namespace, the test is under the
+    `Node` class, which is in the `cvc5::expr` namespace, the test is under the
     `expr/` directory in `node_black.h`.
   * a subcategory of black tests are API tests; these test the system from a
-    public point of view: they have access only the public API of the CVC4
+    public point of view: they have access only the public API of the cvc5
     libraries---the exported symbols of various libraries. Usual C++ access
     restrictions apply, as do the usual linking procedures against the library.
     Essentially, these public tests are black tests that test the public
@@ -536,26 +536,26 @@ There are three kinds of unit tests:
 #### Adding Unit Tests
 
 To add a new test, create a test header file under `test/unit` (in a the
-subdirectory of the corresponding CVC4 module) and add it to the
+subdirectory of the corresponding cvc5 module) and add it to the
 `CMakeLists.txt` file in the corresponding subdirectory. If your test is a
 white-box test (it calls private functionality of the tested class directly and
 was written knowing the implementation details), its name should include
 `White`, e.g., `NodeWhite`, and it should be in a file like
 `test/unit/expr/node_white.h`, and you should add it using
-`cvc4_add_unit_test_white` in `test/unit/expr/CMakeLists.txt`. If your test is
+`cvc5_add_unit_test_white` in `test/unit/expr/CMakeLists.txt`. If your test is
 a black-box test (it calls only the public functionality of the tested class
 and was written knowing the interface only), its name should include `Black`,
 e.g., `NodeBlack`, and it should be in a file like
 `test/unit/expr/node_black.h`, and you should add it using
-`cvc4_add_unit_test_black` in `test/unit/expr/CMakeLists.txt`. If your test is
+`cvc5_add_unit_test_black` in `test/unit/expr/CMakeLists.txt`. If your test is
 an API test (it calls only the public functionality of the tested class, which
 is exported in the public-facing interface of the library), its name should be
 in the `test/unit/api` folder, e.g., ExprPublic, and it should be in a file
 like `test/unit/api/solver_black.h`, and you should add it using
-`cvc4_add_unit_test_black` in `test/unit/api/CMakeLists.txt`.
+`cvc5_add_unit_test_black` in `test/unit/api/CMakeLists.txt`.
 
-If you add your test using `cvc4_add_unit_test_black` or
-`cvc4_add_unit_test_white` to the `CMakeLists.txt` file in the same directory
+If you add your test using `cvc5_add_unit_test_black` or
+`cvc5_add_unit_test_white` to the `CMakeLists.txt` file in the same directory
 as the unit test and you're using the GNU C++ compiler, it will be compiled and
 linked correctly: that is, if it's a white-box test, the compiler will ignore
 access restrictions; if it's a black-box test, it can still access hidden
@@ -602,13 +602,13 @@ file, and then then compiles the cpp file into a binary. The binaries for the
 unit tests live in the builds directory. If a unit test had the path
 
 ```
-cvc4/test/unit/foo/bar.h
+cvc5/test/unit/foo/bar.h
 ```
 
 then the binary will have the path `<build dir>/test/unit/foo/bar` and the
 CxxTest cpp file will have the path `<build dir>/src/test/unit/foo/bar.cpp`.
 
-If you have compiled CVC4 in debug mode, then the unit tests binaries can be
+If you have compiled cvc5 in debug mode, then the unit tests binaries can be
 run in gdb.
 
 Tests are executed in the order that they appear in the header file. Moving a
@@ -617,7 +617,7 @@ before the other tests. This is a useful trick for making debugging with gdb
 easier.
 
 To recompile all of the tests, you can run `make check`. If you just run make
-after changing the source of CVC4 or a unit test, the test will not be
+after changing the source of cvc5 or a unit test, the test will not be
 recompiled.
 
 #### Compile-time errors in unit tests
@@ -647,7 +647,7 @@ http://cxxtest.com/guide.html#_test_discovery_options[not work as expected].
 
 #### Test rebuilding
 
-https://github.com/CVC4/CVC4/issues/264[Bugzilla bug #44] states:
+https://github.com/cvc5/cvc5/issues/264[Bugzilla bug #44] states:
 
 > As our unit-test database is growing the time to compile all the tests is
 > getting increasingly unbearable, specially as every change in the source
@@ -665,87 +665,87 @@ using `ctest`.
 
 ### System Tests
 
-System, or API, testing is a form of regression testing on CVC4 libraries rather than the driver. Rather than `.cvc` and `.smt2` instances as input, a system test is a source file that is built and linked against the cvc4 libraries and uses its API, bypassing the usual CVC4 driver. These tests are located under `test/system/`. 
+System, or API, testing is a form of regression testing on cvc5 libraries rather than the driver. Rather than `.cvc` and `.smt2` instances as input, a system test is a source file that is built and linked against the cvc5 libraries and uses its API, bypassing the usual cvc5 driver. These tests are located under `test/system/`. 
 
 ### Coverage Testing
 
-Every non-exceptional line of code should be covered by our tests. To generate code coverage information using https://gcc.gnu.org/onlinedocs/gcc/Gcov.html[gcov], configure CVC4 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
+Every non-exceptional line of code should be covered by our tests. To generate code coverage information using https://gcc.gnu.org/onlinedocs/gcc/Gcov.html[gcov], configure cvc5 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
 
 ## Source Code Tree
 
-* https://github.com/CVC4/CVC4/tree/master/cmake[`cmake`]
-  CMake configurations and finder modules for building CVC4.
-* https://github.com/CVC4/CVC4/tree/master/contrib[`contrib`]
-  Maintainer scripts and other things that aren't directly part of CVC4.
-* https://github.com/CVC4/CVC4/tree/master/doc[`doc`]
+* https://github.com/cvc5/cvc5/tree/master/cmake[`cmake`]
+  CMake configurations and finder modules for building cvc5.
+* https://github.com/cvc5/cvc5/tree/master/contrib[`contrib`]
+  Maintainer scripts and other things that aren't directly part of cvc5.
+* https://github.com/cvc5/cvc5/tree/master/doc[`doc`]
   Files to generate API documentation and man pages.
-* https://github.com/CVC4/CVC4/tree/master/examples[`examples`]
-  Examples on how to use CVC4's API in different languages.
-* https://github.com/CVC4/CVC4/tree/master/licenses[`licenses`]
-  Additional licenses of CVC4's dependencies.
-* https://github.com/CVC4/CVC4/tree/master/[`proofs/signatures`]
-  CVC4's LFSC signatures.
-* https://github.com/CVC4/CVC4/tree/master/src[`src`]
-  - https://github.com/CVC4/CVC4/tree/master/src/api[`api`]
+* https://github.com/cvc5/cvc5/tree/master/examples[`examples`]
+  Examples on how to use cvc5's API in different languages.
+* https://github.com/cvc5/cvc5/tree/master/licenses[`licenses`]
+  Additional licenses of cvc5's dependencies.
+* https://github.com/cvc5/cvc5/tree/master/[`proofs/signatures`]
+  cvc5's LFSC signatures.
+* https://github.com/cvc5/cvc5/tree/master/src[`src`]
+  - https://github.com/cvc5/cvc5/tree/master/src/api[`api`]
     Public API.
-  - https://github.com/CVC4/CVC4/tree/master/src/base[`base`]
+  - https://github.com/cvc5/cvc5/tree/master/src/base[`base`]
     Assertion/check macros and other base utilities.
-  - https://github.com/CVC4/CVC4/tree/master/src/bindings[`bindings`]
+  - https://github.com/cvc5/cvc5/tree/master/src/bindings[`bindings`]
     Language bindings.
-  - https://github.com/CVC4/CVC4/tree/master/src/context[`context`]
+  - https://github.com/cvc5/cvc5/tree/master/src/context[`context`]
     Context-dependent data structures.
-  - https://github.com/CVC4/CVC4/tree/master/src/decision[`decision`]
+  - https://github.com/cvc5/cvc5/tree/master/src/decision[`decision`]
     Decision engine and decision strategies.
-  - https://github.com/CVC4/CVC4/tree/master/src/expr[`expr`]
+  - https://github.com/cvc5/cvc5/tree/master/src/expr[`expr`]
     Expression and node manager module.
-  - https://github.com/CVC4/CVC4/tree/master/src/include[`include`]
+  - https://github.com/cvc5/cvc5/tree/master/src/include[`include`]
     Systemwide includes.
-  - https://github.com/CVC4/CVC4/tree/master/src/lib[`lib`]
+  - https://github.com/cvc5/cvc5/tree/master/src/lib[`lib`]
     Replacement functions for some library functions not available on all platforms.
-  - https://github.com/CVC4/CVC4/tree/master/src/main[`main`]
-    Source for the main CVC4 binary.
-  - https://github.com/CVC4/CVC4/tree/master/src/options[`options`]
+  - https://github.com/cvc5/cvc5/tree/master/src/main[`main`]
+    Source for the main cvc5 binary.
+  - https://github.com/cvc5/cvc5/tree/master/src/options[`options`]
     Options module.
-  - https://github.com/CVC4/CVC4/tree/master/src/parser[`parser`]
-    Parsers for supported CVC4 input formats.
-  - https://github.com/CVC4/CVC4/tree/master/src/preprocessing[`preprocessing`]
+  - https://github.com/cvc5/cvc5/tree/master/src/parser[`parser`]
+    Parsers for supported cvc5 input formats.
+  - https://github.com/cvc5/cvc5/tree/master/src/preprocessing[`preprocessing`]
     Preprocessing passes.
-  - https://github.com/CVC4/CVC4/tree/master/src/printer[`printer`]
-    Printers for supported CVC4 output formats.
-  - https://github.com/CVC4/CVC4/tree/master/src/proof[`proof`]
+  - https://github.com/cvc5/cvc5/tree/master/src/printer[`printer`]
+    Printers for supported cvc5 output formats.
+  - https://github.com/cvc5/cvc5/tree/master/src/proof[`proof`]
     Proof manager and related data structures.
-  - https://github.com/CVC4/CVC4/tree/master/src/prop[`prop`]
+  - https://github.com/cvc5/cvc5/tree/master/src/prop[`prop`]
     Propositional engine and SAT solvers.
-  - https://github.com/CVC4/CVC4/tree/master/src/smt[`smt`]
+  - https://github.com/cvc5/cvc5/tree/master/src/smt[`smt`]
     SMT engine, model, and commands.
-  - https://github.com/CVC4/CVC4/tree/master/src/smt_util[`smt_util`]
+  - https://github.com/cvc5/cvc5/tree/master/src/smt_util[`smt_util`]
     SMT specific utility classes.
-  - https://github.com/CVC4/CVC4/tree/master/src/theory[`theory`]
+  - https://github.com/cvc5/cvc5/tree/master/src/theory[`theory`]
     Theory engine and all theory solvers.
-  - https://github.com/CVC4/CVC4/tree/master/src/util[`util`]
+  - https://github.com/cvc5/cvc5/tree/master/src/util[`util`]
     Utility classes.
-* https://github.com/CVC4/CVC4/tree/master/test[`test`]
-  - https://github.com/CVC4/CVC4/tree/master/test/unit[`unit`]
+* https://github.com/cvc5/cvc5/tree/master/test[`test`]
+  - https://github.com/cvc5/cvc5/tree/master/test/unit[`unit`]
     Unit tests.
-  - https://github.com/CVC4/CVC4/tree/master/test/unit[`system`]
+  - https://github.com/cvc5/cvc5/tree/master/test/unit[`system`]
     System tests
-  - https://github.com/CVC4/CVC4/tree/master/test/regress[`regress`]
+  - https://github.com/cvc5/cvc5/tree/master/test/regress[`regress`]
     Regression tests;
-  - https://github.com/CVC4/CVC4/tree/master/test/java[`java`]
+  - https://github.com/cvc5/cvc5/tree/master/test/java[`java`]
     Java API tests.
 
-## CVC4 Build System
+## cvc5 Build System
 
-CVC4's build system uses https://cmake.org[CMake] and provides the following
+cvc5's build system uses https://cmake.org[CMake] and provides the following
 pre-defined build profiles:
 
-- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigCompetition.cmake[competition]
+- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigCompetition.cmake[competition]
 	Maximally optimized, assertions and tracing disabled, muzzled.
-- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigDebug.cmake[debug]
+- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigDebug.cmake[debug]
 	Unoptimized, debug symbols, assertions, and tracing enabled.
-- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigProduction.cmake[production] (**default**)
+- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigProduction.cmake[production] (**default**)
 	Optimized, assertions and tracing disabled.
-- https://github.com/CVC4/CVC4/blob/master/cmake/ConfigTesting.cmake[testing]
+- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigTesting.cmake[testing]
 	Optimized debug build.
 
 The default build profile is **production**, which you will get if you just
@@ -765,74 +765,89 @@ to compile a debug build with profiling support enabled use:
 
 ### Working with Multiple Build Profiles
 
-You can configure multiple CVC4 builds to be built in separate build
+You can configure multiple cvc5 builds to be built in separate build
 directories. By default `./configure.sh` creates a directory `build`,
 with `./configure.sh --name=<build-directory>` you can create a build directory
 with name `<build-directory>`.
 
 ### Determining the Build Type from a Binary
 
-You can determine the build type of a CVC4 binary with the `--show-config`
+You can determine the build type of a cvc5 binary with the `--show-config`
 command-line option.
 For example, the following command shows the config of a production build.
 
 ```
-$ build/bin/cvc4 --show-config
-This is CVC4 version 1.8-prerelease [git master 923abd70]
-compiled with GCC version 9.1.0
-on Sep 30 2019 13:48:47
+This is cvc5 version 1.0-prerelease [git master dde3aac0]
+compiled with GCC version 10.2.0
+on May  5 2021 14:07:39
 
-Copyright (c) 2009-2019 by the authors and their institutional
+Copyright (c) 2009-2020 by the authors and their institutional
 affiliations listed at http://cvc4.cs.stanford.edu/authors
 
-CVC4 is open-source and is covered by the BSD license (modified).
+cvc5 is open-source and is covered by the BSD license (modified).
 
 THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
 USE AT YOUR OWN RISK.
 
-CVC4 incorporates code from ANTLR3 (http://www.antlr.org).
+cvc5 incorporates code from ANTLR3 (http://www.antlr.org).
 See licenses/antlr3-LICENSE for copyright and licensing information.
 
-This version of CVC4 is linked against the following third party
+This version of cvc5 is linked against the following non-(L)GPL'ed
+third party libraries.
+
+  CaDiCaL - Simplified Satisfiability Solver
+  See https://github.com/arminbiere/cadical for copyright information.
+
+  SymFPU - The Symbolic Floating Point Unit
+  See https://github.com/martin-cs/symfpu/tree/cvc5 for copyright information.
+
+This version of cvc5 is linked against the following third party
 libraries covered by the LGPLv3 license.
 See licenses/lgpl-3.0.txt for more information.
 
   GMP - Gnu Multi Precision Arithmetic Library
   See http://gmplib.org for copyright information.
 
+  LibPoly polynomial library
+  See https://github.com/SRI-CSL/libpoly for copyright and
+  licensing information.
+
+cvc5 is statically linked against these libraries. To recompile
+this version of cvc5 with different versions of these libraries
+follow the instructions on https://github.com/cvc5/cvc5/blob/master/INSTALL.md
+
 See the file COPYING (distributed with the source code, and with
-all binaries) for the full CVC4 copyright, licensing, and (lack of)
+all binaries) for the full cvc5 copyright, licensing, and (lack of)
 warranty information.
 
-version       : 1.8-prerelease
-scm           : git [master 923abd70]
+version       : 1.0-prerelease
+scm           : git [master dde3aac0]
 
-library       : 1.8.0
+library       : 1.0.0
 
 debug code    : no
 statistics    : yes
-replay        : no
 tracing       : no
 dumping       : yes
 muzzled       : no
 assertions    : no
-proof         : yes
 coverage      : no
 profiling     : no
 asan          : no
+ubsan         : no
+tsan          : no
 competition   : no
 
 abc           : no
 cln           : no
 glpk          : no
-cadical       : no
+cadical       : yes
 cryptominisat : no
-drat2er       : no
 gmp           : yes
-lfsc          : no
-readline      : no
-symfpu        : no
-
+kissat        : no
+poly          : yes
+editline      : no
+symfpu        : yes
 ```
 
 ### Shared vs. Statically Linked Binaries
@@ -840,44 +855,44 @@ symfpu        : no
 To see if the binary is statically linked, or not, use the `ldd` command:
 
 ```
-$ ldd bin/cvc4 
-        linux-vdso.so.1 (0x00007ffc878b9000)
-        libcvc4parser.so.6 => /home/cvc4/build/src/parser/libcvc4parser.so.6 (0x00007ff924e4c000)
-        libcvc4.so.6 => /home/cvc4/build/src/libcvc4.so.6 (0x00007ff923b1b000)
-        libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007ff923a5e000)
-        libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007ff923876000)
-        libm.so.6 => /usr/lib/libm.so.6 (0x00007ff923730000)
-        libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007ff923716000)
-        libc.so.6 => /usr/lib/libc.so.6 (0x00007ff923551000)
-        /lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007ff925119000)
+$ ldd bin/cvc5
+        linux-vdso.so.1 (0x00007ffd4c5ae000)
+        libcvc5parser.so.1 => /home/cvc5/git/cvc5/build/src/parser/libcvc5parser.so.1 (0x00007f377ad28000)
+        libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007f377ac6c000)
+        libcvc5.so.1 => /home/cvc5/git/cvc5/build/src/libcvc5.so.1 (0x00007f3779309000)
+        libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007f377912c000)
+        libm.so.6 => /usr/lib/libm.so.6 (0x00007f3778fe7000)
+        libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007f3778fcd000)
+        libc.so.6 => /usr/lib/libc.so.6 (0x00007f3778dfe000)
+        /lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007f377afc4000)
 ```
 
-The above output is from a dynamically linked CVC4 binary, which is dynamically
-linked against the CVC4 libraries `libcvc4parser.so.6` and `libcvc4.so.6`.
+The above output is from a dynamically linked cvc5 binary, which is dynamically
+linked against the cvc5 libraries `libcvc5parser.so.1` and `libcvc5.so.1`.
 This is the default behavior of the build system.
 
-If the CVC4 libraries are missing from the list, the binary was statically
-linked against the CVC4 libraries and dynamically linked against system
+If the cvc5 libraries are missing from the list, the binary was statically
+linked against the cvc5 libraries and dynamically linked against system
 libraries.
 This can be achieved by configuring with
 `./configure.sh --static --no-static-binary`.
 
 ```
-$ ldd bin/cvc4 
-        linux-vdso.so.1 (0x00007ffc61043000)
-        libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007fe252538000)
-        libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007fe252350000)
-        libm.so.6 => /usr/lib/libm.so.6 (0x00007fe25220a000)
-        libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007fe2521f0000)
-        libc.so.6 => /usr/lib/libc.so.6 (0x00007fe25202d000)
-        /lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007fe253ae2000)
+$ ldd bin/cvc5
+        linux-vdso.so.1 (0x00007ffd4c5ae000)
+        libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007f377ac6c000)
+        libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007f377912c000)
+        libm.so.6 => /usr/lib/libm.so.6 (0x00007f3778fe7000)
+        libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007f3778fcd000)
+        libc.so.6 => /usr/lib/libc.so.6 (0x00007f3778dfe000)
+        /lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007f377afc4000)
 ```
 
 If you want a fully static binary, which is also statically link against system
 libraries use: `./configure.sh --static`.
 
 ```
-$ ldd bin/cvc4 
+$ ldd bin/cvc5
         not a dynamic executable
 
 ```
@@ -894,23 +909,19 @@ otherwise in most of the cases you want to add it to `src/CMakeLists.txt`.
 
 ## Exporting Library Symbols
 
-If supported by the compiler, libcvc4 hides all symbols by default (with
+If supported by the compiler, libcvc5 hides all symbols by default (with
 `-fvisibility-hidden`). This permits more aggressive optimization of the
-library.  Those symbols intended to be the public interface to CVC4, however,
-must be explicitly exported.  Public symbols are marked with CVC4_PUBLIC, e.g.,
+library.  Those symbols intended to be the public interface to cvc5, however,
+must be explicitly exported.  Public symbols are marked with CVC5_EXPORT, e.g.,
 ```
- class CVC4_PUBLIC Sort
+ class CVC5_EXPORT Sort
 {
   ...
 };
 
 
-std::ostream& operator<<(std::ostream& out, const Sort& s) CVC4_PUBLIC;
+std::ostream& operator<<(std::ostream& out, const Sort& s) CVC5_EXPORT;
 ```
-
-Exception classes should all be marked CVC4_PUBLIC, because they might end up
-in user code (external to libcvc4) and their type_info information must be
-available to the catch block in user code.
 
 See http://gcc.gnu.org/wiki/Visibility for more information on visibility.
 
@@ -924,27 +935,27 @@ Run `contrib/update-copyright.pl`, which will update directories `src/`,
 2. **Update files which refer to the version**
 
   * Update copyright year in
-    https://github.com/CVC4/CVC4/blob/master/src/base/configuration.cpp[Configuration::copyright()]
-  * Update "CVC4 prerelease version 1.x" to "CVC4 release version 1.x" in
-    https://github.com/CVC4/CVC4/blob/master/INSTALL.md[INSTALL.md]
+    https://github.com/cvc5/cvc5/blob/master/src/base/configuration.cpp[Configuration::copyright()]
+  * Update "cvc5 prerelease version 1.x" to "cvc5 release version 1.x" in
+    https://github.com/cvc5/cvc5/blob/master/INSTALL.md[INSTALL.md]
 +
-Note that after release it must be updated again to "CVC4 prerelease version
+Note that after release it must be updated again to "cvc5 prerelease version
 1.(x+1)"
 
-  * Update https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS]
+  * Update https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS]
 
 3. **Update file library version**
 
-  * Increment by 1 the value of `CVC4_SOVERSION` in
-    https://github.com/CVC4/CVC4/blob/master/CMakeLists.txt[CMakeLists.txt]. For
+  * Increment by 1 the value of `CVC5_SOVERSION` in
+    https://github.com/cvc5/cvc5/blob/master/CMakeLists.txt[CMakeLists.txt]. For
     version 1.7 its value is 6.
     For more information on shared libary compatibility see:
 
     - http://sources.redhat.com/autobook/autobook/autobook_91.html
     - http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html
 
-  * Erase `CVC4_EXTRAVERSION` ("-prerelease" -> "") in that file.
-    After the release that should be reverted and the `CVC4_MINOR` number should be
+  * Erase `CVC5_EXTRAVERSION` ("-prerelease" -> "") in that file.
+    After the release that should be reverted and the `CVC5_MINOR` number should be
     bumped.
 4. **Update AUTHORS and THANKS files**
 5. **Check list of publications on the website for completeness**
@@ -966,9 +977,9 @@ regress 0.
     - Also note that the nightly script will only work if you are authorized to
       use docker (necessary for the windows build).
 
-  * Go to https://github.com/CVC4/CVC4/releases, create release tag.
+  * Go to https://github.com/cvc5/cvc5/releases, create release tag.
     - win64 and x86_64-linux binaries should be added as assets for the release
-    - Add "changes since" from https://github.com/CVC4/CVC4/blob/master/NEWS[NEWS] to the description of the release
+    - Add "changes since" from https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS] to the description of the release
 
   * Copy x86_64-linux binary to
     `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/x86_64-linux-opt/cvc4-<version>-x86_64-linux-opt`
@@ -979,15 +990,15 @@ regress 0.
 
 ## ANTLR3
 
-CVC4's parser is currently using ANTLR3, which some package managers do not
+cvc5's parser is currently using ANTLR3, which some package managers do not
 offer. To get ANTLR3, use the `contrib/get-antlr-3.4` script for native
-compilation and the `contrib/get-win-dependencies` when cross-compiling CVC4
+compilation and the `contrib/get-win-dependencies` when cross-compiling cvc5
 for Windows. CMake should automatically find the dependency after that.
 
 ## Working with Contexts
 
-Contexts are a particularly complicated part of the machinery of CVC4, and much
-of CVC4's work hinges on them.
+Contexts are a particularly complicated part of the machinery of cvc5, and much
+of cvc5's work hinges on them.
 
 The class "Context" is an abstraction for a rollback-able memory. One can
 create a `Context`:
@@ -1030,7 +1041,7 @@ eager (when `pop()` is called). `CDO<>` just uses the underlying type's copy
 constructor. Sometimes you want something more involved, in which case you
 write your own class that extends the class `ContextObj` and provides save and
 restore functionality. Make sure to read the invariants in
-https://github.com/CVC4/CVC4/blob/master/src/context/context.h[context.h]
+https://github.com/cvc5/cvc5/blob/master/src/context/context.h[context.h]
 carefully!
 
 ### Gotchas
@@ -1072,7 +1083,7 @@ the scope pops. Here's a list of gotchas:
 1. For data structures intended solely to be allocated in context memory,
 privately declare (but don't define) an `operator new(size_t)` and destructor
 (as currently in the
-https://github.com/CVC4/CVC4/blob/master/src/theory/example/ecdata.h[Link
+https://github.com/cvc5/cvc5/blob/master/src/theory/example/ecdata.h[Link
 class]).
 2. For data structures that may or may not be allocated in context memory, and
 are designed to be that way (especially if they contain `ContextObj`
@@ -1090,8 +1101,8 @@ with a similar `bool allocatedInCMM` argument as the special constructor in
 this class (and pass it on to all `ContextObj` instances).
 
 
-## Options in CVC4
-Options code in CVC4 is automatically generated by source .toml files where they are textually defined.
+## Options in cvc5
+Options code in cvc5 is automatically generated by source .toml files where they are textually defined.
 Options are divided to several .toml file, for example according to the relevant theory.
 More details can be found in:
-https://github.com/CVC4/CVC4/blob/master/src/options/README
+https://github.com/cvc5/cvc5/blob/master/src/options/README

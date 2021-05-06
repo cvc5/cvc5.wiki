@@ -30,7 +30,7 @@ Do not use the `using namespace` directive in header files.
 
 All header files should have #define guards to prevent multiple inclusion. The
 format of the symbol name should be
-`CVC4__<NAMESPACE>__...__<NAMESPACE>__<FILE>_H` (two underscores between
+`CVC5__<NAMESPACE>__...__<NAMESPACE>__<FILE>_H` (two underscores between
 namespaces).
 
 Notice that the <FILE> section may have single underscores in it.
@@ -39,8 +39,8 @@ Example:
 
 [source,c++]
 ```
-#ifndef CVC4__THEORY__BV__THEORY_BV_H
-#define CVC4__THEORY__BV__THEORY_BV_H
+#ifndef CVC5__THEORY__BV__THEORY_BV_H
+#define CVC5__THEORY__BV__THEORY_BV_H
 
 namespace cvc5 {
 namespace theory {
@@ -50,7 +50,7 @@ namespace bv {
 } // namespace theory
 } // namespace cvc5
 
-#endif /* CVC4__THEORY__BV__THEORY_BV_H */
+#endif /* CVC5__THEORY__BV__THEORY_BV_H */
 ```
 
 For test classes. Unit test classes (under `test/unit/`) are implemented as
@@ -86,14 +86,14 @@ Header files in cvc5 are to be declared as either private or public:
 
 [source,c++]
 ```
-#include "cvc4_private.h"
+#include "cvc5_private.h"
 ```
 
 or
 
 [source,c++]
 ```
-#include "cvc4_public.h"
+#include "cvc5_public.h"
 ```
 
 All header files declared as public are part of the public API of cvc5
@@ -101,7 +101,7 @@ and can not include private cvc5 header files.
 
 Use the following order for readability and to avoid hidden dependencies:
 
-. cvc4_public.h or cvc4_private.h (before the link:#the-define-guard[header guard]).
+. cvc5_public.h or cvc5_private.h (before the link:#the-define-guard[header guard]).
 . related header
 . C library headers
 . {cpp} library headers
@@ -637,10 +637,10 @@ project's (upper case) namespace name.
 
 - Macros that expand to multiple statements must be wrapped in
 `do { ... } while(0)`.
-For example, a macro `CVC4_FOO` that generates the statements `S1; S2;` should
+For example, a macro `CVC5_FOO` that generates the statements `S1; S2;` should
 be defined using
 ```
-#define CVC4_FOO do { S1; S2; } while(0)
+#define CVC5_FOO do { S1; S2; } while(0)
 ```
 Note that there is no semicolon after `while(0)`.
 
@@ -655,20 +655,20 @@ be used multiple times in a definition.
     int x = 5;
     // print out the value x + x ^ 2 (should be 30)
     int z;
-    CVC4_ADD(z, x, x * x);
+    CVC5_ADD(z, x, x * x);
     printf("%d\n", z); // does NOT print 30  :-(
   }
 ```
 Avoid this problem by prefixing the names in the macro with underscores:
 ```
-  #define CVC4_ADD(c, a, b) { int __x = a, __y = b; c = x + y; }
+  #define CVC5_ADD(c, a, b) { int __x = a, __y = b; c = x + y; }
 ```
 
 - Except when you're playing tricks with macro expansion, guard against
 unwitting order-of-operations surprises by *parenthesizing arguments* when
 expanded in macro bodies:
 ```
-  #define CVC4_ADD(c, a, b) { int __add_x = (a), __add_y = (b); (c) = x + y; }
+  #define CVC5_ADD(c, a, b) { int __add_x = (a), __add_y = (b); (c) = x + y; }
 ```
 This (in this case) approximates macro-call-by-value.
 
@@ -826,7 +826,7 @@ of libraries and language extensions.
 
 Nonstandard extensions to {cpp} may not be used unless there is a good reason.
 Instead of using the extensions directly, create a portability wrapper macro
-(with a `CVC4_` prefix) that is appropriately guarded for compilers that do not
+(with a `CVC5_` prefix) that is appropriately guarded for compilers that do not
 support the extension.
 
 Example:
@@ -835,12 +835,12 @@ Example:
 ```
 #ifdef __has_builtin
 #if __has_builtin(__builtin_expect)
-#define CVC4_PREDICT_FALSE(x) (__builtin_expect(x, false))
+#define CVC5_PREDICT_FALSE(x) (__builtin_expect(x, false))
 #else
-#define CVC4_PREDICT_FALSE(x) x
+#define CVC5_PREDICT_FALSE(x) x
 #endif
 #else
-#define CVC4_PREDICT_FALSE(x) x
+#define CVC5_PREDICT_FALSE(x) x
 #endif
 ```
 
@@ -929,7 +929,7 @@ class Foo
 ## [[naming-macros]]Macros
 
 Preprocessor macro names are `ALWAYS_UPPERCASE`, and generally
-prefixed with `CVC4_` to avoid name clashes.
+prefixed with `CVC5_` to avoid name clashes.
 
 ### Binary Macros
 A binary macro is a symbol that has two states. There are two kinds of binary macros:
@@ -937,7 +937,7 @@ A binary macro is a symbol that has two states. There are two kinds of binary ma
 - A macro that is either "defined" or "undefined." +
 These macros should have names that are nouns or noun phrases. The   should not be defined to have a value—their definition should be empty. For example:
 ```
-#define CVC4_DEBUG
+#define CVC5_DEBUG
 ```
 They can be tested using the `#ifdef` directive:
 ```
