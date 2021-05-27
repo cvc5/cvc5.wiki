@@ -1,6 +1,6 @@
 # General Guidelines
 
-We are very committed to making sure that the core use model of cvc5 (i.e. without experimental/research options enabled) is extremely robust. At the same time, we are a small team and have to set priorities, including prioritizing user bugs over fuzzer bugs.
+We are very committed to making sure that the core usage model of cvc5 (i.e. without experimental/research options enabled) is extremely robust. At the same time, we are a small team and have to set priorities, including prioritizing user bugs over fuzzer bugs.
 
 For fuzzing bugs, we have the following guidelines:
 
