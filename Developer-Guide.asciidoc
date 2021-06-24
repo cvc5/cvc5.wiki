@@ -270,6 +270,32 @@ You should thus check every change manually!
 
 ## Profiling Code
 
+### Code Coverage Reports
+
+Configure cvc5 with
+
+```
+./configure.sh debug --coverage
+cd build
+make
+```
+
+Before using cvc5 reset the code coverage counters to zero with
+
+```
+make coverage-reset
+```
+
+After using cvc5 you can generate a coverage report for all cvc5 executions
+since the last `coverage-reset` with
+
+```
+make coverage
+```
+
+You will find the coverage report in `build/coverage`.
+
+
 ### Code Coverage of Unit/System/Regression Tests
 
 Configure cvc5 with
@@ -277,7 +303,7 @@ Configure cvc5 with
 ```
 ./configure.sh debug --coverage
 cd build
-make coverage -j16 ARGS="-R <REGEX>"
+make coverage-test -j16 ARGS="-R <REGEX>"
 ```
 
 `<REGEX>` is a regular expression that matches one or more
@@ -285,6 +311,8 @@ unit/system/regression tests. You will find the coverage report in
 `build/coverage`.
 
 Nightly coverage reports are available http://cvc4.cs.stanford.edu/downloads/builds/coverage/[on our website].
+
+
 
 
 ### Profiling with `perf`
