@@ -217,7 +217,7 @@ https://github.com/cvc5/cvc5/wiki/Code-Style-Guidelines
 To set-up the `git clang-format` plugin, follow these steps:
 
 * Install Clang version >= 9.0.0
-* Download the https://llvm.org/svn/llvm-project/cfe/trunk/tools/clang-format/git-clang-format[`git-clang-format` script]
+* Download the https://github.com/llvm/llvm-project/blob/main/clang/tools/clang-format/git-clang-format[`git-clang-format` script]
 * Make it executable (`chmod +x git-clang-format`)
 * Put it somewhere in your path
 * Check that `git clang-format -h` works (notice there's no dash after `git`)
