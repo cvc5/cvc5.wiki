@@ -310,7 +310,7 @@ make coverage-test -j16 ARGS="-R <REGEX>"
 unit/system/regression tests. You will find the coverage report in
 `build/coverage`.
 
-Nightly coverage reports are available http://cvc4.cs.stanford.edu/downloads/builds/coverage/[on our website].
+Nightly coverage reports are available https://cvc5.stanford.edu/downloads/builds/coverage/[on our website].
 
 
 
