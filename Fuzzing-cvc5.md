@@ -158,7 +158,6 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--quant-alpha-equiv`
 - `--quant-dsplit=MODE`
 - `--re-elim=MODE`
-- `--re-inter-mode=MODE`
 - `--relevant-triggers`
 - `--sat-random-seed=N`
 - `--sets-ext`
