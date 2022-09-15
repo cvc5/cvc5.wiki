@@ -148,7 +148,7 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--produce-assertions`
 - `--produce-assignments`
 - `--produce-difficulty`
-- `--produce-interpols`
+- `--produce-interpolants`
 - `--produce-learned-literals`
 - `--produce-proofs`
 - `--produce-unsat-assumptions`
