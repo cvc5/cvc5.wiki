@@ -516,7 +516,7 @@ In this section, we explain the three different types of tests we do in cvc5: re
 
 ### Regression Tests
 
-Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the cvc5 binary. All the regression tests are located in `test/regression/`. See the https://github.com/cvc5/cvc5/blob/master/test/regress/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
+Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the cvc5 binary. All the regression tests are located in `test/regression/`. See the https://github.com/cvc5/cvc5/blob/master/test/regress/cli/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
 ### Unit Tests
 
