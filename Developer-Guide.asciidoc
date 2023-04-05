@@ -512,7 +512,7 @@ While move semantics (`&&`, `std::move`) can be greatly beneficial, their benefi
 
 ## Testing
 
-In this section, we explain the three different types of tests we do in cvc5: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the https://github.com/cvc5/cvc5/blob/master/INSTALL.md#testing-cvc5[INSTALL] guide.
+In this section, we explain the three different types of tests we do in cvc5: regression tests, unit tests and system tests. Information on how to run the different types of tests can be found in the https://github.com/cvc5/cvc5/blob/main/INSTALL.rst#testing-cvc5[INSTALL] guide.
 
 ### Regression Tests
 
