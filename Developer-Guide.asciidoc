@@ -36,7 +36,9 @@ all GitHub Actions builds succeeded.
       smaller (self-contained) pull requests.
     * If your pull request implements a new feature or major change, it should
       also *update the https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS] file*.
-2. Create a pull request via GitHub and select *at least one reviewer*. +
+2. Create a pull request via GitHub.
+3. If you are a member of the cvc5 organization select *at least one reviewer* and *label your pull request*. +
+   If you are an external contributor, a team member will assign reviewers and labels for you. +
    Label pull requests with respect to their
    *complexity* (`simple`, `moderate`, `complex`)
     and *priority* (`normal`, `minor`, `major`). +
@@ -50,17 +52,18 @@ all GitHub Actions builds succeeded.
      - `major`: Urgent changes/fixes that take precedence over pull requests
                 marked as `normal`.
      - `minor`: Not urgent, `normal` pull requests take precedence over `minor`.
-3. You need *approval* for your pull request from one (`simple`, `moderate`) or
+   
+4. You need *approval* for your pull request from one (`simple`, `moderate`) or
    two (`complex`) reviewers before you can merge your pull request.
-4. Commits pushed to the pull request *should only contain fixes and changes
+5. Commits pushed to the pull request *should only contain fixes and changes
    related to reviewer comments*.
     * We require that pull requests are up-to-date with `master` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `master` using `git pull origin master` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
-5. If reviewers make non-trivial code suggestions, you might want to consider
+6. If reviewers make non-trivial code suggestions, you might want to consider
    to acknowledge them for that by adding a
    `Co-authored-by: REVIEWER_NAME <REVIEWER EMAIL>` to the description of the PR.
    This line will then be included in the description of the commit when it is
    merged back to master.
-6. *Merging pull requests to master.* +
+7. *Merging pull requests to master.* +
    This step can be done on the GitHub page of your pull request.
     * Merging is only possible after GitHub Actions has succeeded.
     * Authors of a pull request are expected to perform the merge if they have
