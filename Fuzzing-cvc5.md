@@ -162,6 +162,7 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--sat-random-seed=N`
 - `--sets-ext`
 - `--simplification=MODE`
+- `--solve-bv-as-int=MODE`
 - `--solve-int-as-bv=N`
 - `--solve-real-as-int`
 - `--sort-inference`
