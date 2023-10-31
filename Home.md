@@ -10,7 +10,7 @@ For more information and the latest news about cvc5, visit the [cvc5 web site](h
 
 ## Architecture ##
 
-See the [CVC4 tool paper](http://dl.acm.org/citation.cfm?id=2032319).
+See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24) at TACAS 2022.
 
 * **Arithmetic**
   - cvc5 solves linear real arithmetic using an implementation of [Simplex for DPLL(T)](http://link.springer.com/chapter/10.1007%2F11817963_11?). For a more complete introduction see the [tech report](http://yices.csl.sri.com/sri-csl-06-01.pdf).
