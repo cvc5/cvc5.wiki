@@ -1019,13 +1019,6 @@ regress 0.
     `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/win/cvc4-<version>-win64-opt.exe`
 
 
-## ANTLR3
-
-cvc5's parser is currently using ANTLR3, which some package managers do not
-offer. To get ANTLR3, use the `contrib/get-antlr-3.4` script for native
-compilation and the `contrib/get-win-dependencies` when cross-compiling cvc5
-for Windows. CMake should automatically find the dependency after that.
-
 ## Working with Contexts
 
 Contexts are a particularly complicated part of the machinery of cvc5, and much
