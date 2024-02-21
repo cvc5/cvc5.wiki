@@ -10,11 +10,11 @@ toc::[]
 
 Contributors to cvc5 are expected to
 https://help.github.com/articles/fork-a-repo/[create their own fork]
-of the cvc5 repository.  All changes that should be merged into master should be
+of the cvc5 repository.  All changes that should be merged into `main` should be
 submitted and reviewed via
 https://help.github.com/articles/creating-a-pull-request/[pull requests].
 The only exception to that rule are very minor changes (e.g., typos in comments)
-by developers with write access which may be pushed directly onto master after
+by developers with write access which may be pushed directly onto `main` after
 all GitHub Actions builds succeeded.
 
 ## Pull Requests
@@ -23,7 +23,7 @@ all GitHub Actions builds succeeded.
 
 1. All changes to be merged should reside on a branch of *your fork* of cvc5.
     * GitHub Actions workers on the main cvc5 repository are *shared by everyone* and
-      should *primarily* be used for testing *pull requests and `master`*.
+      should *primarily* be used for testing *pull requests and `main`*.
       You get separate GitHub Actions workers for testing branches on your fork,
       so it is highly encouraged that you use this to not congenst the
       queue of the main repository.
@@ -35,7 +35,7 @@ all GitHub Actions builds succeeded.
       New features that are too big for one pull request should be split into
       smaller (self-contained) pull requests.
     * If your pull request implements a new feature or major change, it should
-      also *update the https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS] file*.
+      also *update the https://github.com/cvc5/cvc5/blob/main/NEWS.md[NEWS] file*.
 2. Create a pull request via GitHub.
 3. If you are a member of the cvc5 organization select *at least one reviewer* and *label your pull request*. +
    If you are an external contributor, a team member will assign reviewers and labels for you. +
@@ -48,7 +48,7 @@ all GitHub Actions builds succeeded.
      - `simple` and `moderate`: Require *one* approving code review.
      - `complex`: Require *two* approving code reviews.
    * The level of *priority* indicates how urgently the changes of a pull request
-     need to get into master:
+     need to get into `main`:
      - `major`: Urgent changes/fixes that take precedence over pull requests
                 marked as `normal`.
      - `minor`: Not urgent, `normal` pull requests take precedence over `minor`.
@@ -57,13 +57,13 @@ all GitHub Actions builds succeeded.
    two (`complex`) reviewers before you can merge your pull request.
 5. Commits pushed to the pull request *should only contain fixes and changes
    related to reviewer comments*.
-    * We require that pull requests are up-to-date with `master` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `master` using `git pull origin master` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
+    * We require that pull requests are up-to-date with `main` before they can be merged. You can either update your branch on the GitHub page of your pull request or you can (while you are on the branch of your pull request) merge the current `main` using `git pull origin main` (this creates a merge commit that can be squashed when merging the pull request) and then `git push` to update the pull request.
 6. If reviewers make non-trivial code suggestions, you might want to consider
    to acknowledge them for that by adding a
    `Co-authored-by: REVIEWER_NAME <REVIEWER EMAIL>` to the description of the PR.
    This line will then be included in the description of the commit when it is
-   merged back to master.
-7. *Merging pull requests to master.* +
+   merged back to `main`.
+7. *Merging pull requests to `main`.* +
    This step can be done on the GitHub page of your pull request.
     * Merging is only possible after GitHub Actions has succeeded.
     * Authors of a pull request are expected to perform the merge if they have
@@ -91,7 +91,7 @@ all GitHub Actions builds succeeded.
 
 * GitHub automatically adds a `Co-authored by: ...` line to the commit message as
   soon as anyone other than the original author committed to the PR. This also
-  includes branch updates from master. Only include the `Co-authored by: ...`
+  includes branch updates from `main`. Only include the `Co-authored by: ...`
   lines if the co-author contributed to the PR via suggestions or commits, but
   not via updating the branch.
 
@@ -519,7 +519,7 @@ In this section, we explain the three different types of tests we do in cvc5: re
 
 ### Regression Tests
 
-Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the cvc5 binary. All the regression tests are located in `test/regression/`. See the https://github.com/cvc5/cvc5/blob/master/test/regress/cli/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
+Regression tests consist of input files and expected outcomes, so they perform end-to-end testing of the cvc5 binary. All the regression tests are located in `test/regression/`. See the https://github.com/cvc5/cvc5/blob/main/test/regress/cli/README.md[README] in the corresponding directory for details on the format, the organization, and how to add new regressions.
 
 ### Unit Tests
 
@@ -529,7 +529,7 @@ tests, CxxTest needs to be installed on the machine.
 
 All the unit tests are located in `test/unit/`. For instructions on how to run
 the unit tests, refer to the
-https://github.com/cvc5/cvc5/blob/master/INSTALL.md[INSTALL] guide.
+https://github.com/cvc5/cvc5/blob/main/INSTALL.rst[INSTALL] guide.
 
 #### Types of Unit Tests
 
@@ -704,65 +704,65 @@ Every non-exceptional line of code should be covered by our tests. To generate c
 
 ## Source Code Tree
 
-* https://github.com/cvc5/cvc5/tree/master/cmake[`cmake`]
+* https://github.com/cvc5/cvc5/tree/main/cmake[`cmake`]
   CMake configurations and finder modules for building cvc5.
-* https://github.com/cvc5/cvc5/tree/master/contrib[`contrib`]
+* https://github.com/cvc5/cvc5/tree/main/contrib[`contrib`]
   Maintainer scripts and other things that aren't directly part of cvc5.
-* https://github.com/cvc5/cvc5/tree/master/docs[`docs`]
+* https://github.com/cvc5/cvc5/tree/main/docs[`docs`]
   Files to generate API documentation.
-* https://github.com/cvc5/cvc5/tree/master/examples[`examples`]
+* https://github.com/cvc5/cvc5/tree/main/examples[`examples`]
   Examples on how to use cvc5's API in different languages.
-* https://github.com/cvc5/cvc5/tree/master/licenses[`licenses`]
+* https://github.com/cvc5/cvc5/tree/main/licenses[`licenses`]
   Additional licenses of cvc5's dependencies.
-* https://github.com/cvc5/cvc5/tree/master/[`proofs/signatures`]
+* https://github.com/cvc5/cvc5/tree/main/[`proofs/signatures`]
   cvc5's LFSC signatures.
-* https://github.com/cvc5/cvc5/tree/master/src[`src`]
-  - https://github.com/cvc5/cvc5/tree/master/src/api[`api`]
+* https://github.com/cvc5/cvc5/tree/main/src[`src`]
+  - https://github.com/cvc5/cvc5/tree/main/src/api[`api`]
     Public API.
-  - https://github.com/cvc5/cvc5/tree/master/src/base[`base`]
+  - https://github.com/cvc5/cvc5/tree/main/src/base[`base`]
     Assertion/check macros and other base utilities.
-  - https://github.com/cvc5/cvc5/tree/master/src/bindings[`bindings`]
+  - https://github.com/cvc5/cvc5/tree/main/src/bindings[`bindings`]
     Language bindings.
-  - https://github.com/cvc5/cvc5/tree/master/src/context[`context`]
+  - https://github.com/cvc5/cvc5/tree/main/src/context[`context`]
     Context-dependent data structures.
-  - https://github.com/cvc5/cvc5/tree/master/src/decision[`decision`]
+  - https://github.com/cvc5/cvc5/tree/main/src/decision[`decision`]
     Decision engine and decision strategies.
-  - https://github.com/cvc5/cvc5/tree/master/src/expr[`expr`]
+  - https://github.com/cvc5/cvc5/tree/main/src/expr[`expr`]
     Expression and node manager module.
-  - https://github.com/cvc5/cvc5/tree/master/src/include[`include`]
+  - https://github.com/cvc5/cvc5/tree/main/src/include[`include`]
     Systemwide includes.
-  - https://github.com/cvc5/cvc5/tree/master/src/lib[`lib`]
+  - https://github.com/cvc5/cvc5/tree/main/src/lib[`lib`]
     Replacement functions for some library functions not available on all platforms.
-  - https://github.com/cvc5/cvc5/tree/master/src/main[`main`]
+  - https://github.com/cvc5/cvc5/tree/main/src/main[`main`]
     Source for the main cvc5 binary.
-  - https://github.com/cvc5/cvc5/tree/master/src/options[`options`]
+  - https://github.com/cvc5/cvc5/tree/main/src/options[`options`]
     Options module.
-  - https://github.com/cvc5/cvc5/tree/master/src/parser[`parser`]
+  - https://github.com/cvc5/cvc5/tree/main/src/parser[`parser`]
     Parsers for supported cvc5 input formats.
-  - https://github.com/cvc5/cvc5/tree/master/src/preprocessing[`preprocessing`]
+  - https://github.com/cvc5/cvc5/tree/main/src/preprocessing[`preprocessing`]
     Preprocessing passes.
-  - https://github.com/cvc5/cvc5/tree/master/src/printer[`printer`]
+  - https://github.com/cvc5/cvc5/tree/main/src/printer[`printer`]
     Printers for supported cvc5 output formats.
-  - https://github.com/cvc5/cvc5/tree/master/src/proof[`proof`]
+  - https://github.com/cvc5/cvc5/tree/main/src/proof[`proof`]
     Proof manager and related data structures.
-  - https://github.com/cvc5/cvc5/tree/master/src/prop[`prop`]
+  - https://github.com/cvc5/cvc5/tree/main/src/prop[`prop`]
     Propositional engine and SAT solvers.
-  - https://github.com/cvc5/cvc5/tree/master/src/smt[`smt`]
+  - https://github.com/cvc5/cvc5/tree/main/src/smt[`smt`]
     SMT engine, model, and commands.
-  - https://github.com/cvc5/cvc5/tree/master/src/smt_util[`smt_util`]
+  - https://github.com/cvc5/cvc5/tree/main/src/smt_util[`smt_util`]
     SMT specific utility classes.
-  - https://github.com/cvc5/cvc5/tree/master/src/theory[`theory`]
+  - https://github.com/cvc5/cvc5/tree/main/src/theory[`theory`]
     Theory engine and all theory solvers.
-  - https://github.com/cvc5/cvc5/tree/master/src/util[`util`]
+  - https://github.com/cvc5/cvc5/tree/main/src/util[`util`]
     Utility classes.
-* https://github.com/cvc5/cvc5/tree/master/test[`test`]
-  - https://github.com/cvc5/cvc5/tree/master/test/unit[`unit`]
+* https://github.com/cvc5/cvc5/tree/main/test[`test`]
+  - https://github.com/cvc5/cvc5/tree/main/test/unit[`unit`]
     Unit tests.
-  - https://github.com/cvc5/cvc5/tree/master/test/unit[`system`]
+  - https://github.com/cvc5/cvc5/tree/main/test/unit[`system`]
     System tests
-  - https://github.com/cvc5/cvc5/tree/master/test/regress[`regress`]
+  - https://github.com/cvc5/cvc5/tree/main/test/regress[`regress`]
     Regression tests;
-  - https://github.com/cvc5/cvc5/tree/master/test/java[`java`]
+  - https://github.com/cvc5/cvc5/tree/main/test/java[`java`]
     Java API tests.
 
 ## cvc5 Build System
@@ -770,13 +770,13 @@ Every non-exceptional line of code should be covered by our tests. To generate c
 cvc5's build system uses https://cmake.org[CMake] and provides the following
 pre-defined build profiles:
 
-- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigCompetition.cmake[competition]
+- https://github.com/cvc5/cvc5/blob/main/cmake/ConfigCompetition.cmake[competition]
 	Maximally optimized, assertions and tracing disabled, muzzled.
-- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigDebug.cmake[debug]
+- https://github.com/cvc5/cvc5/blob/main/cmake/ConfigDebug.cmake[debug]
 	Unoptimized, debug symbols, assertions, and tracing enabled.
-- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigProduction.cmake[production] (**default**)
+- https://github.com/cvc5/cvc5/blob/main/cmake/ConfigProduction.cmake[production] (**default**)
 	Optimized, assertions and tracing disabled.
-- https://github.com/cvc5/cvc5/blob/master/cmake/ConfigTesting.cmake[testing]
+- https://github.com/cvc5/cvc5/blob/main/cmake/ConfigTesting.cmake[testing]
 	Optimized debug build.
 
 The default build profile is **production**, which you will get if you just
@@ -830,7 +830,7 @@ third party libraries.
   See https://github.com/arminbiere/cadical for copyright information.
 
   SymFPU - The Symbolic Floating Point Unit
-  See https://github.com/martin-cs/symfpu/tree/cvc5 for copyright information.
+  See https://github.com/martin-cs/symfpu/tree/CVC4 for copyright information.
 
 This version of cvc5 is linked against the following third party
 libraries covered by the LGPLv3 license.
@@ -845,7 +845,7 @@ See licenses/lgpl-3.0.txt for more information.
 
 cvc5 is statically linked against these libraries. To recompile
 this version of cvc5 with different versions of these libraries
-follow the instructions on https://github.com/cvc5/cvc5/blob/master/INSTALL.md
+follow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.rst
 
 See the file COPYING (distributed with the source code, and with
 all binaries) for the full cvc5 copyright, licensing, and (lack of)
@@ -966,19 +966,19 @@ Run `contrib/update-copyright.pl`, which will update directories `src/`,
 2. **Update files which refer to the version**
 
   * Update copyright year in
-    https://github.com/cvc5/cvc5/blob/master/src/base/configuration.cpp[Configuration::copyright()]
+    https://github.com/cvc5/cvc5/blob/main/src/base/configuration.cpp[Configuration::copyright()]
   * Update "cvc5 prerelease version 1.x" to "cvc5 release version 1.x" in
-    https://github.com/cvc5/cvc5/blob/master/INSTALL.md[INSTALL.md]
+    https://github.com/cvc5/cvc5/blob/main/INSTALL.rst[INSTALL.md]
 +
 Note that after release it must be updated again to "cvc5 prerelease version
 1.(x+1)"
 
-  * Update https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS]
+  * Update https://github.com/cvc5/cvc5/blob/main/NEWS.md[NEWS]
 
 3. **Update file library version**
 
   * Increment by 1 the value of `CVC5_SOVERSION` in
-    https://github.com/cvc5/cvc5/blob/master/CMakeLists.txt[CMakeLists.txt]. For
+    https://github.com/cvc5/cvc5/blob/main/CMakeLists.txt[CMakeLists.txt]. For
     version 1.7 its value is 6.
     For more information on shared libary compatibility see:
 
@@ -1010,7 +1010,7 @@ regress 0.
 
   * Go to https://github.com/cvc5/cvc5/releases, create release tag.
     - win64 and x86_64-linux binaries should be added as assets for the release
-    - Add "changes since" from https://github.com/cvc5/cvc5/blob/master/NEWS[NEWS] to the description of the release
+    - Add "changes since" from https://github.com/cvc5/cvc5/blob/main/NEWS.md[NEWS] to the description of the release
 
   * Copy x86_64-linux binary to
     `/afs/cs.stanford.edu/u/barrett/www-cvc4/downloads/builds/x86_64-linux-opt/cvc4-<version>-x86_64-linux-opt`
@@ -1065,7 +1065,7 @@ eager (when `pop()` is called). `CDO<>` just uses the underlying type's copy
 constructor. Sometimes you want something more involved, in which case you
 write your own class that extends the class `ContextObj` and provides save and
 restore functionality. Make sure to read the invariants in
-https://github.com/cvc5/cvc5/blob/master/src/context/context.h[context.h]
+https://github.com/cvc5/cvc5/blob/main/src/context/context.h[context.h]
 carefully!
 
 ### Gotchas
@@ -1107,7 +1107,7 @@ the scope pops. Here's a list of gotchas:
 1. For data structures intended solely to be allocated in context memory,
 privately declare (but don't define) an `operator new(size_t)` and destructor
 (as currently in the
-https://github.com/cvc5/cvc5/blob/master/src/theory/example/ecdata.h[Link
+https://github.com/cvc5/cvc5/blob/main/src/theory/example/ecdata.h[Link
 class]).
 2. For data structures that may or may not be allocated in context memory, and
 are designed to be that way (especially if they contain `ContextObj`
@@ -1129,11 +1129,11 @@ this class (and pass it on to all `ContextObj` instances).
 Options code in cvc5 is automatically generated by source .toml files where they are textually defined.
 Options are divided to several .toml file, for example according to the relevant theory.
 More details can be found in:
-https://github.com/cvc5/cvc5/blob/master/src/options/README
+https://github.com/cvc5/cvc5/blob/main/src/options/README
 
 
 ## Documentation
-The documentation at https://cvc5.github.io/docs/ is generated from the https://github.com/cvc5/cvc5/blob/master/docs[`docs`] folder and covers the usage of cvc5 via one of its APIs or the command line. As this documentation is accumulated from APIs in different languages with different toolchains, you should always be aware of which toolchain is processing the particular piece of documentation you are writing.
+The documentation at https://cvc5.github.io/docs/ is generated from the https://github.com/cvc5/cvc5/blob/main/docs[`docs`] folder and covers the usage of cvc5 via one of its APIs or the command line. As this documentation is accumulated from APIs in different languages with different toolchains, you should always be aware of which toolchain is processing the particular piece of documentation you are writing.
 
 ### Core documentation (`Sphinx`)
 All documentation that lives in the `docs` folder is written in `*.rst` files in the `reStructuredText` format and directly processed by `Sphinx`. See https://www.sphinx-doc.org/en/master/ for general information.
