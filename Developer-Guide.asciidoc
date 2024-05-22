@@ -283,7 +283,7 @@ cd build
 make
 ```
 
-Before using cvc5 reset the code coverage counters to zero with
+Before using cvc5, first reset the code coverage counters to zero with
 
 ```
 make coverage-reset
@@ -301,17 +301,31 @@ You will find the coverage report in `build/coverage`.
 
 ### Code Coverage of Unit/System/Regression Tests
 
-Configure cvc5 with
+For testing C++ tests only, configure cvc5 with
 
 ```
 ./configure.sh debug --coverage
-cd build
-make coverage-test -j16 ARGS="-R <REGEX>"
 ```
-
-`<REGEX>` is a regular expression that matches one or more
-unit/system/regression tests. You will find the coverage report in
-`build/coverage`.
+For testing test for all bindings (which is what should generally be done by default),
+including finite field tests (which require the cocoa library):
+```
+./configure.sh debug --coverage --auto-download --cocoa --all-bindings
+```
+Then build cvc5 and all tests with
+```
+cd build
+make build-tests
+```
+Then reset coverage and run the commands to test. To run all, e.g., all unit tests:
+```
+make coverage-reset
+ctest -R unit/api/<lang> --output-on-failure  # for <lang> = {cpp, java, python}
+make coverage-json
+```
+To generate the list of uncovered API functions, we use the following script:
+```
+../contrib/uncovered-api-functions.py
+```
 
 Nightly coverage reports are available https://cvc5.stanford.edu/downloads/builds/coverage/[on our website].
 
@@ -700,7 +714,7 @@ System, or API, testing is a form of regression testing on cvc5 libraries rather
 
 ### Coverage Testing
 
-Every non-exceptional line of code should be covered by our tests. To generate code coverage information using https://gcc.gnu.org/onlinedocs/gcc/Gcov.html[gcov], configure cvc5 with `--coverage`, compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`.
+Every non-exceptional line of code should be covered by our tests. To generate code coverage information using https://gcc.gnu.org/onlinedocs/gcc/Gcov.html[gcov], configure cvc5 with `--coverage`. For more detailed instructions about coverage testing, seehttps://github.com/cvc5/cvc5/wiki/Developer-Guide#code-coverage-reports[how to generate code coverage reports]. , compile the project, then run `make coverage`. This generates an HTML report of the coverage information in `<build_dir>/coverage`. For more details on how to generate coverage reports and test for uncovered functions, see https://github.com/cvc5/cvc5/wiki/Developer-Guide#profiling-code[profiling code].
 
 ## Source Code Tree
 
