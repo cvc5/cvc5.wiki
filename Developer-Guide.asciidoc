@@ -319,7 +319,7 @@ make build-tests
 Then reset coverage and run the commands to test. To run all, e.g., all unit tests:
 ```
 make coverage-reset
-ctest -R unit/api/<lang> --output-on-failure  # for <lang> = {cpp, java, python}
+ctest -R unit/api/<lang>/ --output-on-failure  # for <lang> = {cpp, c, java, python}
 make coverage-json
 ```
 To generate the list of uncovered API functions, we use the following script:
