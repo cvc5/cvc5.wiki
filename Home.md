@@ -43,8 +43,8 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
 * **Sets**
   - Adaptation of tableau-based decision procedure described [here](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.10.5176).
 * **Strings**
-  - Original approach described in our [CAV 2014 paper: A DPLL(T) Theory Solver for a Theory of Strings and Regular Expressions](http://www.cs.stanford.edu/~barrett/pubs/LRT+14.pdf).
-  - Decision procedure for regular memberships with length [http://homepage.cs.uiowa.edu/~ajreynol/frocos15.pdf].
+  - Original approach described in our [CAV 2014 paper: A DPLL(T) Theory Solver for a Theory of Strings and Regular Expressions](http://homepage.divms.uiowa.edu/~ajreynol/cav14.pdf).
+  - [Decision procedure for regular memberships with length](http://homepage.cs.uiowa.edu/~ajreynol/frocos15.pdf).
 * **Uninterpreted functions**
   - UF (without cardinality) is handled in a manner inspired by [Simplify's tech report](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.70.1745).
   - UF + cardinality is described [this presentation](http://www.divms.uiowa.edu/~ajreynol/pres-fmf12.pdf) and is used for finite model finding.
