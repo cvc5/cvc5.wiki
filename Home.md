@@ -19,7 +19,7 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
   - A technical report is planned to explain a number of small details and extensions including analysis to improve simplex's conflicts, handling disequalities, supporting model generation in cvc5's combination framework, heuristically propagating equalities over sharing terms, tableau row based propagation, and terminating simplex with unknown.
   - Non-linear arithmetic is solved by [incremental linearization](https://dl.acm.org/doi/10.1145/3230639) or [cylindrical algebraic coverings](https://www.sciencedirect.com/science/article/pii/S2352220820301188). Additional subsolvers for transcendental functions and other extended operators (IAND and pow2) are integrated as well.
 * **Arrays**
-  - Arrays are implemented in a manner inspired by the [Generalized, efficient array decision procedures](http://research.microsoft.com/en-us/um/people/leonardo/files/fmcad09.pdf) paper with a few major modifications.
+  - Arrays are implemented in a manner inspired by the [Generalized, efficient array decision procedures](https://leodemoura.github.io/files/fmcad09.pdf) paper with a few major modifications.
 * **Bitvectors**
   - Bitvectors is implemented primarily via a lazy schema for bitblasting. See [Anders Franzen's thesis chapter 3](http://eprints-phd.biblio.unitn.it/345/).
 * **Combination**
