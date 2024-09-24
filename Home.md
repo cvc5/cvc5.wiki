@@ -41,7 +41,7 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
 * **Separation Logic**
   - A decision procedure for a fragment quantifier-free separation logic containing negation, separation star and magic wand is implemented and can be composed with other decision procedures supported by cvc5.  For details see [A Decision Procedure for Separation Logic in SMT](http://homepage.divms.uiowa.edu/~ajreynol/atva16.pdf).
 * **Sets**
-  - Adaptation of tableau-based decision procedure described [here](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.10.5176).
+  - Adaptation of tableau-based decision procedure described [here](https://link.springer.com/chapter/10.1007/978-3-319-40229-1_7).
 * **Strings**
   - Original approach described in our [CAV 2014 paper: A DPLL(T) Theory Solver for a Theory of Strings and Regular Expressions](http://homepage.divms.uiowa.edu/~ajreynol/cav14.pdf).
   - [Decision procedure for regular memberships with length](http://homepage.cs.uiowa.edu/~ajreynol/frocos15.pdf).
