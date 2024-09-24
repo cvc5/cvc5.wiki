@@ -46,5 +46,5 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
   - Original approach described in our [CAV 2014 paper: A DPLL(T) Theory Solver for a Theory of Strings and Regular Expressions](http://homepage.divms.uiowa.edu/~ajreynol/cav14.pdf).
   - [Decision procedure for regular memberships with length](http://homepage.cs.uiowa.edu/~ajreynol/frocos15.pdf).
 * **Uninterpreted functions**
-  - UF (without cardinality) is handled in a manner inspired by [Simplify's tech report](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.70.1745).
+  - UF (without cardinality) is handled in a manner inspired by [Simplify's tech report](https://dl.acm.org/doi/10.1145/1066100.1066102).
   - UF + cardinality is described [this presentation](http://homepage.divms.uiowa.edu/~ajreynol/pres-fmf12.pdf) and is used for finite model finding.
