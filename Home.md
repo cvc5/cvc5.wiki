@@ -23,7 +23,7 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
 * **Bitvectors**
   - Bitvectors is implemented primarily via a lazy schema for bitblasting. See [Anders Franzen's thesis chapter 3](http://eprints-phd.biblio.unitn.it/345/).
 * **Combination**
-  - Theory combination is based on the care graph framework described in both [Being careful about theory combination](http://cs.nyu.edu/~dejan/papers/jovanovic-fmsd2012.pdf) and [Sharing is Caring: Combination of Theories](http://cs.nyu.edu/~dejan/papers/jovanovic-frocos2011.pdf).
+  - Theory combination is based on the care graph framework described in both [Being careful about theory combination](https://dddejan.github.io/papers/jovanovic-fmsd2012.pdf) and [Sharing is Caring: Combination of Theories](https://dddejan.github.io/papers/jovanovic-frocos2011.pdf).
 * [**Datatypes**](https://cvc4.github.io/datatypes)
   - cvc5 implements [An Abstract Decision Procedure for a Theory of Inductive Data Types](http://homepage.cs.uiowa.edu/~tinelli/papers/BarST-JSAT-07.pdf).
   - This procedure has been extended to incorporate [coinductive datatypes](http://homepage.cs.uiowa.edu/~ajreynol/cade15.pdf).
