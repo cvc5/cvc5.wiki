@@ -13,7 +13,7 @@ For more information and the latest news about cvc5, visit the [cvc5 web site](h
 See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24) at TACAS 2022.
 
 * **Arithmetic**
-  - cvc5 solves linear real arithmetic using an implementation of [Simplex for DPLL(T)](http://link.springer.com/chapter/10.1007%2F11817963_11?). For a more complete introduction see the [tech report](http://yices.csl.sri.com/sri-csl-06-01.pdf).
+  - cvc5 solves linear real arithmetic using an implementation of [Simplex for DPLL(T)](http://link.springer.com/chapter/10.1007%2F11817963_11?). For a more complete introduction see the [tech report](https://yices.csl.sri.com/papers/sri-csl-06-01.pdf).
   - The linear arithmetic module includes heuristics from [Section 2.5 of Alberto Griggio's thesis](http://eprints-phd.biblio.unitn.it/166/2/thesis.pdf) and a few currently unpublished ones.
   - Integers are currently handled by first solving the real relaxation of the constraints, and then using a combination of [Cuts from Proofs](http://www.cs.wm.edu/~idillig/cav2009.pdf) and branching to ensure integer solutions.  This approach and the equational solver  used are described in [A Practical Approach to Satisfiability Modulo Linear Integer Arithmetic](https://es.fbk.eu/people/griggio/papers/jsat12.pdf).
   - A technical report is planned to explain a number of small details and extensions including analysis to improve simplex's conflicts, handling disequalities, supporting model generation in cvc5's combination framework, heuristically propagating equalities over sharing terms, tableau row based propagation, and terminating simplex with unknown.
