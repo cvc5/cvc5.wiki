@@ -29,12 +29,12 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
   - This procedure has been extended to incorporate [coinductive datatypes](http://homepage.cs.uiowa.edu/~ajreynol/cade15.pdf).
   - The datatypes decision procedure is optimized via the use of [shared selectors](http://cs.uiowa.edu/~ajreynol/ijcar18.pdf).
 * **Quantifiers**
-  - E-matching and conflict-based quantifier instantiation [http://homepage.cs.uiowa.edu/~ajreynol/fmcad14.pdf].
-  - Finite model finding [http://homepage.cs.uiowa.edu/~ajreynol/thesis.pdf].
-  - Techniques for finding counterexamples for conjectures in the presence of recursive functions [http://homepage.cs.uiowa.edu/~ajreynol/ijcar16a.pdf].
-  - Automated induction for datatypes [http://homepage.cs.uiowa.edu/~ajreynol/vmcai15.pdf].
-  - A decision procedure for quantified linear arithmetic with one alternation [http://homepage.cs.uiowa.edu/~ajreynol/report-inst-la15.pdf].
-  - Support for syntax-guided synthesis, as described in [http://homepage.cs.uiowa.edu/~ajreynol/cav15a.pdf].
+  - [E-matching and conflict-based quantifier instantiation](http://homepage.cs.uiowa.edu/~ajreynol/fmcad14.pdf).
+  - [Finite model finding](http://homepage.cs.uiowa.edu/~ajreynol/thesis.pdf).
+  - [Techniques for finding counterexamples for conjectures in the presence of recursive functions](http://homepage.cs.uiowa.edu/~ajreynol/ijcar16a.pdf).
+  - [Automated induction for datatypes](http://homepage.cs.uiowa.edu/~ajreynol/vmcai15.pdf).
+  - [A decision procedure for quantified linear arithmetic with one alternation](http://homepage.cs.uiowa.edu/~ajreynol/report-inst-la15.pdf).
+  - Support for syntax-guided synthesis, as described in [here](http://homepage.cs.uiowa.edu/~ajreynol/cav15a.pdf).
 * **SAT Solver**
   - The main sat solver is based on [minisat v2.2.0](http://minisat.se/).
   - Additionally, we (optionally, and enabled by default for certain theories) use non-clausal analysis to cut down search space of minisat. For more details see the article [A branching heuristic in CVC4](http://cs.nyu.edu/~kshitij/articles/cvc4-branching-heuristic.pdf).
