@@ -37,7 +37,7 @@ See the [cvc5 system description](http://dx.doi.org/10.1007/978-3-030-99524-9_24
   - Support for syntax-guided synthesis, as described in [here](http://homepage.cs.uiowa.edu/~ajreynol/cav15a.pdf).
 * **SAT Solver**
   - The main sat solver is based on [minisat v2.2.0](http://minisat.se/).
-  - Additionally, we (optionally, and enabled by default for certain theories) use non-clausal analysis to cut down search space of minisat. For more details see the article [A branching heuristic in CVC4](http://cs.nyu.edu/~kshitij/articles/cvc4-branching-heuristic.pdf).
+  - Additionally, we (optionally, and enabled by default for certain theories) use non-clausal analysis to cut down search space of minisat. For more details see the article [A branching heuristic in CVC4](https://kshitij.io/articles/cvc4-branching-heuristic.pdf).
 * **Separation Logic**
   - A decision procedure for a fragment quantifier-free separation logic containing negation, separation star and magic wand is implemented and can be composed with other decision procedures supported by cvc5.  For details see [A Decision Procedure for Separation Logic in SMT](http://homepage.divms.uiowa.edu/~ajreynol/atva16.pdf).
 * **Sets**
