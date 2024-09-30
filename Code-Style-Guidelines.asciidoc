@@ -2,8 +2,7 @@
 :toc-title:
 :toclevels: 0
 
-This Style Guide is based on the https://google.github.io/styleguide/cppguide.html[Google {cpp} Style
-Guide].
+Unless otherwise specified in this document, you should adhere to the principles and guidelines outlined in the https://google.github.io/styleguide/cppguide.html[Google {cpp} Style Guide]. This document provides additional conventions and clarifications that are specific to the cvc5 project, as well as exceptions to the general Google C++ guidelines.
 
 # Table of Contents
 
