@@ -998,6 +998,22 @@ a name, it is almost always your name that is given.
 ```
 
 # Formatting
+We use `clang-format` to format our code (see the link:Developer-Guide#formatting-with-clang-format[Developer Guide]). The clang-format configuration file in the cvc5 repository overrides several options from the Google {Cpp} Style Guide. Please use `clang-format` to ensure that your code adheres to the formatting conventions of the cvc5 project. Below, you will find formatting conventions that differ from the Google {Cpp} Style Guide but are not enforced by clang-format.
 
-We use `clang-format` to format our code.
-See also link:Developer-Guide#formatting-with-clang-format[Developer Guide].
+## Looping and Branching Statements
+
+Always enclose the controlled statements of looping and branching structures (such as `if`, `else`, `for`, `while`, etc.) inside blocks using curly braces `{}`. No exceptions apply, even if the statement fits on a single line:
+```
+// Correct - body within braces
+if (x == kBar)
+{
+  Bar(arg1, arg2, arg3);
+}
+
+// Incorrect - no braces, same line
+if (x == kFoo) return new Foo();
+
+// Incorrect - no braces, even though the body fits on one line
+if (x == kBar)
+  Bar(arg1, arg2, arg3);
+```
