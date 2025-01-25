@@ -792,6 +792,8 @@ pre-defined build profiles:
 	Optimized, assertions and tracing disabled.
 - https://github.com/cvc5/cvc5/blob/main/cmake/ConfigTesting.cmake[testing]
 	Optimized debug build.
+- https://github.com/cvc5/cvc5/blob/929f2ac4e9f2507901a08d83f12024d67f9a8764/configure.sh#L343[safe-mode]
+        Like production except `--safe-options` is set to true
 
 The default build profile is **production**, which you will get if you just
 run `./configure.sh`. To choose a different build profile use:
