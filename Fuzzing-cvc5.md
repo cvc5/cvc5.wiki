@@ -46,7 +46,6 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--force-logic`
 - `--full-saturate-quant`
 - `--help`
-- `--help-categories`
 - `--help-regular`
 - `--incremental`
 - `--input-language`
