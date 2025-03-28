@@ -154,7 +154,6 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--prenex-quant-user`
 - `--preregister-mode`
 - `--print-cores-full`
-- `--print-dot-clusters`
 - `--print-inst-full`
 - `--produce-abducts`
 - `--produce-assertions`
@@ -187,7 +186,6 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--strings-mbr`
 - `--strings-process-loop-mode`
 - `--strings-regexp-inclusion`
-- `--sub-cbqi-timeout`
 - `--sygus`
 - `--sygus-abort-size`
 - `--sygus-add-const-grammar`
