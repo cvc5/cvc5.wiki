@@ -37,6 +37,7 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--condense-function-values`
 - `--copyright`
 - `--dag-thresh`
+- `--debug-check-models`
 - `--decision`
 - `--decision-mode`
 - `--default-function-value-mode`
