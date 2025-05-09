@@ -61,7 +61,10 @@ While cvc5 is used in production environments, it is also a research project. As
 - `--produce-models`
 - `--produce-proofs`
 - `--produce-unsat-cores`
+- `--proof-check`
 - `--proof-granularity`
+- `--proof-print-conclusion`
+- `--proof-print-reference`
 - `--quiet`
 - `--random-seed`
 - `--reproducible-resource-limit`
