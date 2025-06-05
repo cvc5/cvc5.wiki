@@ -309,7 +309,7 @@ For testing C++ tests only, configure cvc5 with
 For testing test for all bindings (which is what should generally be done by default),
 including finite field tests (which require the cocoa library):
 ```
-./configure.sh debug --coverage --auto-download --cocoa --all-bindings
+./configure.sh debug --coverage --auto-download --cocoa --gpl --all-bindings
 ```
 Then build cvc5 and all tests with
 ```
