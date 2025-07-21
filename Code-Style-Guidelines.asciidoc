@@ -816,9 +816,9 @@ Template metaprogramming often leads to extremely poor compiler time error
 messages: even if an interface is simple, the complicated implementation
 details become visible when the user does something wrong.
 
-## {cpp}11
+## {cpp}17
 
-We require a {cpp} compiler with {cpp}11 support for cvc5 and we encourage the use
+We require a {cpp} compiler with {cpp}17 support for cvc5 and we encourage the use
 of libraries and language extensions.
 
 ## Nonstandard Extensions
