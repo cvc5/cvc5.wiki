@@ -1166,3 +1166,6 @@ When writing documentation in the C++ API, be aware that these comments are proc
 
 ### Python API (`Sphinx` / `autodoc`)
 Sphinx supports python natively (via the https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html[`autodoc`] extension). `autodoc` requires the python library to be built and then generates the documentation from the docstrings exposed by the library.
+
+### Java API (`Javadoc`)
+The Java API sources are parsed with https://www.oracle.com/java/technologies/javase/javadoc-tool.html[`Javadoc`].
