@@ -217,27 +217,33 @@ https://github.com/cvc5/cvc5/wiki/Code-Style-Guidelines
 
 ## Formatting with clang-format
 
-To set-up the `git clang-format` plugin, follow these steps:
+To enforce consistent code formatting, every contribution to the `main` branch must be formatted with clang-format 22. In particular, CI currently checks code formatting using clang-format 22.1.2. An easy way to install it on your system is via the clang-format PyPI wheel:
+```
+pip install clang-format==22.1.2
+```
+This will also install the `git-clang-format` script for focused formatting based on your latest changes (see below).
 
-* Install Clang version >= 9.0.0
-* Download the https://github.com/llvm/llvm-project/blob/main/clang/tools/clang-format/git-clang-format[`git-clang-format` script]
-* Make it executable (`chmod +x git-clang-format`)
-* Put it somewhere in your path
-* Check that `git clang-format -h` works (notice there's no dash after `git`)
+Once clang-format is available in your PATH, you can format all the code by running:
+```
+./contrib/format-code.sh fix
+```
+If you only want to check whether the code is properly formatted without modifying any files, run:
+```
+./contrib/format-code.sh check
+```
+If you want more localized formatting, follow these steps.
 
-Before committing, you can run:
-
+- Before committing, run:
 ```
 git add --update         # Stage your changes
 git clang-format HEAD    # Format the changed lines
 ```
-
-If you want to format changes from multiple commits, e.g. the last ten commits,
-do:
-
+- If you want to format changes from multiple commits (e.g., the last ten commits), run:
 ```
 git clang-format HEAD~10 # Format the changes in the last ten commits
 ```
+
+If you didn't install clang-format through PyPI, you can also download the https://github.com/llvm/llvm-project/blob/main/clang/tools/clang-format/git-clang-format[`git-clang-format`] script manually. Make it executable (`chmod +x git-clang-format`) and place it somewhere in your PATH.
 
 For (neo)vim there is the
 https://github.com/rhysd/vim-clang-format[vim-clang-format] plugin for
@@ -245,9 +251,10 @@ formatting files and blocks of code.
 For emacs there is the analogous 
 https://github.com/sonatard/clang-format[clang-format.el].
 
-Clang-format uses a configuration file that describes the formatting style.
-Make sure that you use the `.clang-format` file in the cvc5 repository (this
-should happen automatically with `git clang-format`).
+Clang-format uses a configuration file to define the formatting style. 
+Make sure to use the `.clang-format` file provided in the cvc5 repository. 
+This should happen automatically when running `clang-format`, `git clang-format`, or
+`./contrib/format-code.sh` from the repository’s root directory).
 
 ## Clean up includes with include-what-you-use (iwyu)
 https://github.com/include-what-you-use/include-what-you-use[iwyu] is a tool based on llvm/clang that analyzes your code and recommends changes to which other files are included. In particular, it detects types that can be forward declared allowing includes to be removed from header files. This can be one way to significantly reduce compilation time.
